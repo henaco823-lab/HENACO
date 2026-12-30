@@ -1,4 +1,5 @@
-const CACHE = 'henaco-v7';
+// HENACO 4.1.0 - henaco823@gmail.com
+const CACHE = 'henaco-v4.1.0';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './remote.jpg'];
 
 self.addEventListener('install', (e) => {

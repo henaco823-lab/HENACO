@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#081426">
 <meta name="description" content="HENACO — اپلیکیشن کنترل دزدگیر سیم‌کارتی">
 <title>HENACO | هناکو</title>
+<meta name="author" content="henaco823@gmail.com">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self' 'unsafe-inline'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -25,8 +27,8 @@ body{font-size:15px}
 .back-bar{position:sticky;top:0;z-index:40;padding:calc(6px + env(safe-area-inset-top)) 2px 10px;background:linear-gradient(180deg,var(--offwhite) 75%,transparent)}
 .back-btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);color:var(--ink);font-weight:800;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 .back-btn:active{transform:scale(.97);background:#14304f}
-.remote-led{width:18px;height:18px;border-radius:50%;background:#14532d;margin:0 auto 8px;border:2px solid #052e16;transition:.15s}
-.remote-led.lit{background:#39ff6a;box-shadow:0 0 16px #39ff6a,0 0 6px #39ff6a}
+.remote-led{width:24px;height:24px;border-radius:50%;background:#14532d;margin:4px auto 8px;border:2px solid #052e16;transition:.12s}
+.remote-led.lit{background:#22ff66;box-shadow:0 0 20px rgba(34,255,102,.95),0 0 6px #22ff66;border-color:#86ffb0}
 .remote .lcd.lit{background:#062e12!important;color:#39ff88!important;box-shadow:0 0 18px rgba(57,255,106,.55)!important;border:1px solid #39ff88}
 details.acc[open] .acc-body{animation:slideDown .38s cubic-bezier(.2,.9,.3,1)}
 details.acc[open] .remote{animation:remoteDrop .45s cubic-bezier(.2,.9,.3,1.2)}
@@ -98,17 +100,32 @@ p{line-height:1.9;font-size:14px;color:#a8bed8}
 .code-box input{width:44px;height:54px;text-align:center;font-size:20px;font-weight:800;border:2px solid var(--line);border-radius:12px;background:#0a1c36;color:var(--ink)}
 .sms-sim{background:#0b2e2a;border:1px solid #1d5c52;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.9;color:#99f6e4}
 
-/* PIN */
-.pin-dots{display:flex;gap:12px;justify-content:center;margin:20px 0}
-.pin-dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--green);background:transparent}
-.pin-dots i.fill{background:var(--green)}
-.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:300px;margin:0 auto}
-.keypad button{height:62px;border-radius:50%;font-size:22px;font-weight:800;background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
-.keypad button:active{background:var(--green2)}
+/* Device ID field (QR scan) — text must stay inside the box */
+.field{min-width:0}
+.field input,.field select{min-width:0}
+#regDeviceId{width:100%;min-width:0;box-sizing:border-box;font-family:"Courier New",monospace;font-size:14px!important;line-height:1.6;letter-spacing:.2px;word-break:break-all;white-space:pre-wrap;overflow-wrap:anywhere;resize:vertical;min-height:68px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#0a1c36;color:var(--ink)}
+
+/* Relay send box — red frame + bigger icon so the user sees it */
+.relay-send-box{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;border:3px solid #ef4444;border-radius:14px;padding:10px;background:rgba(239,68,68,.10);box-shadow:0 0 0 2px rgba(239,68,68,.15)}
+.relay-send-btn{font-size:15px!important;padding:11px 16px!important;border:2px solid #ef4444!important;display:inline-flex;align-items:center;gap:8px}
+.relay-send-icon{font-size:24px;line-height:1}
+
+/* PIN — neon keyboard matching KEYBOARD.jpeg (HENACO dark-blue design) */
+.pin-screen{background:radial-gradient(520px 260px at 8% 0%,rgba(34,211,238,.38),transparent 62%),radial-gradient(520px 260px at 92% 0%,rgba(34,211,238,.32),transparent 62%),radial-gradient(620px 260px at 50% 108%,rgba(14,116,144,.45),transparent 65%),linear-gradient(180deg,#04122b 0%,#020818 70%)}
+.pin-display{border:2px solid #22d3ee;border-radius:999px;padding:16px 12px;display:flex;justify-content:center;background:rgba(2,10,24,.72);box-shadow:0 0 18px rgba(34,211,238,.55),inset 0 0 12px rgba(34,211,238,.25);max-width:370px;margin:18px auto 4px}
+.pin-dots{display:flex;gap:14px;justify-content:center}
+.pin-dots i{width:18px;height:18px;border-radius:50%;border:2px solid #67e8f9;background:transparent}
+.pin-dots i.fill{background:#e0f7ff;box-shadow:0 0 10px rgba(103,232,249,.9)}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:370px;margin:14px auto 0}
+.keypad button{height:64px;border-radius:18px;font-size:30px;font-weight:800;color:#fff;background:linear-gradient(180deg,#0b4f8a,#062a52);border:2px solid #22b8e6;box-shadow:0 0 10px rgba(34,211,238,.35),inset 0 1px 0 rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center}
+.keypad button:active,.keypad button.pressed{transform:scale(.97);background:linear-gradient(180deg,#38bdf8,#0e7490);color:#fff}
+.keypad button.key-ok{background:linear-gradient(180deg,#3ee6ff,#06b6d4);border-color:#67e8f9;color:#fff;font-size:36px;box-shadow:0 0 16px rgba(34,211,238,.7)}
+.keypad button.key-trash svg{width:30px;height:30px}
+.pin-title-silver{background:linear-gradient(180deg,#fff,#9fb6cc);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* Dashboard header */
 .dash-head{background:linear-gradient(150deg,#0d2a4d,var(--green-dark));color:#e6f4fc;border-radius:0 0 26px 26px;padding:20px 18px 22px;margin:-22px -18px 16px;position:relative;overflow:hidden}
-.dash-head .logo-name{color:#e6f4fc}
+.dash-head .logo-name{font-size:24px;letter-spacing:5px;font-weight:900;background:linear-gradient(180deg,#ffffff,#bae6fd 58%,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
 .icon-btn{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.12);color:#d7f3ff;font-size:19px;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .icon-btn:active{background:rgba(255,255,255,.25)}
 .status-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(45,212,191,.15);border:1px solid rgba(94,234,212,.45);color:#99f6e4;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700}
@@ -162,10 +179,12 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
 /* --- عکس ریموت پارکینگ (جایگزین ریموت CSS) --- */
 .remote-photo-wrap{position:relative;width:min(260px,74vw);margin:10px auto 4px}
 .remote-photo{width:100%;display:block;border-radius:24px;box-shadow:0 18px 38px rgba(0,0,0,.55),0 0 0 1px rgba(45,212,191,.35)}
-.hotkey{position:absolute;width:26%;height:11.5%;border-radius:50%;background:transparent;border:3px solid transparent;z-index:2}
-.hotkey:active,.hotkey.hit{border-color:#2dd4bf;background:rgba(24,215,242,.30);box-shadow:0 0 20px rgba(24,215,242,.8)}
+.hotkey{position:absolute;width:26%;height:11.5%;border-radius:50%;background:transparent;border:3px solid transparent;z-index:3;touch-action:manipulation;cursor:pointer;transition:transform .12s,border-color .12s,background .12s,box-shadow .12s}
+.hotkey:active,.hotkey.hit{border-color:#22d3ee;background:rgba(34,211,238,.38);box-shadow:0 0 22px rgba(34,211,238,.9);transform:scale(.92)}
 .hotA{left:12%;top:14%}.hotB{left:62%;top:14%}.hotC{left:37%;top:4.8%}.hotD{left:37%;top:23.2%}
-.park-lcd{margin:10px auto 2px;max-width:300px}
+.park-lcd{margin:10px auto 2px;max-width:300px;background:#3a0d0d;color:#8a3434;border-radius:8px;padding:8px 6px;font-family:"Courier New",monospace;font-size:12px;font-weight:700;letter-spacing:1px;min-height:34px;display:flex;align-items:center;justify-content:center;transition:.12s}
+.park-lcd.lit{background:#ff2d2d;color:#ffffff;box-shadow:0 0 20px rgba(255,45,45,.85)}
+.rkey.hit{transform:translateY(3px) scale(.93);box-shadow:0 1px 0 #6d7d6a,0 3px 10px rgba(0,0,0,.4),0 0 14px rgba(45,212,191,.55);background:radial-gradient(circle at 35% 30%,#d9fbe8,#9fd8b4)}
 .park-btns{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:min(320px,88vw);margin:10px auto 2px}
 .park-btns .rkey{width:100%;aspect-ratio:1;height:auto;font-size:15px}
 .rlabel2{color:#8fa6bf;font-size:10px;margin-top:8px;letter-spacing:2px;font-family:Arial;text-align:center}
@@ -185,16 +204,32 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
 .timer-bar{height:9px;background:#1e3a5f;border-radius:99px;overflow:hidden;margin-top:10px}
 .timer-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#f59e0b,#39ff88);transition:width .5s linear}
 .tf-hint{font-size:11px;color:#fbbf24;margin-top:7px;line-height:1.8}
+/* compact timer — small, fits inside the relay card, never overflows */
+.tf-wrap{margin-top:8px;max-width:100%}
+.tf-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tf-labels{font-size:11px;margin-bottom:3px}
+.tf-field{gap:3px;min-width:0}
+.tf-step{padding:3px 6px;font-size:13px;border-radius:7px;line-height:1.4}
+.tf-field input{padding:6px 2px;font-size:13px;border-radius:8px}
+.tf-total{margin-top:7px;gap:6px}
+.tf-total input{padding:7px;font-size:13px;border-radius:8px}
+.tf-total span{font-size:11px}
+.tf-presets{gap:4px;margin-top:6px}
+.tf-preset{padding:4px 8px;font-size:11px}
+.timer-bar{height:6px;margin-top:7px}
+.tf-hint{font-size:10px;line-height:1.5;margin-top:5px}
+.relay{max-width:100%}
+.acc-body{min-width:0}
 
 /* Installer */
 .lcd-box{background:linear-gradient(180deg,#0b3d4d,#072a38);border:3px solid #1e3a5f;border-radius:12px;padding:12px 14px;min-height:86px;font-family:"Courier New",monospace;color:#a5f3fc;box-shadow:inset 0 3px 10px rgba(0,0,0,.5);margin-bottom:14px}
 .lcd-box .l1{font-size:17px;font-weight:800;letter-spacing:1px}
 .lcd-box .l2{font-size:12px;opacity:.85;margin-top:4px;word-break:break-all}
-.pad4{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.pad4 button{height:54px;border-radius:12px;background:#fff;border:1.5px solid var(--line);font-size:17px;font-weight:800;color:var(--ink)}
-.pad4 button:active{background:var(--green2)}
-.pad4 button.wide{grid-column:span 2;background:#0e3a56;color:#d7f3ff;border-color:var(--green)}
-.pad4 button.red{background:#3a1620;color:#f87171;border-color:#8a3444}
+.pad4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;direction:ltr}
+.pad4 button{height:66px;border-radius:14px;background:linear-gradient(180deg,#334155 0%,#1e293b 45%,#0f172a 100%);border:2px solid #38bdf8;font-size:24px;font-weight:900;color:#ffffff;text-shadow:0 2px 4px rgba(0,0,0,.8);letter-spacing:.5px;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -6px 10px rgba(0,0,0,.55),0 4px 10px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
+.pad4 button:active{transform:translateY(2px) scale(.98);background:linear-gradient(180deg,#0ea5e9,#075985);box-shadow:0 0 18px rgba(56,189,248,.85),inset 0 2px 0 rgba(255,255,255,.4)}
+.pad4 button.wide{grid-column:span 2;background:linear-gradient(180deg,#164e63,#083344);color:#a5f3fc;border-color:#22d3ee;font-size:19px}
+.pad4 button.red{background:linear-gradient(180deg,#7f1d1d,#450a0a);color:#fecaca;border-color:#f87171;font-size:19px}
 
 /* Settings */
 .set-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
@@ -211,14 +246,49 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
 .bottom-nav.show{display:flex}
 .bottom-nav .bar{width:100%;max-width:480px;background:#0a1a33;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
 .bottom-nav button{background:none;font-size:11px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px}
-.bottom-nav button .ni{font-size:19px}
-.bottom-nav button.on{color:#2dd4bf}
+.bottom-nav button .ni{display:flex;align-items:center;justify-content:center;width:48px;height:36px;border-radius:13px;background:rgba(255,255,255,.08);color:#bfe9ff;transition:.18s}
+.bottom-nav button .ni svg{width:25px;height:25px}
+.bottom-nav button.on{color:#7ef0d4}
+.bottom-nav button.on .ni{background:linear-gradient(135deg,#22d3ee,#2dd4bf);color:#03222e;box-shadow:0 4px 14px rgba(45,212,191,.45)}
+.bottom-nav button:active .ni{transform:scale(.93)}
 .center{text-align:center}
 .mt{margin-top:14px}.mb{margin-bottom:14px}
 .hidden{display:none!important}
 .progress{height:8px;background:#1e3a5f;border-radius:99px;overflow:hidden;margin:10px 0}
 .progress i{display:block;height:100%;background:var(--green);width:0;transition:.3s}
 @media(min-width:520px){body{padding:18px 0}.app{border-radius:28px;min-height:calc(100vh - 36px)}}
+
+/* PIN screen action menu — matching supplied HENACO artwork (do not restyle structure) */
+.pin-back{position:absolute;top:14px;inset-inline-start:14px;width:52px;height:52px;border-radius:50%;background:rgba(2,10,24,.6);border:2px solid #22d3ee;color:#fff;font-size:26px;box-shadow:0 0 14px rgba(34,211,238,.6);z-index:5}
+.pin-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;max-width:370px;margin:18px auto 0;padding:8px;border:2px solid #ef4444;border-radius:20px;box-shadow:0 0 10px rgba(239,68,68,.22)}
+.pin-action{display:flex;align-items:center;gap:6px;min-width:0;width:100%;min-height:56px;padding:8px 7px;border-radius:14px;background:linear-gradient(180deg,#0b4f8a,#062a52);border:2px solid #22b8e6;color:#fff;text-decoration:none;text-align:center;box-shadow:0 0 12px rgba(34,211,238,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.pin-action:active{transform:scale(.98);background:linear-gradient(180deg,#38bdf8,#0e7490)}
+.pin-action .pa-ic{font-size:clamp(17px,5.2vw,24px);flex:none;line-height:1}
+.pin-action .pa-tx{flex:1;min-width:0;line-height:1.35;overflow-wrap:anywhere}
+.pin-action .pa-tx b{display:block;font-size:clamp(11px,3.3vw,14px);white-space:normal}
+#instDeviceId{width:100%;min-width:0;box-sizing:border-box;font-family:"Courier New",monospace;font-size:14px!important;line-height:1.6;word-break:break-all;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#0a1c36;color:var(--ink)}
+.pin-action .pa-tx span{font-size:clamp(10px,2.7vw,12px);color:#67e8f9;direction:ltr;display:block;overflow-wrap:anywhere}
+.pin-action .pa-chev{font-size:16px;color:#bae6fd;flex:none}
+.pin-upload{grid-column:1/-1;width:100%;margin:0;min-height:57px}
+.pin-upload .pa-tx span{color:#bae6fd}
+.pin-footer{max-width:370px;width:100%;margin:18px auto 4px;text-align:center;display:flex;align-items:center;gap:10px}
+.pin-footer a{color:#22d3ee;font-size:clamp(14px,4.7vw,20px);font-weight:800;letter-spacing:1px;text-decoration:none;direction:ltr;display:inline-block}
+.pin-footer .rule{display:inline-block;flex:1;min-width:0;height:2px;background:#22d3ee;vertical-align:middle;margin:0;box-shadow:0 0 8px #22d3ee}
+/* role tiles — bigger & prettier */
+.tile.role-tile{padding:30px 14px 24px;border-radius:24px;background:linear-gradient(180deg,#10365e,#081c38);border:2px solid #22b8e6;box-shadow:0 10px 26px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.2)}
+.tile.role-tile .tic{font-size:62px;line-height:1;margin-bottom:12px}
+.tile.role-tile b{font-size:21px}
+.tile.role-tile span{font-size:13px}
+/* parking trash */
+.trash-btn{font-size:18px!important;padding:8px 14px!important;background:linear-gradient(180deg,#7f1d1d,#450a0a)!important;color:#fecaca!important;border:2px solid #f87171!important}
+.cmd-chip{direction:ltr;display:inline-block;background:#12294b;border:1px solid #155e75;padding:3px 10px;border-radius:8px;font-family:"Courier New",monospace;font-weight:800;color:#7dd3fc;font-size:13px;word-break:break-all}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(2,6,16,.78);z-index:120;display:flex;align-items:flex-end;justify-content:center;padding:14px}
+.modal.hidden{display:none!important}
+.modal-card{background:#0b1e3a;border:2px solid #22b8e6;border-radius:22px;padding:20px;width:100%;max-width:460px;max-height:82vh;overflow:auto;color:var(--ink)}
+.modal-card h3{margin-bottom:10px}
+.web-link{color:#22d3ee;font-weight:800;text-decoration:none;direction:ltr;word-break:break-all}
+.file-drop{border:2px dashed #22b8e6;border-radius:16px;padding:16px;text-align:center;background:#081a33;margin:10px 0}
 </style>
 </head>
 <body>
@@ -240,7 +310,7 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
   </div>
 
   <h3 class="mt mb" data-fa="مجوزهای مورد نیاز" data-en="Required permissions">مجوزهای مورد نیاز</h3>
-  <div class="card" style="padding:6px 16px">
+  <div class="card" id="webPermissionCard" style="padding:6px 16px">
     <div class="perm"><span class="ic">📷</span><div><b data-fa="دوربین" data-en="Camera">دوربین</b><span data-fa="برای اسکن QR Code دستگاه" data-en="To scan the device QR code">برای اسکن QR Code دستگاه</span></div><button class="switch on" data-perm="camera" onclick="togglePerm(this)"></button></div>
     <div class="perm"><span class="ic">🔵</span><div><b>Bluetooth</b><span data-fa="برای اتصال نصاب به دزدگیر" data-en="For installer connection to the alarm">برای اتصال نصاب به دزدگیر</span></div><button class="switch on" data-perm="bluetooth" onclick="togglePerm(this)"></button></div>
     <div class="perm"><span class="ic">✉️</span><div><b data-fa="ارسال پیامک" data-en="Send SMS">ارسال پیامک</b><span data-fa="برای ارسال فرمان‌ها به سیم‌کارت دزدگیر" data-en="To send commands to the alarm SIM">برای ارسال فرمان‌ها به سیم‌کارت دزدگیر</span></div><button class="switch on" data-perm="sms_send" onclick="togglePerm(this)"></button></div>
@@ -249,9 +319,17 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
     <div class="perm"><span class="ic">👥</span><div><b data-fa="مخاطبین" data-en="Contacts">مخاطبین</b><span data-fa="برای انتخاب سریع شماره تلفن‌ها" data-en="To pick phone numbers quickly">برای انتخاب سریع شماره تلفن‌ها</span></div><button class="switch" data-perm="contacts" onclick="togglePerm(this)"></button></div>
     <div class="perm"><span class="ic">🌐</span><div><b data-fa="اینترنت" data-en="Internet">اینترنت</b><span data-fa="برای حالت ارتباط اینترنتی و به‌روزرسانی فریمور" data-en="For Internet mode & firmware update">برای حالت ارتباط اینترنتی و به‌روزرسانی فریمور</span></div><button class="switch on" data-perm="internet" onclick="togglePerm(this)"></button></div>
   </div>
+  <div id="androidPermissionCard" class="card hidden" style="padding:6px 14px">
+    <div class="perm"><span class="ic">✉️</span><div><b data-fa="ارسال مستقیم پیامک" data-en="Direct SMS">ارسال مستقیم پیامک</b><span data-fa="ارسال فرمان بدون باز شدن برنامهٔ پیامک" data-en="Send commands without opening Messages">ارسال فرمان بدون باز شدن برنامهٔ پیامک</span></div><button class="mini-btn" data-native-perm="sms_send" onclick="requestNativePermission('sms_send')"></button></div>
+    <div class="perm"><span class="ic">📱</span><div><b data-fa="انتخاب سیم‌کارت" data-en="SIM selection">انتخاب سیم‌کارت</b><span data-fa="انتخاب SIM 1 یا SIM 2 برای ارسال" data-en="Choose SIM 1 or SIM 2 for sending">انتخاب SIM 1 یا SIM 2 برای ارسال</span></div><button class="mini-btn" data-native-perm="sim" onclick="requestNativePermission('sim')"></button></div>
+    <div class="perm"><span class="ic">📷</span><div><b data-fa="دوربین" data-en="Camera">دوربین</b><span data-fa="اسکن زنده QR دستگاه" data-en="Live device QR scanning">اسکن زنده QR دستگاه</span></div><button class="mini-btn" data-native-perm="camera" onclick="requestNativePermission('camera')"></button></div>
+    <div class="perm"><span class="ic">🖼️</span><div><b data-fa="گالری و فایل‌ها" data-en="Gallery and files">گالری و فایل‌ها</b><span data-fa="فقط فایل انتخابی شما؛ بدون دسترسی کلی" data-en="Only files you select; no broad access">فقط فایل انتخابی شما؛ بدون دسترسی کلی</span></div><span class="chip" data-fa="آماده" data-en="Ready">آماده</span></div>
+    <div class="perm"><span class="ic">🌐</span><div><b data-fa="اینترنت" data-en="Internet">اینترنت</b></div><span class="chip" data-fa="فعال" data-en="On">فعال</span></div>
+  </div>
+  <div id="androidPermissionSettings" class="hidden mb"><button class="btn secondary" onclick="openNativeSettings()" data-fa="تنظیمات مجوزهای اندروید" data-en="Android permission settings">تنظیمات مجوزهای اندروید</button><button class="btn secondary mt" onclick="continueAfterPermissions()" data-fa="ادامه بدون مجوزهای ردشده" data-en="Continue without denied permissions">ادامه بدون مجوزهای ردشده</button></div>
   <p class="small mb" id="permHint" data-fa="با ادامه دادن، مجوزهای بالا را قبول می‌کنید. اگر مجوزی را رد کنید، بعداً از تنظیمات گوشی می‌توانید آن را فعال کنید." data-en="By continuing you accept the above permissions. If you deny one, you can enable it later in phone settings.">با ادامه دادن، مجوزهای بالا را قبول می‌کنید. اگر مجوزی را رد کنید، بعداً از تنظیمات گوشی می‌توانید آن را فعال کنید.</p>
-  <button class="btn" onclick="acceptPerms()" data-fa="قبول و ادامه ←" data-en="Accept & Continue →">قبول و ادامه ←</button>
-  <button class="btn secondary mt" onclick="denyPerms()" data-fa="رد کردن" data-en="Deny">رد کردن</button>
+  <button id="acceptPermsBtn" class="btn" onclick="acceptPerms()" data-fa="قبول و ادامه ←" data-en="Accept & Continue →">قبول و ادامه ←</button>
+  <button id="denyPermsBtn" class="btn secondary mt" onclick="denyPerms()" data-fa="رد کردن" data-en="Deny">رد کردن</button>
 </section>
 
 <!-- ============ 2) DEVICE REGISTRATION ============ -->
@@ -269,13 +347,13 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
     </div>
     <p class="small mt" id="scanStatus"></p>
     <input type="file" id="qrPhotoInput" accept="image/*" class="hidden" onchange="scanQrPhoto(this)">
-    <button class="btn secondary mt" onclick="document.getElementById('qrPhotoInput').click()">🖼️ <span data-fa="اسکن QR از روی عکس" data-en="Scan QR from photo">اسکن QR از روی عکس</span></button>
+    <button class="btn secondary mt" onclick="chooseQrPhoto()">🖼️ <span data-fa="اسکن QR از روی عکس" data-en="Scan QR from photo">اسکن QR از روی عکس</span></button>
   </div>
 
   <div class="card">
-    <div class="field"><label data-fa="شناسه دستگاه (Device ID)" data-en="Device ID">شناسه دستگاه (Device ID)</label><input id="regDeviceId" dir="ltr" placeholder="e.g. HENACO-STM32-001234"></div>
-    <div class="field"><label data-fa="شماره موبایل مدیر اصلی" data-en="Master Admin mobile">شماره موبایل مدیر اصلی</label><input id="regUserMobile" dir="ltr" inputmode="tel" placeholder="09xxxxxxxxx"></div>
-    <div class="field"><label data-fa="شماره سیم‌کارت نصب‌شده در دزدگیر" data-en="Alarm SIM card number">شماره سیم‌کارت نصب‌شده در دزدگیر</label><input id="regAlarmSim" dir="ltr" inputmode="tel" placeholder="09xxxxxxxxx"></div>
+    <div class="field"><label data-fa="شناسه دستگاه (Device ID)" data-en="Device ID">شناسه دستگاه (Device ID)</label><textarea id="regDeviceId" class="device-id-input" dir="ltr" rows="3" placeholder="HENACO-STM32-001234" oninput="fitDeviceId(this)"></textarea></div>
+    <div class="field"><label data-fa="شماره موبایل مدیر اصلی" data-en="Master Admin mobile">شماره موبایل مدیر اصلی</label><input id="regUserMobile" dir="ltr" inputmode="tel" maxlength="11" placeholder="09xxxxxxxxx" oninput="fitPhone11(this)"></div>
+    <div class="field"><label data-fa="شماره سیم‌کارت نصب‌شده در دزدگیر" data-en="Alarm SIM card number">شماره سیم‌کارت نصب‌شده در دزدگیر</label><input id="regAlarmSim" dir="ltr" inputmode="tel" maxlength="11" placeholder="09xxxxxxxxx" oninput="fitPhone11(this)"></div>
     <button class="btn" onclick="submitRegistration()" data-fa="تأیید و ارسال درخواست ثبت ✓" data-en="Confirm & Send Registration ✓">تأیید و ارسال درخواست ثبت ✓</button>
   </div>
 </section>
@@ -319,23 +397,33 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
 </section>
 
 <!-- ============ 5) PIN LOCK ============ -->
-<section class="screen" id="scr-lock">
+<section class="screen pin-screen" id="scr-lock" style="position:relative">
+  <button class="pin-back" onclick="go('scr-splash')" aria-label="بازگشت">←</button>
   <div class="center mt">
     <button onclick="lockShake()" aria-label="HENACO" style="background:none">
       <div class="logo-badge shield-badge" style="width:84px;height:84px;border-radius:24px;margin:0 auto;animation:floaty 3s ease-in-out infinite" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l8 3v6c0 5-3.4 8.6-8 11C7.4 19.6 4 16 4 11V5l8-3z" fill="#ffffff"/><path d="M8.2 12.1l2.6 2.6 5-5.4" stroke="#0a1a33" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     </button>
-    <div class="logo-name mt" style="font-size:30px">HENACO</div>
+    <div class="logo-name pin-title-silver mt" style="font-size:32px">HENACO</div>
     <div class="waves"><i></i><i></i><i></i><i></i><i></i></div>
     <p class="small" data-fa="برای ورود، رمز ۴ رقمی را وارد کنید (رمز اولیه: 0000)" data-en="Enter the 4-digit PIN to unlock (default: 0000)">برای ورود، رمز ۴ رقمی را وارد کنید (رمز اولیه: 0000)</p>
   </div>
-  <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
+  <div class="pin-display"><div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div></div>
   <p class="center small mb" id="pinErr" style="color:#f87171;min-height:22px"></p>
   <div class="keypad" id="pinPad">
     <button onclick="pinKey('1')">1</button><button onclick="pinKey('2')">2</button><button onclick="pinKey('3')">3</button>
     <button onclick="pinKey('4')">4</button><button onclick="pinKey('5')">5</button><button onclick="pinKey('6')">6</button>
     <button onclick="pinKey('7')">7</button><button onclick="pinKey('8')">8</button><button onclick="pinKey('9')">9</button>
-    <button onclick="pinKey('clear')">⌫</button><button onclick="pinKey('0')">0</button><button onclick="pinKey('ok')" style="background:var(--green2)">✓</button>
+    <button class="key-trash" onclick="pinKey('clear')" aria-label="حذف"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button><button onclick="pinKey('0')">0</button><button class="key-ok" onclick="pinKey('ok')" aria-label="تأیید">✓</button>
   </div>
+  <div class="pin-actions">
+    <a class="pin-action" href="https://www.henaco.ir" target="_blank" rel="noopener"><span class="pa-ic">🌐</span><span class="pa-tx"><b data-fa="وب سایت ما" data-en="Our Website">وب سایت ما</b><span>www.henaco.ir</span></span><span class="pa-chev">›</span></a>
+    <button class="pin-action" onclick="openManual()"><span class="pa-ic">📖</span><span class="pa-tx"><b data-fa="دفترچه دستگاه" data-en="Device Manual">دفترچه دستگاه</b></span><span class="pa-chev">›</span></button>
+    <button class="pin-action" onclick="resetApp()"><span class="pa-ic">🔄</span><span class="pa-tx"><b data-fa="بازنشانی کامل برنامه" data-en="Reset App">بازنشانی کامل برنامه</b></span><span class="pa-chev">›</span></button>
+    <button class="pin-action" onclick="openAbout()"><span class="pa-ic">ℹ️</span><span class="pa-tx"><b data-fa="درباره ما" data-en="About Us">درباره ما</b></span><span class="pa-chev">›</span></button>
+  <button class="pin-action pin-upload" onclick="document.getElementById('pinUploadInput').click()"><span class="pa-ic">☁️⬆️</span><span class="pa-tx"><b data-fa="آپلود فایل" data-en="Upload File">آپلود فایل</b><span id="pinUploadName" data-fa="فایل مورد نظر را انتخاب کنید" data-en="Select a file">فایل مورد نظر را انتخاب کنید</span></span><span class="pa-chev">⌄</span></button>
+  </div>
+  <input type="file" id="pinUploadInput" class="hidden" onchange="handlePinUpload(this)">
+  <div class="pin-footer"><span class="rule"></span><a href="https://www.henaco.ir" target="_blank" rel="noopener">www.henaco.ir</a><span class="rule"></span></div>
 </section>
 
 <!-- ============ 6) ROLE SELECT ============ -->
@@ -345,8 +433,8 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
   <div class="center mt mb"><div class="logo-badge shield-badge" style="margin:0 auto;width:72px;height:72px" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l8 3v6c0 5-3.4 8.6-8 11C7.4 19.6 4 16 4 11V5l8-3z" fill="#ffffff"/><path d="M8.2 12.1l2.6 2.6 5-5.4" stroke="#0a1a33" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <h2 class="mt">HENACO</h2><p class="small" data-fa="نوع ورود را انتخاب کنید" data-en="Select your entry type">نوع ورود را انتخاب کنید</p></div>
   <div class="tiles" style="grid-template-columns:1fr 1fr">
-    <button class="tile" onclick="enterRole('installer')"><span class="tic">🔧</span><b data-fa="نصاب" data-en="Installer">نصاب</b><span data-fa="تنظیمات کامل دستگاه" data-en="Full device settings">تنظیمات کامل دستگاه</span></button>
-    <button class="tile" onclick="enterRole('user')"><span class="tic">👤</span><b data-fa="کاربر" data-en="User">کاربر</b><span data-fa="کنترل و مدیریت روزمره" data-en="Daily control & management">کنترل و مدیریت روزمره</span></button>
+    <button class="tile role-tile" onclick="enterRole('installer')"><span class="tic">🔧</span><b data-fa="نصاب" data-en="Installer">نصاب</b><span data-fa="تنظیمات کامل دستگاه" data-en="Full device settings">تنظیمات کامل دستگاه</span></button>
+    <button class="tile role-tile" onclick="enterRole('user')"><span class="tic">👤</span><b data-fa="کاربر" data-en="User">کاربر</b><span data-fa="کنترل و مدیریت روزمره" data-en="Daily control & management">کنترل و مدیریت روزمره</span></button>
   </div>
   <div class="card center"><p class="small" id="roleDeviceInfo"></p></div>
   <button class="btn secondary" onclick="go('scr-lock')" data-fa="قفل برنامه 🔒" data-en="Lock App 🔒">قفل برنامه 🔒</button>
@@ -386,8 +474,8 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
     <div style="display:flex;align-items:center;gap:10px">
       <span style="font-size:22px">✉️</span>
       <div style="flex:1">
-        <b style="font-size:14px" data-fa="ارسال مستقیم با برنامه پیامک" data-en="Direct send via SMS app">ارسال مستقیم با برنامه پیامک</b>
-        <div class="small" data-fa="در حالت SMS، با زدن هر فرمان برنامه پیامک گوشی با شماره سیم‌کارت دزدگیر و متن فرمان باز می‌شود." data-en="In SMS mode, tapping any command opens your phone SMS app addressed to the alarm SIM with the command text ready.">در حالت SMS، با زدن هر فرمان برنامه پیامک گوشی با شماره سیم‌کارت دزدگیر و متن فرمان باز می‌شود.</div>
+        <b style="font-size:14px" id="directSmsTitle" data-fa="ارسال مستقیم با پیامک" data-en="Direct SMS">ارسال مستقیم با برنامه پیامک</b>
+        <div class="small" id="directSmsDescription" data-fa="در حالت SMS، با زدن هر فرمان برنامه پیامک گوشی با شماره سیم‌کارت دزدگیر و متن فرمان باز می‌شود." data-en="In SMS mode, tapping any command opens your phone SMS app addressed to the alarm SIM with the command text ready.">در حالت SMS، با زدن هر فرمان برنامه پیامک گوشی با شماره سیم‌کارت دزدگیر و متن فرمان باز می‌شود.</div>
       </div>
       <button class="switch on" id="smsDirectSwitch" onclick="toggleSmsDirect()" aria-label="SMS direct"></button>
     </div>
@@ -464,11 +552,11 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
     <div class="acc-body"><div id="relayList"></div><button class="btn smallbtn mt" onclick="sendAllTimers()" data-fa="ارسال همه تایمرها در یک پیامک ✉️" data-en="Send all timers in one SMS ✉️">ارسال همه تایمرها در یک پیامک ✉️</button><p class="small mt" data-fa="اگر تایمر چند رله برنامه‌ریزی شده، با این کلید همه در یک پیامک ارسال می‌شوند." data-en="If several relays have timers, this sends them all in a single SMS.">اگر تایمر چند رله برنامه‌ریزی شده، با این کلید همه در یک پیامک ارسال می‌شوند.</p></div>
   </details>
 
-  <div class="card">
-    <h3 class="mb" data-fa="سوابق فرمان‌ها" data-en="Command Log">سوابق فرمان‌ها</h3>
-    <div id="cmdLog"><p class="small">—</p></div>
-    <button class="btn secondary smallbtn mt" onclick="clearLog()" data-fa="پاک کردن سوابق" data-en="Clear Log">پاک کردن سوابق</button>
-  </div>
+  <details class="acc" id="logAcc">
+    <summary>🧾 <span data-fa="سوابق فرمان‌ها" data-en="Command Log">سوابق فرمان‌ها</span><span class="chev">▾</span></summary>
+    <div class="acc-body"><div id="cmdLog"><p class="small">—</p></div>
+    <button class="btn secondary smallbtn mt" onclick="clearLog()" data-fa="پاک کردن سوابق" data-en="Clear Log">پاک کردن سوابق</button></div>
+  </details>
 </section>
 
 <!-- ============ 8) INSTALLER ============ -->
@@ -483,6 +571,17 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
       <button class="icon-btn" onclick="openSettings()">⚙️</button>
     </div>
   </div>
+
+  <details class="acc" open><summary>🛡️ <span data-fa="مشخصات دستگاه (Device ID)" data-en="Device Specifications (Device ID)">مشخصات دستگاه (Device ID)</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <p class="small mb" data-fa="شناسه دستگاه (Device ID) اینجا، در کشوی مخصوص مشخصات دستگاهِ نصاب ذخیره می‌شود و به‌عنوان دزدگیر جدید در بخش ۱ ثبت نمی‌شود. در بخش ۱ فقط نام دزدگیر و شماره سیم‌کارت آن دیده می‌شود." data-en="The Device ID is stored here in the installer's own device-specs dropdown and is NOT registered as a new alarm in section 1. Section 1 only shows the alarm name and its SIM number.">شناسه دستگاه (Device ID) اینجا، در کشوی مخصوص مشخصات دستگاهِ نصاب ذخیره می‌شود و به‌عنوان دزدگیر جدید در بخش ۱ ثبت نمی‌شود. در بخش ۱ فقط نام دزدگیر و شماره سیم‌کارت آن دیده می‌شود.</p>
+      <div class="field"><label data-fa="شناسه دستگاه (Device ID)" data-en="Device ID">شناسه دستگاه (Device ID)</label><textarea id="instDeviceId" class="device-id-input" dir="ltr" rows="2" placeholder="HENACO-STM32-001234"></textarea></div>
+      <p class="small mb" id="instDeviceMeta">—</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn smallbtn" onclick="saveInstallerDeviceId()" data-fa="ذخیره مشخصات دستگاه ✓" data-en="Save Device Specs ✓">ذخیره مشخصات دستگاه ✓</button>
+        <button class="btn secondary smallbtn" onclick="document.getElementById('regDeviceId').focus();toast(t('برای اسکن QR جدید از بخش ثبت دزدگیر استفاده کنید؛ ذخیره در این قسمت دزدگیر جدید نمی‌سازد.','Use alarm registration to scan a new QR; saving here does not create an alarm.'))" data-fa="اسکن QR جدید" data-en="Scan New QR">اسکن QR جدید</button>
+      </div>
+    </div></details>
 
   <div class="card">
     <h3 class="mb">🔵 <span data-fa="اتصال بلوتوث" data-en="Bluetooth Connection">اتصال بلوتوث</span></h3>
@@ -520,6 +619,7 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
 
 <!-- ============ 9) SETTINGS ============ -->
 <section class="screen" id="scr-settings">
+  <button class="btn secondary hidden mb" id="nativeSettingsButton" onclick="go('scr-splash')" data-fa="مجوزهای اندروید (پیامک، سیم‌کارت و دوربین)" data-en="Android permissions (SMS, SIM & camera)">مجوزهای اندروید (پیامک، سیم‌کارت و دوربین)</button>
   <div class="back-bar"><button class="back-btn" onclick="goBack()">← <span data-fa="بازگشت" data-en="Back">بازگشت</span></button></div>
 
   <div style="display:flex;align-items:center;gap:10px" class="mb">
@@ -531,19 +631,13 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
     <div class="acc-body">
       <div class="field"><label data-fa="دزدگیر فعال" data-en="Active alarm">دزدگیر فعال</label><select id="setDeviceSelect" onchange="switchDevice(this.value)"></select></div>
       <div id="deviceList" class="mb"></div>
-      <div class="field"><label data-fa="نام دزدگیر" data-en="Alarm name">نام دزدگیر</label><input id="setDeviceName"></div>
-      <div class="field"><label data-fa="شماره سیم‌کارت دزدگیر" data-en="Alarm SIM number">شماره سیم‌کارت دزدگیر</label>
-        <div style="display:flex;gap:8px"><input id="setAlarmSim" dir="ltr" inputmode="tel" style="flex:1"><button class="mini-btn" onclick="pickContact('setAlarmSim')" data-fa="از مخاطبین" data-en="From contacts">از مخاطبین</button></div></div>
-      <div class="field"><label data-fa="رمز ارسال پیامک" data-en="SMS password">رمز ارسال پیامک</label><input id="setSmsPass" dir="ltr"></div>
-      <div class="field"><label data-fa="اپراتور سیم‌کارت دزدگیر" data-en="Alarm SIM operator">اپراتور سیم‌کارت دزدگیر</label>
+      <p class="small mb" id="activeDeviceIdInfo"></p>
+      <div class="field hidden"><label data-fa="نام دزدگیر" data-en="Alarm name">نام دزدگیر</label><input id="setDeviceName"></div>
+      <div class="field hidden"><label data-fa="شماره سیم‌کارت دزدگیر" data-en="Alarm SIM number">شماره سیم‌کارت دزدگیر</label>
+        <div style="display:flex;gap:8px"><input id="setAlarmSim" dir="ltr" inputmode="tel" maxlength="11" placeholder="09xxxxxxxxx" oninput="fitPhone11(this)" style="flex:1"><button class="mini-btn" onclick="pickContact('setAlarmSim')" data-fa="از مخاطبین" data-en="From contacts">از مخاطبین</button></div></div>
+      <div class="field hidden"><label data-fa="رمز ارسال پیامک" data-en="SMS password">رمز ارسال پیامک</label><input id="setSmsPass" dir="ltr"></div>
+      <div class="field hidden"><label data-fa="اپراتور سیم‌کارت دزدگیر" data-en="Alarm SIM operator">اپراتور سیم‌کارت دزدگیر</label>
         <select id="setOperator"><option>ایرانسل</option><option>همراه اول</option><option>رایتل</option></select></div>
-      <h3 class="mt mb" data-fa="شماره‌های مجاز اطلاع‌رسانی" data-en="Authorized notification numbers">شماره‌های مجاز اطلاع‌رسانی</h3>
-      <div id="authList"></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-        <input id="authNumber" dir="ltr" inputmode="tel" placeholder="09xxxxxxxxx" style="flex:1;min-width:130px;padding:10px;border:1.5px solid var(--line);border-radius:10px">
-        <select id="authType" style="padding:10px;border:1.5px solid var(--line);border-radius:10px"><option value="sms">SMS</option><option value="call">Call</option><option value="both">SMS + Call</option></select>
-        <button class="mini-btn" onclick="addAuthorized()" data-fa="افزودن +" data-en="Add +">افزودن +</button>
-      </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
         <button class="btn smallbtn" onclick="savePhoneSettings()" data-fa="ذخیره ✓" data-en="Save ✓">ذخیره ✓</button>
         <button class="btn secondary smallbtn" onclick="addNewDevice()" data-fa="افزودن دزدگیر جدید + (تا ۱۰)" data-en="Add Alarm + (max 10)">افزودن دزدگیر جدید + (تا ۱۰)</button>
@@ -552,7 +646,7 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
       <div id="addDeviceBox" class="hidden" style="margin-top:16px;border:1.5px dashed var(--green);border-radius:14px;padding:14px;background:#0b2038">
         <h3 class="mb" data-fa="افزودن دزدگیر جدید" data-en="Add New Alarm">افزودن دزدگیر جدید</h3>
         <div class="field"><label data-fa="عنوان دزدگیر" data-en="Alarm title">عنوان دزدگیر</label><input id="ndName" placeholder="دزدگیر ویلا"></div>
-        <div class="field"><label data-fa="شماره تلفن دزدگیر" data-en="Alarm phone number">شماره تلفن دزدگیر</label><input id="ndPhone" dir="ltr" inputmode="tel" placeholder="09xxxxxxxxx"></div>
+        <div class="field"><label data-fa="شماره تلفن دزدگیر" data-en="Alarm phone number">شماره تلفن دزدگیر</label><input id="ndPhone" dir="ltr" inputmode="tel" maxlength="11" placeholder="09xxxxxxxxx" oninput="fitPhone11(this)"><p class="small mt">📱 <span data-fa="فقط موبایل ۱۱ رقمی (مثل 0912…) — بیشتر از ۱۱ رقم وارد نمی‌شود." data-en="Mobile numbers only, max 11 digits.">فقط موبایل ۱۱ رقمی (مثل 0912…) — بیشتر از ۱۱ رقم وارد نمی‌شود.</span></p></div>
         <div class="field"><label data-fa="نوع سیم‌کارت دزدگیر" data-en="Alarm SIM type/operator">نوع سیم‌کارت دزدگیر</label><select id="ndOperator"><option>ایرانسل</option><option>همراه اول</option><option>رایتل</option></select></div>
         <div class="field"><label data-fa="رمز ارسال پیامک" data-en="SMS password">رمز ارسال پیامک</label><input id="ndPass" dir="ltr" value="00000000"></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -578,7 +672,7 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
 
   <details class="acc"><summary>📞 <span data-fa="بخش ۳: تنظیمات تماس و پیامک" data-en="3. Call & SMS Settings">بخش ۳: تنظیمات تماس و پیامک</span><span class="chev">▾</span></summary>
     <div class="acc-body">
-      <div class="set-row"><span class="grow" data-fa="ارسال مستقیم فرمان‌ها با پیامک — در PWA با برنامه پیامک گوشی باز می‌شود؛ ارسال مستقیم بدون بازکردن برنامه فقط در APK اندروید ممکن است" data-en="Direct SMS commands — in PWA this opens the phone SMS app; silent direct sending is only possible in the Android APK">ارسال مستقیم فرمان‌ها با پیامک — در PWA با برنامه پیامک گوشی باز می‌شود؛ ارسال مستقیم بدون بازکردن برنامه فقط در APK اندروید ممکن است</span><button class="switch on" id="setSmsDirectSwitch" onclick="toggleSmsDirect()"></button></div>
+      <div class="set-row"><span class="grow" id="directSmsSettingDescription" data-fa="ارسال مستقیم فرمان‌ها با پیامک — در PWA با برنامه پیامک گوشی باز می‌شود؛ ارسال مستقیم بدون بازکردن برنامه فقط در APK اندروید ممکن است" data-en="Direct SMS commands — in PWA this opens the phone SMS app; silent direct sending is only possible in the Android APK">ارسال مستقیم فرمان‌ها با پیامک — در PWA با برنامه پیامک گوشی باز می‌شود؛ ارسال مستقیم بدون بازکردن برنامه فقط در APK اندروید ممکن است</span><button class="switch on" id="setSmsDirectSwitch" onclick="toggleSmsDirect()"></button></div>
       <div class="set-row"><span class="grow" data-fa="اطلاع‌رسانی با پیامک هنگام رویداد" data-en="SMS notification on event">اطلاع‌رسانی با پیامک هنگام رویداد</span><button class="switch on" onclick="this.classList.toggle('on')"></button></div>
       <div class="set-row"><span class="grow" data-fa="تماس صوتی هنگام رویداد" data-en="Voice call on event">تماس صوتی هنگام رویداد</span><button class="switch" onclick="this.classList.toggle('on')"></button></div>
       <div class="set-row"><span class="grow" data-fa="تکرار هشدار تا تأیید کاربر" data-en="Repeat alert until acknowledged">تکرار هشدار تا تأیید کاربر</span><button class="switch on" onclick="this.classList.toggle('on')"></button></div>
@@ -591,7 +685,7 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
       <p class="small mb" data-fa="اولین شماره ذخیره‌شده در گوشی «مدیر اصلی (Master Admin)» است و بقیه «ادمین» هستند؛ حداکثر ۱۰ ادمین." data-en="The first number stored in the phone is the Master Admin; the rest are Admins (max 10).">اولین شماره ذخیره‌شده در گوشی «مدیر اصلی (Master Admin)» است و بقیه «ادمین» هستند؛ حداکثر ۱۰ ادمین.</p><div id="userList"></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
         <input id="newUserName" style="flex:1;min-width:110px;padding:10px;border:1.5px solid var(--line);border-radius:10px" placeholder="">
-        <input id="newUserPhone" dir="ltr" inputmode="tel" placeholder="09xxxxxxxxx" style="width:140px;padding:10px;border:1.5px solid var(--line);border-radius:10px">
+        <input id="newUserPhone" dir="ltr" inputmode="tel" maxlength="11" placeholder="09xxxxxxxxx" oninput="fitPhone11(this)" style="width:140px;padding:10px;border:1.5px solid var(--line);border-radius:10px">
         <span class="chip">ADMIN</span>
         <button class="mini-btn" onclick="addUser()" data-fa="افزودن ادمین + (حداکثر ۱۰)" data-en="Add Admin + (max 10)">افزودن کاربر +</button>
       </div>
@@ -601,7 +695,7 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
     <div class="acc-body">
       <div class="field"><label data-fa="مدل دستگاه" data-en="Device model">مدل دستگاه</label><input id="setModel" dir="ltr" placeholder="STM32F103RCT6 / SIM800C"></div>
       <div class="field"><label data-fa="نام نصاب" data-en="Installer name">نام نصاب</label><input id="setInstallerName"></div>
-      <div class="field"><label data-fa="شماره تلفن نصاب" data-en="Installer phone">شماره تلفن نصاب</label><input id="setInstallerPhone" dir="ltr" inputmode="tel"></div>
+      <div class="field"><label data-fa="شماره تلفن نصاب" data-en="Installer phone">شماره تلفن نصاب</label><input id="setInstallerPhone" dir="ltr" inputmode="tel" maxlength="11" placeholder="09xxxxxxxxx" oninput="fitPhone11(this)"></div>
       <div class="field"><label data-fa="آدرس نصب" data-en="Installation address">آدرس نصب</label><input id="setInstallAddress"></div>
       <div class="field"><label data-fa="یادداشت نصب" data-en="Installation note">یادداشت نصب</label><input id="setInstallNote"></div>
       <p class="small mb" data-fa="با ذخیره، این اطلاعات با پیامک به شماره ۰۹۱۲۰۳۱۰۰۲۰ ارسال می‌شود." data-en="On save, this info is sent by SMS to 09120310020.">با ذخیره، این اطلاعات با پیامک به شماره ۰۹۱۲۰۳۱۰۰۲۰ ارسال می‌شود.</p>
@@ -610,9 +704,9 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
 
   <details class="acc"><summary>🎛️ <span data-fa="بخش ۶: تنظیمات ریموت‌ها" data-en="6. Remotes Settings">بخش ۶: تنظیمات ریموت‌ها</span><span class="chev">▾</span></summary>
     <div class="acc-body">
-      <div class="set-row"><span class="grow">🚗 <span data-fa="ریموت پارکینگ ۱ (PRK1)" data-en="Parking Remote 1 (PRK1)">ریموت پارکینگ ۱ (PRK1)</span></span><button class="mini-btn" onclick="closeSettingsOpen('park1Acc')" data-fa="باز کردن" data-en="Open">باز کردن</button></div>
-      <div class="set-row"><span class="grow">🚙 <span data-fa="ریموت پارکینگ ۲ (PRK2)" data-en="Parking Remote 2 (PRK2)">ریموت پارکینگ ۲ (PRK2)</span></span><button class="mini-btn" onclick="closeSettingsOpen('park2Acc')" data-fa="باز کردن" data-en="Open">باز کردن</button></div>
-      <p class="small mt" data-fa="کلیدهای A تا E هر ریموت به‌صورت مستقل به دستگاه اختصاص دارند." data-en="Keys A–E of each remote are assigned independently on the device.">کلیدهای A تا E هر ریموت به‌صورت مستقل به دستگاه اختصاص دارند.</p>
+      <div class="set-row"><span class="grow">🚗 <span data-fa="ریموت پارکینگ ۱ (PRK1)" data-en="Parking Remote 1 (PRK1)">ریموت پارکینگ ۱ (PRK1)</span><br><span class="cmd-chip">@@@00000000 PRK1_DEK####</span></span><button class="mini-btn" onclick="closeSettingsOpen('park1Acc')" data-fa="باز کردن" data-en="Open">باز کردن</button><button class="mini-btn red trash-btn" onclick="deleteParkingRemote(1)" aria-label="حذف ریموت پارکینگ ۱ از حافظه دزدگیر" title="حذف ریموت پارکینگ ۱">🗑️</button></div>
+      <div class="set-row"><span class="grow">🚙 <span data-fa="ریموت پارکینگ ۲ (PRK2)" data-en="Parking Remote 2 (PRK2)">ریموت پارکینگ ۲ (PRK2)</span><br><span class="cmd-chip">@@@00000000 PRK2_DEK####</span></span><button class="mini-btn" onclick="closeSettingsOpen('park2Acc')" data-fa="باز کردن" data-en="Open">باز کردن</button><button class="mini-btn red trash-btn" onclick="deleteParkingRemote(2)" aria-label="حذف ریموت پارکینگ ۲ از حافظه دزدگیر" title="حذف ریموت پارکینگ ۲">🗑️</button></div>
+      <p class="small mt" data-fa="کلیدهای A تا E هر ریموت به‌صورت مستقل به دستگاه اختصاص دارند. دکمه 🗑️ کنار هر ریموت، فرمان حذف همان ریموت از حافظه دزدگیر را می‌فرستد (PRK1_DEK / PRK2_DEK با رمز پیامک دستگاه شما)." data-en="Keys A–E are assigned independently. The 🗑️ button sends the delete-remote command for that parking remote (PRK1_DEK / PRK2_DEK with your device SMS password).">کلیدهای A تا E هر ریموت به‌صورت مستقل به دستگاه اختصاص دارند. دکمه 🗑️ کنار هر ریموت، فرمان حذف همان ریموت از حافظه دزدگیر را می‌فرستد (PRK1_DEK / PRK2_DEK با رمز پیامک دستگاه شما).</p>
     </div></details>
 
   <details class="acc"><summary>📡 <span data-fa="بخش ۷: اکسسوری‌های بی‌سیم (۱۶ کانال)" data-en="7. Wireless Accessories (16ch)">بخش ۷: اکسسوری‌های بی‌سیم (۱۶ کانال)</span><span class="chev">▾</span></summary>
@@ -648,8 +742,25 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
       </div>
     </div></details>
 
+  <details class="acc"><summary>ℹ️ <span data-fa="درباره ما (About)" data-en="About Us">درباره ما (About)</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <p class="small mb" data-fa="متن معرفی هناکو اینجا نوشته می‌شود و روی صفحه ورود (دکمه «درباره ما») هم نمایش داده می‌شود. می‌توانید متن را تایپ کنید یا یک فایل (متن/عکس/PDF) آپلود کنید." data-en="Write the HENACO introduction here; it also shows on the lock screen (About button). Type text or upload a file (text/image/PDF).">متن معرفی هناکو اینجا نوشته می‌شود و روی صفحه ورود (دکمه «درباره ما») هم نمایش داده می‌شود. می‌توانید متن را تایپ کنید یا یک فایل (متن/عکس/PDF) آپلود کنید.</p>
+      <div class="field"><label data-fa="متن درباره ما" data-en="About text">متن درباره ما</label><textarea id="aboutText" rows="5" style="width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#0a1c36;color:var(--ink)" placeholder="HENACO — Smart Security Solution"></textarea></div>
+      <div class="file-drop">
+        <div style="font-size:30px">☁️⬆️</div>
+        <b data-fa="آپلود فایل درباره ما" data-en="Upload About File">آپلود فایل درباره ما</b>
+        <p class="small" id="aboutFileName">—</p>
+        <input type="file" id="aboutFileInput" class="hidden" onchange="handleAboutFile(this)">
+        <button class="btn secondary smallbtn mt" onclick="document.getElementById('aboutFileInput').click()" data-fa="انتخاب فایل ⌄" data-en="Choose File ⌄">انتخاب فایل ⌄</button>
+      </div>
+      <button class="btn smallbtn" onclick="saveAbout()" data-fa="ذخیره درباره ما ✓" data-en="Save About ✓">ذخیره درباره ما ✓</button>
+      <p class="small mt" data-fa="وب‌سایت ما: " data-en="Our website: ">وب‌سایت ما: </p>
+      <a class="web-link" href="https://www.henaco.ir" target="_blank" rel="noopener">www.henaco.ir</a>
+    </div></details>
+
   <div class="card center">
     <p class="small">HENACO PWA • STM32F103RCT6 • SIM800C</p>
+    <p class="mt"><a class="web-link" href="https://www.henaco.ir" target="_blank" rel="noopener">www.henaco.ir</a></p>
     <button class="btn danger smallbtn mt" onclick="resetApp()" data-fa="بازنشانی کامل برنامه" data-en="Reset App Completely">بازنشانی کامل برنامه</button>
   </div>
 </section>
@@ -657,12 +768,18 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
 </div>
 
 <nav class="bottom-nav" id="bottomNav"><div class="bar">
-  <button data-nav="home" onclick="navGo('home')"><span class="ni">🏠</span><span data-fa="خانه" data-en="Home">خانه</span></button>
-  <button data-nav="relay" onclick="navGo('relay')"><span class="ni">⚡</span><span>Relay</span></button>
-  <button data-nav="park" onclick="navGo('park')"><span class="ni">🚗</span><span data-fa="پارکینگ" data-en="Parking">پارکینگ</span></button>
-  <button data-nav="settings" onclick="navGo('settings')"><span class="ni">⚙️</span><span data-fa="تنظیمات" data-en="Settings">تنظیمات</span></button>
+  <button data-nav="home" onclick="navGo('home')"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></span><span data-fa="خانه" data-en="Home">خانه</span></button>
+  <button data-nav="relay" onclick="navGo('relay')"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7V3M15 7V3"/><path d="M7 7h10v4a5 5 0 0 1-10 0V7z"/><path d="M12 16v5"/></svg></span><span data-fa="رله‌ها" data-en="Relay">رله‌ها</span></button>
+  <button data-nav="park" onclick="navGo('park')"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M4 8h16M4 12h16M4 16h16"/><path d="M5 21h14"/></svg></span><span data-fa="پارکینگ" data-en="Parking">پارکینگ</span></button>
+  <button data-nav="settings" onclick="navGo('settings')"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9L19 19M19 5l-2.1 2.1M7.1 16.9L5 19"/></svg></span><span data-fa="تنظیمات" data-en="Settings">تنظیمات</span></button>
 </div></nav>
 
+<div class="modal hidden" id="infoModal" onclick="if(event.target===this)closeInfo()">
+  <div class="modal-card">
+    <div style="display:flex;align-items:center;gap:10px"><h3 id="infoTitle" style="flex:1;margin:0">—</h3><button class="icon-btn" onclick="closeInfo()" aria-label="بستن">✕</button></div>
+    <div id="infoBody" class="mt"></div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -683,13 +800,34 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
    Internet mode sends the same body to the configured Host.
 ================================================================== */
 const $=id=>document.getElementById(id);
+const isAndroidNative=!!(window.HenacoAndroid&&typeof window.HenacoAndroid.request==='function');
+const nativeRequests=new Map();let nativeSerial=0;
+window.HenacoNativeResult=(id,res)=>{const ticket=nativeRequests.get(id);if(!ticket)return;nativeRequests.delete(id);res&&res.ok?ticket.resolve(res.data):ticket.reject(res||{code:'NATIVE_ERROR'})};
+function nativeCall(method,args={}){return new Promise((resolve,reject)=>{
+  if(!isAndroidNative){reject({code:'UNAVAILABLE'});return}
+  const id=String(++nativeSerial);nativeRequests.set(id,{resolve,reject});
+  try{window.HenacoAndroid.request(id,method,JSON.stringify(args))}catch(e){nativeRequests.delete(id);reject({code:'NATIVE_ERROR'})}
+})}
+function nativeError(e){const code=e&&e.code;switch(code){
+  case 'PERMISSION_DENIED':return t('مجوز لازم داده نشده؛ تنظیمات اندروید ← برنامه‌ها ← HENACO ← مجوزها','Permission denied; Android settings → Apps → HENACO → Permissions');
+  case 'NO_SIM':return t('سیم‌کارت انتخابی فعال نیست؛ سیم ۱ یا ۲ را بررسی کنید.','Selected SIM is inactive; check SIM 1 or 2.');
+  case 'INVALID_SMS':return t('شماره یا متن پیامک نامعتبر است.','Invalid SMS number or text.');
+  case 'SMS_TIMEOUT':return t('وضعیت ارسال نامشخص است؛ پیش از ارسال مجدد بررسی کنید.','SMS status unknown; check before retrying.');
+  case 'SMS_FAILED':return t('ارسال ناموفق بود؛ آنتن، اعتبار و سیم‌کارت را بررسی کنید.','SMS failed; check coverage, balance and SIM.');
+  case 'QR_NOT_FOUND':return t('QR پیدا نشد؛ عکس واضح‌تر انتخاب کنید.','QR not found; choose a clearer image.');
+  case 'CAMERA_UNAVAILABLE':return t('دوربین در دسترس نیست یا برنامهٔ دیگری از آن استفاده می‌کند.','Camera unavailable or in use by another app.');
+  case 'IMAGE_UNREADABLE':return t('خواندن عکس ممکن نشد.','Could not read the image.');
+  case 'CANCELLED':return t('لغو شد.','Cancelled.');
+  case 'BUSY':return t('لطفاً صبر کنید تا عملیات قبلی تمام شود.','Please wait for the previous operation.');
+  default:return t('عملیات اندروید انجام نشد.','Android action could not be completed.');
+}}
 const t=(fa,en)=>S.lang==='en'?en:fa;
 let S=null;
 const DEF=()=>({lang:'fa',pin:'0000',perms:{},comm:'sms',host:'',simSlot:1,
   devices:[],active:-1,pendingReg:null,verifyCode:'',
   authorized:[{number:'',type:'both'}],users:[],timers:[],accessories:[],
   zoneNames:Array.from({length:12},(_,i)=>''),relayStates:{},log:[],smsDirect:true,
-  installer:{model:'STM32F103RCT6',name:'',phone:'',info:'',address:'',note:''},zoneMode:1,role:'user',alarmArmed:false,lastAction:'',lastTarget:'',fontSize:'m',bt:{smsSent:false,connected:false,tries:0}});
+  installer:{model:'STM32F103RCT6',name:'',phone:'',info:'',address:'',note:'',deviceId:''},manualFile:null,aboutText:'',aboutFile:null,uploadedFile:null,zoneMode:1,role:'user',alarmArmed:false,lastAction:'',lastTarget:'',fontSize:'m',bt:{smsSent:false,connected:false,tries:0}});
 function save(){try{localStorage.setItem('henaco_v1',JSON.stringify(S))}catch(e){}}
 function load(){try{const r=localStorage.getItem('henaco_v1')||localStorage.getItem('vir'+'on_v1');S=r?Object.assign(DEF(),JSON.parse(r)):DEF()}catch(e){S=DEF()}}
 const dev=()=>S.devices[S.active]||null;
@@ -700,12 +838,12 @@ function applyLang(){
   document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='en'?'ltr':'rtl';
   document.querySelectorAll('[data-fa]').forEach(el=>{el.textContent=S.lang==='en'?el.dataset.en:el.dataset.fa});
   $('langBtnSplash').textContent=S.lang==='en'?'فارسی | EN':'EN | فارسی';
-  renderAll();
+  renderAll();if(isAndroidNative){updateNativeCopy();refreshNativePermissions()}
 }
 function toggleLang(){S.lang=S.lang==='fa'?'en':'fa';save();applyLang();toast(t('زبان برنامه تغییر کرد','Language changed'))}
 
 /* ---------- navigation ---------- */
-function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);
+function go(id){if(id!=='scr-register'&&scanStream)stopScan();document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);
   $('bottomNav').classList.toggle('show',id==='scr-user'||id==='scr-installer');}
 function lockShake(){toast(t('برای ورود رمز ۴ رقمی را وارد کنید','Enter the 4-digit PIN'))}
 const BACK_MAP={'scr-register':'scr-splash','scr-verify':'scr-register','scr-comm':'scr-verify','scr-role':'scr-lock','scr-user':'scr-role','scr-installer':'scr-role','scr-settings':null};
@@ -723,9 +861,40 @@ function togglePerm(el){el.classList.toggle('on');const k=el.dataset.perm;S.perm
   if(k==='notif'&&S.perms[k]&&'Notification'in window)Notification.requestPermission().catch(()=>{});
   if(k==='camera'&&S.perms[k]){navigator.mediaDevices&&navigator.mediaDevices.getUserMedia({video:true}).then(s=>s.getTracks().forEach(tr=>tr.stop())).catch(()=>{})}
   save()}
-function acceptPerms(){save();toast(t('مجوزها ثبت شد ✓','Permissions saved ✓'));setTimeout(()=>{if(S.devices.length){go('scr-lock')}else{go('scr-register')}},350)}
-function denyPerms(){toast(t('بدون مجوزهای ضروری، ثبت دستگاه و اسکن QR ممکن نیست اگر رد کردید. برای فعال‌سازی مجدد: تنظیمات گوشی ← برنامه‌ها ← HENACO ← مجوزها','Essential permissions denied. To re-enable: Phone Settings ← Apps ← HENACO ← Permissions'),true)}
+function continueAfterPermissions(){save();if(S.devices.length)go('scr-lock');else go('scr-register')}
+function updateNativeCopy(){
+  if(!isAndroidNative)return;
+  $('webPermissionCard').classList.add('hidden');$('androidPermissionCard').classList.remove('hidden');
+  $('androidPermissionSettings').classList.remove('hidden');$('nativeSettingsButton').classList.remove('hidden');$('denyPermsBtn').classList.add('hidden');
+  $('permHint').textContent=t('برای ارسال مستقیم و اسکن، مجوزهای زیر را در پنجرهٔ واقعی اندروید تأیید کنید. گالری فقط به فایل انتخابی دسترسی دارد.','Allow the following Android permissions for direct SMS and scanning. The picker only accesses your selected file.');
+  $('acceptPermsBtn').textContent=t('اعطای همه مجوزهای لازم و ادامه','Allow all required permissions & continue');
+  $('directSmsTitle').textContent=t('ارسال مستقیم پیامک','Direct SMS');
+  $('directSmsDescription').textContent=t('با زدن هر فرمان، پیامک از سیم‌کارت انتخاب‌شده ارسال می‌شود؛ بدون باز شدن برنامه پیامک.','Each command sends an SMS using the selected SIM, without opening Messages.');
+  $('directSmsSettingDescription').textContent=t('ارسال مستقیم فرمان‌ها از سیم‌کارت انتخاب‌شده (بدون باز شدن برنامه پیامک)','Send commands from the selected SIM without opening Messages');
+}
+function showPermissionState(state){
+  if(!state)return;
+  Object.assign(S.perms,state);save();
+  document.querySelectorAll('[data-native-perm]').forEach(button=>{
+    const yes=!!state[button.dataset.nativePerm];
+    button.textContent=yes?t('مجاز ✓','Allowed ✓'):t('اعطا','Allow');
+    button.classList.toggle('on',yes);button.setAttribute('aria-label',yes?t('مجاز','Allowed'):t('درخواست مجوز','Request permission'));
+  });
+}
+async function refreshNativePermissions(){if(!isAndroidNative||!S)return;try{showPermissionState(await nativeCall('permissions'))}catch(e){}}
+async function requestNativePermission(key){try{const p=await nativeCall('requestPermissions',{key});showPermissionState(p);if(!p[key])toast(nativeError({code:'PERMISSION_DENIED'}),true)}catch(e){toast(nativeError(e),true)}}
+async function openNativeSettings(){try{await nativeCall('settings')}catch(e){toast(nativeError(e),true)}}
+async function acceptPerms(){
+  if(!isAndroidNative){save();continueAfterPermissions();return}
+  const b=$('acceptPermsBtn');if(b.disabled)return;b.disabled=true;
+  try{const p=await nativeCall('requestPermissions',{key:'all'});showPermissionState(p);
+    if(p.sms_send&&p.sim&&p.camera){toast(t('مجوزهای اندروید تأیید شدند ✓','Android permissions granted ✓'));continueAfterPermissions()}
+    else toast(t('بعضی مجوزها رد شدند؛ از تنظیمات دوباره فعال کنید یا بدون آن‌ها ادامه دهید.','Some permissions were denied; use Settings or continue without them.'),true)
+  }catch(e){toast(nativeError(e),true)}finally{b.disabled=false}
+}
+function denyPerms(){toast(t('بدون مجوزهای ضروری می‌توانید شناسه را دستی وارد کنید.','You can enter the ID manually without camera permission.'),true);continueAfterPermissions()}
 async function pickContact(targetId){
+  if(isAndroidNative){try{const res=await nativeCall('pickContact');let n=String(res.number||'').replace(/\D/g,'');if(n.startsWith('98')&&n.length===12)n='0'+n.slice(2);$(targetId).value=cleanPhone11(n)}catch(e){if(e.code!=='CANCELLED')toast(nativeError(e),true)}return}
   try{
     if('contacts'in navigator&&'ContactsManager'in window&&navigator.contacts.select){
       const props=['tel'];const sel=await navigator.contacts.select(props,{multiple:false});
@@ -736,6 +905,10 @@ async function pickContact(targetId){
 }
 
 /* ---------- QR scan ---------- */
+function fitDeviceId(el){if(!el)return;const n=el.value.length;el.style.fontSize=n>80?'11px':n>50?'12px':'';el.style.letterSpacing=n>50?'0px':''}
+function fitPhone11(el){if(!el)return;el.value=el.value.replace(/[^0-9]/g,'').slice(0,11)}
+function cleanPhone11(v){return String(v||'').replace(/[^0-9]/g,'').slice(0,11)}
+function validPhone11(v,required){const c=cleanPhone11(v);if(!c&&!required)return true;return c.length===11}
 let scanStream=null,scanTimer=null,scanBusy=false;
 function extractDeviceId(raw){
   if(!raw)return '';
@@ -760,7 +933,20 @@ async function decodeFrame(v){
     return res?res.data:'';
   }catch(e){return ''}
 }
+let nativeScanBusy=false;
+async function nativeScan(method){
+  if(nativeScanBusy)return;nativeScanBusy=true;
+  const status=$('scanStatus');status.textContent=t('در حال باز کردن اسکنر اندروید…','Opening Android scanner…');
+  const btn=$('scanBtn');btn.disabled=true;
+  try{
+    const reply=await nativeCall(method,{en:S.lang==='en'});
+    if(reply&&reply.raw){const id=extractDeviceId(reply.raw);if(!id)throw {code:'QR_NOT_FOUND'};$('regDeviceId').value=id;fitDeviceId($('regDeviceId'));status.textContent=t('شناسه خوانده شد ✓','ID read ✓')+' — '+id;toast(t('شناسه دستگاه خوانده شد ✓','Device ID read ✓'))}
+  }catch(e){status.textContent=nativeError(e);if(e.code!=='CANCELLED')toast(nativeError(e),true)}
+  finally{nativeScanBusy=false;btn.disabled=false;refreshNativePermissions()}
+}
+function chooseQrPhoto(){if(isAndroidNative)nativeScan('scanGallery');else $('qrPhotoInput').click()}
 async function startScan(){
+  if(isAndroidNative){await nativeScan('scanCamera');return}
   if(scanStream)return;
   const v=$('qrVideo');$('scanStatus').textContent=t('در حال درخواست دسترسی دوربین…','Requesting camera…');
   const okMsg=()=>{$('scanStatus').textContent=t('QR Code را جلوی دوربین بگیرید…','Point the camera at the QR code…')};
@@ -774,7 +960,7 @@ async function startScan(){
     scanTimer=setInterval(async()=>{
       if(!scanStream||scanBusy)return;scanBusy=true;
       try{const raw=await decodeFrame(v);ticks++;
-        if(raw){const id=extractDeviceId(raw);$('regDeviceId').value=id;stopScan();toast(t('شناسه دستگاه خوانده شد ✓','Device ID read ✓')+' — '+id);return}
+        if(raw){const id=extractDeviceId(raw);$('regDeviceId').value=id;fitDeviceId($('regDeviceId'));stopScan();toast(t('شناسه دستگاه خوانده شد ✓','Device ID read ✓')+' — '+id);return}
         if(ticks===8)$('scanStatus').textContent=t('در حال اسکن… QR را آرام و مستقیم جلوی دوربین نگه دارید.','Scanning… hold the QR steady facing the camera.');
       }catch(e){}finally{scanBusy=false}
     },350);
@@ -800,7 +986,7 @@ async function scanQrPhoto(input){
       const r=jsQR(data.data,data.width,data.height,{inversionAttempts:'attemptBoth'});
       if(r)raw=r.data;
     }
-    if(raw){const id=extractDeviceId(raw);$('regDeviceId').value=id;$('scanStatus').textContent=t('شناسه از عکس خوانده شد ✓','ID read from photo ✓')+' — '+id;toast(t('شناسه دستگاه از عکس خوانده شد ✓','Device ID read from photo ✓'))}
+    if(raw){const id=extractDeviceId(raw);$('regDeviceId').value=id;fitDeviceId($('regDeviceId'));$('scanStatus').textContent=t('شناسه از عکس خوانده شد ✓','ID read from photo ✓')+' — '+id;toast(t('شناسه دستگاه از عکس خوانده شد ✓','Device ID read from photo ✓'))}
     else{$('scanStatus').textContent=t('QR در این عکس پیدا نشد؛ عکس واضح‌تر و نزدیک‌تر بگیرید یا دستی وارد کنید.','No QR found in this photo; take a clearer closer photo or type it manually.');toast(t('QR در عکس پیدا نشد','QR not found in photo'),true)}
   }catch(e){$('scanStatus').textContent=t('خواندن عکس ممکن نشد؛ شناسه را دستی وارد کنید.','Could not read the photo; type the ID manually.')}
   input.value='';
@@ -811,6 +997,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&scanStream
 function submitRegistration(){
   const id=$('regDeviceId').value.trim(),um=$('regUserMobile').value.trim(),as=$('regAlarmSim').value.trim();
   if(!id||!um||!as){toast(t('هر سه فیلدdevice ID، موبایل مدیر و سیم‌کارت دزدگیر الزامی است.','Device ID, admin mobile and alarm SIM are all required.'),true);return}
+  if(!validPhone11(um,true)||!validPhone11(as,true)){toast(t('شماره موبایل باید دقیقاً ۱۱ رقم باشد (بیشتر از ۱۱ رقم قبول نمی‌شود).','Mobile numbers must be exactly 11 digits (more than 11 is not accepted).'),true);return}
   if(S.devices.length>=10){toast(t('حداکثر ۱۰ دستگاه مجاز است.','Maximum 10 devices reached.'),true);return}
   const existing=S.devices.find(d=>d.id===id);
   if(existing&&existing.master){toast(t('این دستگاه قبلاً مدیر اصلی دارد؛ ثبت اولیه مجدد ممکن نیست.','This device already has a Master Admin; re-registration is blocked.'),true);return}
@@ -820,7 +1007,7 @@ function sendVerifyCode(){
   S.verifyCode=String(Math.floor(10000000+Math.random()*90000000));save();
   $('simSms').classList.remove('hidden');
   $('simSms').innerHTML='✉️ <b>SMS</b> ('+t('شبیه‌سازی پیامک دریافتی','Simulated incoming SMS')+')<br><b>To:</b> '+S.pendingReg.userMobile+'<br>HENACO Code: <b dir="ltr">'+S.verifyCode+'</b>';
-  $('verifyText').textContent=t('کد تأیید هشت‌رقمی به شماره مدیر اصلی ('+S.pendingReg.userMobile+') ارسال شد.','An 8-digit code was sent to the Master Admin number ('+S.pendingReg.userMobile+').');
+  $('verifyText').textContent=t('کد تأیید آزمایشی برای مدیر اصلی ('+S.pendingReg.userMobile+')؛ این پیامک واقعی نیست.','Demo 8-digit code for the Master Admin ('+S.pendingReg.userMobile+'); no real SMS is sent.');
   document.querySelectorAll('#codeBox input').forEach(i=>i.value='');go('scr-verify');
   // simulated SMS arrives inside the app -> auto-fill the 8 boxes
   const codeStr=S.verifyCode;
@@ -834,9 +1021,10 @@ function confirmCode(){
   if(code!==S.verifyCode){$('verifyErr').textContent=t('کد نادرست است. دوباره تلاش کنید.','Wrong code. Try again.');return}
   $('verifyErr').textContent='';
   const p=S.pendingReg;
-  S.devices.push({id:p.id,name:p.id,userMobile:p.userMobile,alarmSim:p.alarmSim,smsPass:'00000000',operator:'ایرانسل',master:p.userMobile,zoneNames:Array.from({length:12},()=>'')});
+  S.installer.deviceId=p.id;
+  S.devices.push({id:p.id,name:t('دزدگیر هناکو','HENACO Alarm'),userMobile:p.userMobile,alarmSim:p.alarmSim,smsPass:'00000000',operator:'ایرانسل',master:p.userMobile,zoneNames:Array.from({length:12},()=>'')});
   S.active=S.devices.length-1;S.pendingReg=null;save();
-  toast(t('دزدگیر «'+p.id+'» ذخیره شد ✓','Alarm "'+p.id+'" saved ✓'));renderDeviceSelect();if(typeof renderDeviceList==='function')renderDeviceList();go('scr-comm');
+  toast(t('دزدگیر ذخیره شد ✓ شناسه دستگاه در بخش نصاب ← مشخصات دستگاه قرار گرفت.','Alarm saved ✓ Device ID moved to Installer → Device Specs.'));renderDeviceSelect();if(typeof renderDeviceList==='function')renderDeviceList();go('scr-comm');
 }
 function codeBoxInputs(){return [...document.querySelectorAll('#codeBox input')]}
 function fillCodeBoxes(str,startIdx){
@@ -907,17 +1095,32 @@ function enterRole(r){S.role=r;save();if(r==='installer'){go('scr-installer');lc
 /* ---------- command engine ---------- */
 function buildBody(action){return '@@@'+smsPass()+' '+action+'####'}
 function smsUriFor(num,body){const sep=/iPhone|iPad|iPod/.test(navigator.userAgent)?'&':'?';return 'sms:'+(num||'')+sep+'body='+encodeURIComponent(body)}
-function openSmsDirect(entry){
-  const uri=smsUriFor(entry.target||(dev()?dev().alarmSim:''),entry.body);
+function openSmsComposer(entry){
+  const uri=smsUriFor(entry.target,entry.body);
+  try{const a=document.createElement('a');a.href=uri;a.style.display='none';document.body.appendChild(a);a.click();a.remove();return true}catch(e){return false}
+}
+function updateSmsLog(entry,status){entry.status=status;save();renderLog()}
+function addLog(entry){S.log.unshift(entry);S.log=S.log.slice(0,40);save();renderLog();}
+async function sendSmsEntry(entry){
+  if(entry.pending)return false;
+  entry.pending=true;entry.slot=entry.slot||S.simSlot;
+  updateSmsLog(entry,isAndroidNative?t('در حال ارسال از سیم‌کارت '+entry.slot+'…','Sending using SIM '+entry.slot+'…'):t('در حال باز کردن برنامه پیامک…','Opening Messages…'));
   try{
-    const a=document.createElement('a');a.href=uri;a.style.display='none';document.body.appendChild(a);a.click();a.remove();return true;
-  }catch(e){
-    try{window.location.href=uri;return true}catch(_){return false}
-  }
+    if(isAndroidNative){
+      await nativeCall('sendSms',{number:entry.target,body:entry.body,slot:entry.slot});
+      updateSmsLog(entry,t('پیامک ارسال شد ✓ — اجرای فرمان در دستگاه هنوز تأیید نشده','SMS sent ✓ — alarm execution not confirmed'));
+      if(entry.action==='LOCK'||entry.action==='UNLOCK'){S.alarmArmed=entry.action==='LOCK';save();renderAlarmState()}
+      toast(t('پیامک ارسال شد ✓','SMS sent ✓'));return true;
+    }
+    if(!openSmsComposer(entry))throw {code:'UNAVAILABLE'};
+    updateSmsLog(entry,t('برنامه پیامک باز شد؛ ارسال را در گوشی تأیید کنید.','Messages opened; confirm sending on your phone.'));
+    return false;
+  }catch(e){updateSmsLog(entry,nativeError(e));toast(nativeError(e),true);return false}
+  finally{entry.pending=false;save();renderLog();if(isAndroidNative)refreshNativePermissions()}
 }
 function toggleSmsDirect(){
   S.smsDirect=S.smsDirect===false?true:false;save();renderSmsDirectUI();
-  toast(S.smsDirect?t('ارسال مستقیم پیامک روشن شد ✉️ با زدن هر فرمان، برنامه پیامک باز می‌شود.','Direct SMS is ON ✉️ Tapping a command opens the SMS app.'):t('ارسال مستقیم خاموش شد؛ فرمان‌ها فقط در سوابق ثبت می‌شوند.','Direct SMS OFF; commands are only logged.'));
+  toast(S.smsDirect?(isAndroidNative?t('ارسال مستقیم پیامک روشن شد.','Direct SMS enabled.'):t('هر فرمان برنامه پیامک را باز می‌کند.','Each command opens Messages.')):t('ارسال مستقیم خاموش شد؛ فرمان‌ها فقط در سوابق ثبت می‌شوند.','Direct SMS OFF; commands are only logged.'));
 }
 function renderSmsDirectUI(){
   const on=S.smsDirect!==false;
@@ -926,59 +1129,52 @@ function renderSmsDirectUI(){
 }
 function testSmsDirect(){
   if(!dev()){toast(t('ابتدا دستگاه را ثبت کنید.','Register a device first.'),true);return}
-  if(S.comm!=='sms'){toast(t('تست پیامک فقط در حالت SMS فعال است؛ روش ارتباط را SMS انتخاب کنید.','SMS test works in SMS mode only; select SMS connection.'),true);return}
-  const entry={time:new Date().toLocaleTimeString('fa-IR'),body:'HENACO SMS TEST',label:t('✉️ تست ارسال مستقیم پیامک','✉️ Direct SMS test'),via:'sms',status:t('در حال باز کردن برنامه پیامک…','Opening SMS app…'),target:dev().alarmSim};
-  S.log.unshift(entry);S.log=S.log.slice(0,40);save();renderLog();
-  if(openSmsDirect(entry)){entry.status=t('برنامه پیامک باز شد؛ این فقط پیام تست است (فرمان دستگاه نیست) — با ارسال، اتصال SMS را بررسی کنید.','SMS app opened; this is only a test text (not a device command) — send it to verify SMS connection.');save();renderLog()}
-  else{entry.status=t('باز نشد — از دکمه سوابق استفاده کنید.','Could not open — use the log button.');save();renderLog()}
+  if(S.comm!=='sms'){toast(t('تست پیامک فقط در حالت SMS فعال است.','Select SMS connection first.'),true);return}
+  const entry={time:new Date().toLocaleTimeString('fa-IR'),body:'HENACO SMS TEST',label:t('✉️ تست ارسال مستقیم پیامک','✉️ Direct SMS test'),via:'sms',status:'',target:dev().alarmSim,slot:S.simSlot};
+  addLog(entry);sendSmsEntry(entry);
 }
 const relayTimers={};
 function sendCmd(action,label,opts){
   if(!dev()){toast(t('ابتدا دستگاه را ثبت کنید.','Register a device first.'),true);return}
   const body=buildBody(action);
   const wantDirect=S.comm==='sms'&&S.smsDirect!==false&&(!opts||opts.direct!==false);
-  const entry={time:new Date().toLocaleTimeString('fa-IR'),body,label:label||action,via:S.comm,status:localStatusFor(wantDirect),target:dev().alarmSim};
-  S.lastAction=label||action;S.lastTarget=dev().alarmSim;S.log.unshift(entry);S.log=S.log.slice(0,40);save();renderLog();
-  if(action==='LOCK'){S.alarmArmed=true}if(action==='UNLOCK'){S.alarmArmed=false}save();renderAlarmState();
+  const entry={time:new Date().toLocaleTimeString('fa-IR'),body,label:label||action,action,via:S.comm,status:localStatusFor(wantDirect),target:dev().alarmSim,slot:S.simSlot};
+  S.lastAction=label||action;S.lastTarget=dev().alarmSim;addLog(entry);
   let done;
   if(S.comm==='internet'&&S.host){
-    const ctrl=new AbortController();const to=setTimeout(()=>ctrl.abort(),6000);
+    const ctrl=new AbortController();const timeout=setTimeout(()=>ctrl.abort(),6000);
     done=fetch(S.host.replace(/\/$/,'')+'/command',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({body,device:dev().id,simSlot:S.simSlot}),signal:ctrl.signal})
-      .then(async r=>{clearTimeout(to);entry.status=r.ok?t('تأیید شد ✓ (از سرور)','Acknowledged ✓ (server)'):t('خطای سرور: ','Server error: ')+r.status})
-      .catch(()=>{clearTimeout(to);entry.status=t('ارسال شد — پاسخ واقعی دستگاه در این حالت شبیه‌سازی است','Sent — device reply simulated in this mode')});
-  }else if(wantDirect){
-    done=new Promise(res=>setTimeout(()=>{entry.status=t('برنامه پیامک باز شد ✉️ ارسال را در برنامه پیامک گوشی تأیید کنید؛ پاسخ دستگاه با پیامک برمی‌گردد.','SMS app opened ✉️ Confirm sending in your SMS app; the device reply comes back by SMS.');save();renderLog();res()},400));
-    // باز کردن مستقیم برنامه پیامک گوشی (بعد از ذخیره سابقه، تا با خروج از برنامه چیزی گم نشود)
-    setTimeout(()=>{openSmsDirect(entry)},60);
-  }else{
-    done=new Promise(res=>setTimeout(()=>{entry.status=t('ارسال شد ✓ — در انتظار پاسخ SMS دستگاه','Sent ✓ — awaiting SMS reply from device');res()},900));
-  }
-  done.then(()=>{save();renderLog()});
-  toast(t('فرمان ارسال شد: ','Command sent: ')+body);
+      .then(r=>{updateSmsLog(entry,r.ok?t('سرور فرمان را پذیرفت ✓ — اجرای دستگاه تأیید نشده','Server accepted ✓ — device execution unconfirmed'):t('خطای سرور: ','Server error: ')+r.status);return r.ok})
+      .catch(()=>{updateSmsLog(entry,t('خطای ارتباط با سرور؛ ارسال تأیید نشد','Server connection failed; send not confirmed'));return false}).finally(()=>clearTimeout(timeout));
+  }else if(wantDirect){done=sendSmsEntry(entry)}
+  else{done=Promise.resolve(false);toast(t('فرمان در سوابق ثبت شد؛ ارسال نشده است.','Command logged; not sent.'))}
+  Object.defineProperty(entry,'done',{value:done,enumerable:false});
   return entry;
 }
 function localStatusFor(wantDirect){
-  if(S.comm==='sms')return wantDirect?t('در حال باز کردن برنامه پیامک گوشی…','Opening phone SMS app…'):t('ثبت شد — برای ارسال از دکمه سوابق استفاده کنید','Logged — use the log button to send');
-  return t('در انتظار تأیید دستگاه…','Waiting for device ack…');
+  if(S.comm==='sms')return wantDirect?t('آماده ارسال…','Ready to send…'):t('ثبت شد — ارسال نشده است','Logged — not sent');
+  return t('در انتظار پاسخ سرور…','Waiting for server response…');
 }
-function openSmsApp(bodyJson){
-  const e=JSON.parse(decodeURIComponent(bodyJson));openSmsDirect(e);
+function retrySmsFromLog(i){
+  const entry=S.log[i];if(!entry||entry.via!=='sms'||entry.pending)return;
+  if(!confirm(t('پیامک به '+entry.target+' دوباره ارسال شود؟','Send SMS again to '+entry.target+'?')))return;
+  sendSmsEntry(entry)
 }
 function renderLog(){
   const el=$('cmdLog');if(!el)return;
   if(!S.log.length){el.innerHTML='<p class="small">—</p>';return}
-  el.innerHTML=S.log.map((e,i)=>'<div class="log-item"><b>'+escapeHtml(e.label)+'</b> <span class="small">'+e.time+' • '+e.via+'</span><br><code>'+escapeHtml(e.body)+'</code><br><span class="small">'+escapeHtml(e.status)+'</span>'+(S.comm==='sms'?'<br><button class="mini-btn mt" onclick=\'openSmsApp("'+encodeURIComponent(JSON.stringify(e))+'")\'>✉️ '+t('ارسال مستقیم با پیامک','Send directly via SMS')+'</button>':'')+'</div>').join('');
+  el.innerHTML=S.log.map((e,i)=>'<div class="log-item"><b>'+escapeHtml(e.label)+'</b> <span class="small">'+escapeHtml(e.time)+' • '+escapeHtml(e.via)+'</span><br><code>'+escapeHtml(e.body)+'</code><br><span class="small">'+escapeHtml(e.status)+'</span>'+(e.via==='sms'?'<br><button class="mini-btn mt" '+(e.pending?'disabled':'')+' onclick="retrySmsFromLog('+i+')">✉️ '+t('ارسال از سوابق','Send from log')+'</button>':'')+'</div>').join('');
 }
 function clearLog(){S.log=[];save();renderLog()}
 function renderAlarmState(){
   const p=$('alarmStatePill');if(!p)return;
-  p.innerHTML=S.alarmArmed?t('🔒 مسلح (LOCK)','🔒 Armed (LOCK)'):t('🔓 غیرمسلح (UNLOCK)','🔓 Disarmed (UNLOCK)');
+  p.innerHTML=S.alarmArmed?t('🔒 آخرین درخواست: LOCK','🔒 Last request: LOCK'):t('🔓 آخرین وضعیت محلی: UNLOCK','🔓 Local state: UNLOCK');
   const tl=$('tileLock'),tu=$('tileUnlock');if(tl)tl.classList.toggle('armed',S.alarmArmed);if(tu)tu.classList.toggle('armed',!S.alarmArmed);
 }
 function escapeHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
 /* ---------- dashboard / zones ---------- */
-function setSimSlot(n){S.simSlot=n;save();renderSimSeg();toast(t('سیم‌کارت '+n+' انتخاب شد — در PWA پیامک با سیم پیش‌فرض گوشی می‌رود؛ انتخاب واقعی در APK','SIM '+n+' selected — in PWA SMS uses the default phone SIM; real slot selection is in the APK'))}
+function setSimSlot(n){S.simSlot=n;save();renderSimSeg();toast(isAndroidNative?t('سیم‌کارت '+n+' برای ارسال انتخاب شد','SIM '+n+' selected for sending'):t('سیم‌کارت '+n+' انتخاب شد — در PWA انتخاب نهایی در برنامه پیامک گوشی است','SIM '+n+' selected — PWA uses the phone Messages app'))}
 function renderSimSeg(){$('sim1Btn')&&$('sim1Btn').classList.toggle('on',S.simSlot===1);$('sim2Btn')&&$('sim2Btn').classList.toggle('on',S.simSlot===2)}
 function setZoneMode(m){S.zoneMode=m;save();const sel=$('deviceModeSelect');if(sel)sel.value=String(m);renderModeHint();renderDashboard()}
 function modeExplain(action){
@@ -998,7 +1194,7 @@ function modeExplain(action){
 function mainCmd(action){
   const labels={LOCK:'🔒 LOCK',UNLOCK:'🔓 UNLOCK',SILENT:'🔕 SILENT',PAGER:'📣 PAGER'};
   sendCmd(action,labels[action]||action);
-  const ex=modeExplain(action);if(ex)setTimeout(()=>toast(ex),500);
+  // The actual SMS result is shown by the command engine.
 }
 function renderModeHint(){const h=$('modeHint');if(!h)return;h.textContent=S.zoneMode===2?t('MODE2 — قفل: زون ۱-۲ • سایلنت: زون ۳-۴ • پیجر: زون ۵-۶ • آنلاک: همه خاموش','MODE2 — Lock: zones 1-2 • Silent: 3-4 • Pager: 5-6 • Unlock: all off'):t('MODE1 — قفل: زون ۱ تا ۶ • سایلنت (نیم‌پارت): ۱-۲-۳ • پیجر: ۴-۵-۶ • آنلاک: همه خاموش','MODE1 — Lock: zones 1-6 • Silent (half): 1-2-3 • Pager: 4-5-6 • Unlock: all off')}
 function sendSelectedMode(){
@@ -1029,7 +1225,7 @@ function renderDashboard(){
   const tp=$('targetSimPill');if(tp)tp.textContent='📱 '+(S.comm==='sms'?t('ارسال پیامک به: ','SMS to: '):'')+(dev().alarmSim||'—')+' • '+t('سیم‌کارت ','SIM ')+S.simSlot;
   const lp=$('lastActionPill');if(lp)lp.textContent=S.lastAction?t('آخرین فرمان: ','Last command: ')+S.lastAction:t('هنوز فرمانی ارسال نشده','No command sent yet');
   const ms=$('deviceModeSelect');if(ms)ms.value=String(S.zoneMode||1);renderModeHint();
-  $('dashDeviceName').textContent=dev().name+' • '+dev().id;
+  $('dashDeviceName').textContent=dev().name||dev().id;
   $('roleDeviceInfo').textContent=dev().name+' — '+dev().alarmSim+' — '+(S.comm==='sms'?'SMS':'🌐 '+S.host);
   refreshConnStatus();renderSimSeg();renderZones();renderRelays();renderLog();renderAlarmState();renderSmsDirectUI();
 }
@@ -1037,21 +1233,31 @@ function renderDashboard(){
 /* ---------- parking ---------- */
 function parkPress(n,key,btn){
   const lcd=$('lcd'+n);const led=$('led'+n);
-  lcd.textContent='✓ SENT: PRK'+n+key;lcd.classList.add('lit');if(led)led.classList.add('lit');
-  if(btn)btn.style.transform='scale(.9)';
-  setTimeout(()=>{lcd.classList.remove('lit');if(led)led.classList.remove('lit');lcd.textContent='HENACO • PRK'+n+' READY';if(btn)btn.style.transform=''},3000);
-  sendCmd('PRK'+n+key,'🚗 PRK'+n+key);
+  if(lcd){lcd.textContent='CMD: PRK'+n+key;lcd.classList.add('lit')}
+  if(led)led.classList.add('lit');
+  if(btn){btn.classList.add('hit');btn.style.transform=''}
   if('navigator' in window&&navigator.vibrate)navigator.vibrate(40);
+  sendCmd('PRK'+n+key,'🚗 PRK'+n+key);
+  setTimeout(()=>{if(lcd){lcd.classList.remove('lit');lcd.textContent='HENACO • PRK'+n+' READY'}if(led)led.classList.remove('lit');if(btn)btn.classList.remove('hit')},1000);
+}
+
+function deleteParkingRemote(n){
+  const action='PRK'+n+'_DEK';
+  if(!confirm(t('ریموت پارکینگ '+n+' از حافظه دزدگیر حذف شود؟\nفرمان ارسالی: '+buildBody(action),'Delete parking remote '+n+' from alarm memory?\nCommand: '+buildBody(action))))return;
+  const lcd=$('lcd'+n);if(lcd){lcd.textContent='🗑 DELETING PRK'+n+'...';lcd.classList.add('lit')}
+  sendCmd(action,'🗑️ PRK'+n+'_DEK — '+t('حذف ریموت پارکینگ '+n+' از حافظه دزدگیر','Delete parking remote '+n+' from alarm memory'));
+  setTimeout(()=>{if(lcd){lcd.classList.remove('lit');lcd.textContent='HENACO • PRK'+n+' READY'}},1200);
 }
 
 /* ---------- relays ---------- */
 function relayState(i){const k='d'+(S.active||0)+'_r'+i;if(!S.relaysStates)S.relaysStates={};if(!S.relaysStates[k])S.relaysStates[k]={mode:'off',remain:0};return S.relaysStates[k]}
 function timerVals(i){
   const st=relayState(i), tt=st.timer||{h:'00',m:'00',s:'10'};
-  const gv=(id,fb)=>{const el=$(id+i); const v=el?parseInt(el.value,10):NaN; return isNaN(v)?fb:v};
-  let hh=Math.min(99,Math.max(0,gv('th',parseInt(tt.h,10)||0)));
-  let mm=Math.min(59,Math.max(0,gv('tm',parseInt(tt.m,10)||0)));
-  let ss=Math.min(59,Math.max(0,gv('ts',parseInt(tt.s,10)||10)));
+  const pi=(v,fb)=>{const n=parseInt(v,10);return isNaN(n)?fb:n};
+  const gv=(id,fb)=>{const el=$(id+i); return el?pi(el.value,fb):fb};
+  let hh=Math.min(99,Math.max(0,gv('th',pi(tt.h,0))));
+  let mm=Math.min(59,Math.max(0,gv('tm',pi(tt.m,0))));
+  let ss=Math.min(59,Math.max(0,gv('ts',pi(tt.s,10))));
   return {h:String(hh).padStart(2,'0'),m:String(mm).padStart(2,'0'),s:String(ss).padStart(2,'0'),total:hh*3600+mm*60+ss};
 }
 function durText(total){
@@ -1094,11 +1300,13 @@ function onTotalSec(i,v){
 function presetBtn(i,sec,label){return '<button class="tf-preset" onclick="setTimerPreset('+i+','+sec+')">'+label+'</button>'}
 function timerFieldsHtml(i,st){
   const tt=st.timer||{h:'00',m:'00',s:'10'};
+  const _pi=(v,fb)=>{const n=parseInt(v,10);return isNaN(n)?fb:n};
+  const defTot=_pi(tt.h,0)*3600+_pi(tt.m,0)*60+_pi(tt.s,10);
   const fld=(id,val,field)=>'<div class="tf-field"><button class="tf-step" onclick="adjTimer('+i+',\''+field+'\',1)">+</button><input id="'+id+i+'" inputmode="numeric" placeholder="00" value="'+val+'" oninput="onTimerInput('+i+')"><button class="tf-step" onclick="adjTimer('+i+',\''+field+'\',-1)">−</button></div>';
   return '<div class="tf-wrap">'
     +'<div class="tf-labels"><span>'+t('ساعت','Hours')+'</span><span>'+t('دقیقه','Minutes')+'</span><span>'+t('ثانیه','Seconds')+'</span></div>'
     +'<div class="tf-grid">'+fld('th',tt.h||'00','th')+fld('tm',tt.m||'00','tm')+fld('ts',tt.s||'10','ts')+'</div>'
-    +'<div class="tf-total"><span>'+t('مدت کل (ثانیه):','Total (sec):')+'</span><input id="tsec'+i+'" inputmode="numeric" value="'+(((+tt.h||0)*3600+(+tt.m||0)*60+(+tt.s||10)))+'" oninput="onTotalSec('+i+',this.value)"></div>'
+    +'<div class="tf-total"><span>'+t('مدت کل (ثانیه):','Total (sec):')+'</span><input id="tsec'+i+'" inputmode="numeric" value="'+defTot+'" oninput="onTotalSec('+i+',this.value)"></div>'
     +'<div class="small mt" id="tdurTxt'+i+'"></div>'
     +'<div class="tf-presets">'+presetBtn(i,10,'۱۰ ثانیه')+presetBtn(i,30,'۳۰ ثانیه')+presetBtn(i,60,'۱ دقیقه')+presetBtn(i,300,'۵ دقیقه')+presetBtn(i,600,'۱۰ دقیقه')+presetBtn(i,1800,'۳۰ دقیقه')+presetBtn(i,3600,'۱ ساعت')+'</div>'
     +'<div class="timer-bar"><i id="tbar'+i+'"></i></div>'
@@ -1116,8 +1324,8 @@ function renderRelays(){
       +'<button class="'+(st.mode==='latch'?'on':'')+'" onclick="relayMode('+i+',\'latch\')">LATCH</button>'
       +'<button class="'+(st.mode==='timer'?'on':'')+'" onclick="relayMode('+i+',\'timer\')">TIMER</button></div>'
       +(st.mode==='timer'?timerFieldsHtml(i,st):'')
-      +'<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="mini-btn" onclick="relaySend('+i+')">✉️ '+t('ارسال این رله','Send this relay')+'</button>'
-      +(st.mode==='timer'?'<button class="mini-btn" onclick="relaySendTimer('+i+')">'+t('ارسال تایمر ⏱️','Send Timer ⏱️')+'</button><button class="mini-btn red" onclick="relayMode('+i+',\'off\')">'+t('صفر کردن تایمر','Clear Timer')+'</button>':'')
+      +'<div class="relay-send-box"><button class="mini-btn relay-send-btn" onclick="relaySend('+i+')"><span class="relay-send-icon">✉️</span> '+t('ارسال این رله','Send this relay')+'</button>'
+      +(st.mode==='timer'?'<button class="mini-btn relay-send-btn" onclick="relaySendTimer('+i+')"><span class="relay-send-icon">⏱️</span>'+t('ارسال تایمر','Send Timer')+'</button><button class="mini-btn red" onclick="relayMode('+i+',\'off\')">'+t('صفر کردن تایمر','Clear Timer')+'</button>':'')
       +'</div>'+(st.expired?'<p class="small mt" style="color:#fbbf24">'+t('⏱️ تایمر قبلی تمام شد — مقادیر حفظ شده؛ TIMER را بزنید و دوباره ارسال کنید.','⏱️ Previous timer ended — values kept; tap TIMER and send again.')+'</p>':'')
       +'</div>';
   }
@@ -1132,10 +1340,11 @@ function relaySend(i){
   else{sendCmd('ON_REL'+i+'_LATCH','⚡ REL'+i+' '+st.mode.toUpperCase())}
   save();renderRelays();
 }
-function storedTimer(i){const tt=timerVals(i);const st=relayState(i);st.timer={h:tt.h,m:tt.m,s:tt.s};save();return{h:tt.h,m:tt.m,s:tt.s}}
+function storedTimer(i){const tt=timerVals(i);const st=relayState(i);st.timer={h:tt.h,m:tt.m,s:tt.s};save();return{h:tt.h,m:tt.m,s:tt.s,total:tt.total}}
+function relayTimerCmd(i,tt){const p2=v=>String(Math.max(0,parseInt(v,10)||0)).padStart(2,'0');return 'ON_REL'+i+'_TIME_'+p2(tt.h)+':'+p2(tt.m)+':'+p2(tt.s)}
 function sendAllTimers(){
   const parts=[];
-  for(let i=1;i<=3;i++){const st=relayState(i);if(st.mode==='timer'){const tt=storedTimer(i);parts.push('ON_REL'+i+'_TIME_'+tt.h+':'+tt.m+':'+tt.s)}}
+  for(let i=1;i<=3;i++){const st=relayState(i);if(st.mode==='timer'){const tt=storedTimer(i);if(tt.total>0)parts.push(relayTimerCmd(i,tt))}}
   if(!parts.length){toast(t('هیچ تایمری برنامه‌ریزی نشده است. اول برای رله‌ها TIMER انتخاب کنید.','No timer programmed. Select TIMER for relays first.'),true);return}
   sendCmd(parts.join(' '),'⏱️ ALL TIMERS ('+parts.length+')');
 }
@@ -1147,20 +1356,20 @@ function relayCmd(i,kind){
   save();renderRelays();
 }
 function relaySendTimer(i){
-  const tt=storedTimer(i); const total=tt.total!==undefined?tt.total:((+tt.h)*3600+(+tt.m)*60+(+tt.s));
-  const v=timerVals(i); const tot=v.total;
+  const v=storedTimer(i); const tot=v.total;
   if(tot<=0){toast(t('مدت تایمر باید بیشتر از صفر باشد.','Timer duration must be > 0.'),true);return}
-  const st=relayState(i);st.mode='timer';st.expired=false;st.timer={h:v.h,m:v.m,s:v.s};st.remain=tot;st.timerTotal=tot;save();
-  sendCmd('ON_REL'+i+'_TIME_'+v.h+':'+v.m+':'+v.s,'⏱️ REL'+i+' TIMER '+v.h+':'+v.m+':'+v.s);
+  const st=relayState(i);st.mode='timer';st.expired=false;st.remain=tot;st.timerTotal=tot;save();
+  sendCmd(relayTimerCmd(i,v),'⏱️ REL'+i+' TIMER '+v.h+':'+v.m+':'+v.s);
   renderRelays();
   toast(t('⏱ تایمر رله '+i+' فعال شد: ','⏱ Relay '+i+' timer started: ')+durText(tot));
 }
 function startCountdown(i){
   clearInterval(relayTimers[i]);
+  let firstTick=true;
   const tick=()=>{
     const st=relayState(i);const el=$('cd'+i),bar=$('tbar'+i);
     if(st.mode!=='timer'){clearInterval(relayTimers[i]);return}
-    if(st.remain>0)st.remain--;
+    if(firstTick){firstTick=false}else if(st.remain>0)st.remain--;
     const hh=String(Math.floor(st.remain/3600)).padStart(2,'0'),mm=String(Math.floor(st.remain%3600/60)).padStart(2,'0'),ss=String(st.remain%60).padStart(2,'0');
     if(el)el.textContent=hh+':'+mm+':'+ss;
     const tot=st.timerTotal||st.remain||1;
@@ -1174,8 +1383,13 @@ function startCountdown(i){
 function btEnableBySms(){
   if(!dev())return;stopBtProg();
   $('btProg').style.width='35%';$('btStatus').textContent=t('در حال ارسال فرمان فعال‌سازی بلوتوث با پیامک…','Sending BT enable SMS…');
-  sendCmd('BT1','🔵 BT1 (Bluetooth ON)');
-  setTimeout(()=>{S.bt.smsSent=true;save();$('btProg').style.width='60%';$('btStatus').textContent=t('بلوتوث دزدگیر فعال شد ✓ حالا جست‌وجو کنید.','Alarm Bluetooth enabled ✓ Now scan.'),$('btSms').classList.remove('hidden');$('btSms').innerHTML='✉️ <b>SMS → '+escapeHtml(dev().userMobile)+' (Master Admin)</b><br>Bluetooth PIN: <b dir="ltr">'+String(Math.floor(1000+Math.random()*9000))+'</b>'},900);
+  const entry=sendCmd('BT1','🔵 BT1 (Bluetooth ON)');
+  if(entry&&entry.done)entry.done.then(ok=>{
+    S.bt.smsSent=!!ok;save();
+    $('btProg').style.width=ok?'60%':'10%';
+    $('btStatus').textContent=ok?t('فرمان BT1 ارسال شد؛ فعال شدن ماژول تأیید نشده است.','BT1 sent; module activation not confirmed.'):t('ارسال BT1 تأیید نشد.','BT1 send not confirmed.');
+    $('btSms').classList.add('hidden');
+  });
 }
 function btScan(){
   if(!S.bt.smsSent){toast(t('ابتدا بلوتوث دزدگیر را با پیامک BT1 فعال کنید.','First enable BT by SMS (BT1).'),true);return}
@@ -1187,7 +1401,7 @@ function btTry(){
   setTimeout(()=>{
     if(S.bt.tries>=3){
       const ok=true; // simulated module found on 3rd attempt window
-      if(ok){S.bt.connected=true;save();$('btProg').style.width='100%';$('btStatus').textContent=t('متصل شد ✓ ماژول بلوتوث HENACO پیدا و متصل شد.','Connected ✓ HENACO BT module found.');toast(t('اتصال بلوتوث برقرار شد 🔵','Bluetooth connected 🔵'));lcd('BT CONNECTED ✓','HENACO-BT • '+(dev()?dev().id:''))}
+      if(ok){S.bt.connected=false;save();$('btProg').style.width='100%';$('btStatus').textContent=t('جستجوی آزمایشی پایان یافت؛ اتصال واقعی بلوتوث پیاده‌سازی نشده است.','Demo scan finished; real Bluetooth connection is not implemented.');toast(t('اتصال واقعی بلوتوث در این نسخه موجود نیست.','Real Bluetooth connection is unavailable.'),true);lcd('BT DEMO','HENACO-BT • '+(dev()?dev().id:''))}
     }
   },1100);
 }
@@ -1198,10 +1412,10 @@ function lcd(l1,l2){$('lcdLine1').textContent=l1;$('lcdLine2').textContent=l2||'
 function buildPad4(){
   const keys=['1','2','3','4','5','6','7','8','9','*','0','#','MENU','ENTER','CLEAR','EXIT'];
   $('pad4').innerHTML=keys.map(k=>{
-    if(k==='ENTER')return '<button class="wide" onclick="padKey(\'ENTER\')">ENTER ↵</button>';
-    if(k==='CLEAR')return '<button onclick="padKey(\'CLEAR\')">CLEAR</button>';
-    if(k==='EXIT')return '<button class="red" onclick="padKey(\'EXIT\')">EXIT</button>';
-    if(k==='MENU')return '<button class="wide" onclick="padKey(\'MENU\')">MENU ≡</button>';
+    if(k==='ENTER')return '<button class="wide" style="font-size:16px" onclick="padKey(\'ENTER\')">ENTER ↵</button>';
+    if(k==='CLEAR')return '<button style="font-size:15px" onclick="padKey(\'CLEAR\')">CLEAR</button>';
+    if(k==='EXIT')return '<button class="red" style="font-size:15px" onclick="padKey(\'EXIT\')">EXIT</button>';
+    if(k==='MENU')return '<button class="wide" style="font-size:16px" onclick="padKey(\'MENU\')">MENU ≡</button>';
     return '<button onclick="padKey(\''+k+'\')">'+k+'</button>';
   }).join('');
 }
@@ -1211,7 +1425,7 @@ function padKey(k){
   if(k==='MENU'){lcdMenuIdx=(lcdMenuIdx+1)%LCD_MENUS.length;lcd('MENU ▸ '+LCD_MENUS[lcdMenuIdx],'Press ENTER to select');return}
   if(k==='ENTER'){
     const cmd=(lcdBuf||LCD_MENUS[lcdMenuIdx]).trim();
-    if(cmd){sendCmd(cmd.toUpperCase().replace(/\s+/g,'_'),'⌨️ '+cmd.toUpperCase());lcd('SENT ✓',cmd.toUpperCase())}
+    if(cmd){sendCmd(cmd.toUpperCase().replace(/\s+/g,'_'),'⌨️ '+cmd.toUpperCase());lcd('COMMAND',cmd.toUpperCase())}
     lcdBuf='';return;
   }
   lcdBuf+=k;lcd(lcdBuf,'_');
@@ -1228,12 +1442,10 @@ function closeSettingsOpen(accId){backFromSettings();setTimeout(()=>{const a=$(a
 function renderDeviceList(){
   const box=$('deviceList');if(!box)return;
   if(!S.devices.length){box.innerHTML='<p class="small">'+t('هنوز دزدگیری ذخیره نشده است.','No alarms saved yet.')+'</p>';return}
-  box.innerHTML=S.devices.map((d,i)=>{
-    const on=i===S.active;
-    return '<div class="set-row" style="'+(on?'background:#0a2e35;border-radius:10px;padding-inline:8px':'')+'"><span class="grow"><b>'+escapeHtml(d.name||d.id)+'</b> <span class="small" dir="ltr">'+escapeHtml(d.id)+'</span><br><span class="small" dir="ltr">'+escapeHtml(d.alarmSim||'')+'</span></span>'
-      +(on?'<span class="chip">✓ '+t('فعال','Active')+'</span>':'<button class="mini-btn" onclick="switchDevice('+i+')">'+t('انتخاب','Select')+'</button>')
+  const i=S.active>=0?S.active:0;const d=S.devices[i];if(!d){box.innerHTML='';return}
+  box.innerHTML='<div class="set-row" style="background:#0a2e35;border-radius:10px;padding-inline:8px"><span class="grow"><b>'+escapeHtml(d.name||d.id)+'</b> <span class="small" dir="ltr">'+escapeHtml(d.id)+'</span><br><span class="small" dir="ltr">'+escapeHtml(d.alarmSim||'')+'</span></span>'
+      +'<span class="chip">✓ '+t('فعال','Active')+'</span>'
       +'<button class="mini-btn red" onclick="deleteDeviceByIndex('+i+')">✕</button></div>';
-  }).join('');
 }
 function deleteDeviceByIndex(i){
   const d=S.devices[i];if(!d)return;
@@ -1250,18 +1462,24 @@ function syncSettingsFields(){
   if(!d)return;
   $('setDeviceName').value=d.name||'';$('setAlarmSim').value=d.alarmSim||'';$('setSmsPass').value=d.smsPass||'00000000';
   $('setOperator').value=d.operator||'ایرانسل';$('setDeviceSelect').value=String(S.active);
+  const dii=$('activeDeviceIdInfo');if(dii)dii.innerHTML=t('شناسه دستگاه فعال (در بخش نصاب ← مشخصات دستگاه نگه‌داری می‌شود): ','Active Device ID (kept in Installer → Device Specs): ')+'<span dir="ltr">'+escapeHtml((S.installer&&S.installer.deviceId)||d.id||'—')+'</span>';
+  const instId=$('instDeviceId');if(instId)instId.value=(S.installer&&S.installer.deviceId)||d.id||'';
+  const im=$('instDeviceMeta');if(im)im.textContent=t('مدل: ','Model: ')+(S.installer.model||'—')+' • '+t('دزدگیر فعال: ','Active alarm: ')+(d.name||'')+' • '+t('سیم دزدگیر: ','Alarm SIM: ')+(d.alarmSim||'—');
+  const at=$('aboutText');if(at&&!at.value)at.value=S.aboutText||'';
+  const af=$('aboutFileName');if(af)af.textContent=(S.aboutFile&&S.aboutFile.name)||t('فایلی آپلود نشده است.','No file uploaded yet.');
+  const pu=$('pinUploadName');if(pu&&S.uploadedFile)pu.textContent=S.uploadedFile.name;
   $('setModel').value=S.installer.model||'';$('setInstallerName').value=S.installer.name||'';$('setInstallerPhone').value=S.installer.phone||'';$('setInstallAddress').value=S.installer.address||S.installer.info||'';$('setInstallNote').value=S.installer.note||'';
   $('newUserName').placeholder=t('نام کاربر','User name');
 }
 function renderDeviceSelect(){
   const sel=$('setDeviceSelect');if(!sel)return;
-  sel.innerHTML=S.devices.map((d,i)=>'<option value="'+i+'">'+escapeHtml(d.name)+' — '+escapeHtml(d.id)+'</option>').join('')||'<option value="-1">—</option>';
+  sel.innerHTML=S.devices.map((d,i)=>'<option value="'+i+'">'+escapeHtml(d.name||t('دزدگیر هناکو','HENACO Alarm'))+' — '+escapeHtml(d.alarmSim||'')+'</option>').join('')||'<option value="-1">—</option>';
   sel.value=String(S.active);
 }
 function switchDevice(v){S.active=+v;save();syncSettingsFields();renderDashboard();toast(t('دزدگیر فعال تغییر کرد','Active alarm changed'))}
 function savePhoneSettings(){
   const d=dev();if(!d)return;
-  d.name=$('setDeviceName').value.trim()||d.name;d.alarmSim=$('setAlarmSim').value.trim();d.smsPass=$('setSmsPass').value.trim()||'00000000';d.operator=$('setOperator').value;
+  d.name=$('setDeviceName').value.trim()||d.name;d.alarmSim=cleanPhone11($('setAlarmSim').value);d.smsPass=$('setSmsPass').value.trim()||'00000000';d.operator=$('setOperator').value;
   save();syncSettingsFields();renderDashboard();toast(t('تنظیمات ذخیره شد ✓','Settings saved ✓'));
 }
 function addNewDevice(){
@@ -1274,6 +1492,7 @@ function cancelInlineDevice(){$('addDeviceBox').classList.add('hidden');$('ndNam
 function saveInlineDevice(){
   const name=$('ndName').value.trim(),phone=$('ndPhone').value.trim();
   if(!name||!phone){toast(t('عنوان و شماره تلفن دزدگیر الزامی است.','Alarm title and phone number are required.'),true);return}
+  if(!validPhone11(phone,true)){toast(t('شماره تلفن دزدگیر باید دقیقاً ۱۱ رقم موبایل باشد.','Alarm phone must be exactly 11 mobile digits.'),true);return}
   if(S.devices.length>=10){toast(t('حداکثر ۱۰ دستگاه مجاز است.','Maximum 10 devices.'),true);return}
   S.devices.push({id:'HENACO-'+Date.now().toString(36).toUpperCase(),name:name,userMobile:S.devices[S.active]?S.devices[S.active].userMobile:phone,alarmSim:phone,smsPass:$('ndPass').value.trim()||'00000000',operator:$('ndOperator').value,master:S.devices[S.active]?S.devices[S.active].userMobile||phone:phone,zoneNames:Array.from({length:12},()=>'')});
   S.active=S.devices.length-1;save();cancelInlineDevice();syncSettingsFields();renderDashboard();
@@ -1287,10 +1506,12 @@ function deleteDevice(){
   toast(t('دزدگیر حذف شد','Alarm deleted'));
 }
 function renderAuth(){
-  $('authList').innerHTML=S.authorized.filter(a=>a.number).length?S.authorized.filter(a=>a.number).map((a,i)=>'<div class="set-row"><span class="grow" dir="ltr" style="text-align:right">'+escapeHtml(a.number)+'</span><span class="chip">'+escapeHtml(a.type.toUpperCase())+'</span><button class="mini-btn red" onclick="delAuth('+i+')">✕</button></div>').join(''):'<p class="small">—</p>';
+  const el=$('authList');if(!el)return;
+  el.innerHTML=S.authorized.filter(a=>a.number).length?S.authorized.filter(a=>a.number).map((a,i)=>'<div class="set-row"><span class="grow" dir="ltr" style="text-align:right">'+escapeHtml(a.number)+'</span><span class="chip">'+escapeHtml(a.type.toUpperCase())+'</span><button class="mini-btn red" onclick="delAuth('+i+')">✕</button></div>').join(''):'<p class="small">—</p>';
 }
 function addAuthorized(){
-  const n=$('authNumber').value.trim();if(!n){toast(t('شماره را وارد کنید','Enter a number'),true);return}
+  const numEl=$('authNumber'),typeEl=$('authType');if(!numEl||!typeEl)return;
+  const n=numEl.value.trim();if(!n){toast(t('شماره را وارد کنید','Enter a number'),true);return}
   const master=dev()?dev().userMobile:'';
   if(n===master&&S.authorized.some(a=>a.number===n)){toast(t('مدیر اصلی قبلاً اضافه شده است.','Master Admin already added.'),true);return}
   S.authorized=S.authorized.filter(a=>a.number);S.authorized.push({number:n,type:$('authType').value});$('authNumber').value='';save();renderAuth();
@@ -1331,16 +1552,18 @@ function renderUsers(){
   const master=dev()?'<div class="set-row"><span class="grow">👑 '+escapeHtml(dev().userMobile)+' (Master Admin)</span><span class="chip">ADMIN</span></div>':'';
   $('userList').innerHTML=master+(S.users.length?S.users.map((u,i)=>'<div class="set-row"><span class="grow">'+escapeHtml(u.name)+' — <span dir="ltr">'+escapeHtml(u.phone)+'</span></span><span class="chip">'+escapeHtml(u.level.toUpperCase())+'</span><button class="mini-btn red" onclick="delUser('+i+')">✕</button></div>').join(''):'<p class="small mt">—</p>');
 }
-function addUser(){const n=$('newUserName').value.trim(),p=$('newUserPhone').value.trim();if(!n||!p){toast(t('نام و شماره ادمین را وارد کنید','Enter admin name & phone'),true);return}if(S.users.length>=10){toast(t('حداکثر ۱۰ ادمین مجاز است.','Maximum 10 admins.'),true);return}S.users.push({name:n,phone:p,level:'admin'});$('newUserName').value='';$('newUserPhone').value='';save();renderUsers()}
+function addUser(){const n=$('newUserName').value.trim(),p=cleanPhone11($('newUserPhone').value);if(!n||!p){toast(t('نام و شماره ادمین را وارد کنید','Enter admin name & phone'),true);return}if(!validPhone11(p,true)){toast(t('شماره موبایل باید دقیقاً ۱۱ رقم باشد.','Mobile must be exactly 11 digits.'),true);return}if(S.users.length>=10){toast(t('حداکثر ۱۰ ادمین مجاز است.','Maximum 10 admins.'),true);return}S.users.push({name:n,phone:p,level:'admin'});$('newUserName').value='';$('newUserPhone').value='';save();renderUsers()}
 function delUser(i){S.users.splice(i,1);save();renderUsers()}
 function saveInstallerInfo(){
-  S.installer={model:$('setModel').value.trim(),name:$('setInstallerName').value.trim(),phone:$('setInstallerPhone').value.trim(),address:$('setInstallAddress').value.trim(),note:$('setInstallNote').value.trim(),info:($('setInstallAddress').value.trim()+' '+$('setInstallNote').value.trim()).trim()};
+  S.installer={model:$('setModel').value.trim(),name:$('setInstallerName').value.trim(),phone:cleanPhone11($('setInstallerPhone').value),address:$('setInstallAddress').value.trim(),note:$('setInstallNote').value.trim(),deviceId:(S.installer&&S.installer.deviceId)||'',info:($('setInstallAddress').value.trim()+' '+$('setInstallNote').value.trim()).trim()};
   save();syncSettingsFields();
   const body='HENACO INSTALL\nModel: '+S.installer.model+'\nInstaller: '+S.installer.name+'\nPhone: '+S.installer.phone+'\nAddress: '+S.installer.address+'\nNote: '+S.installer.note;
-  const entry={time:new Date().toLocaleTimeString('fa-IR'),body:body,label:t('🔧 ارسال اطلاعات نصب به ۰۹۱۲۰۳۱۰۰۲۰','🔧 Send installation info to 09120310020'),via:'sms',status:t('در حال باز کردن پیامک به ۰۹۱۲۰۳۱۰۰۲۰…','Opening SMS to 09120310020…'),target:'09120310020'};
-  S.log.unshift(entry);S.log=S.log.slice(0,40);save();renderLog();
-  if(S.comm==='sms'){setTimeout(()=>openSmsDirect(entry),60);entry.status=t('برنامه پیامک به ۰۹۱۲۰۳۱۰۰۲۰ باز شد؛ ارسال را تأیید کنید.','SMS app opened to 09120310020; confirm sending.');save();renderLog()}
-  toast(t('اطلاعات نصب ذخیره و برای ارسال پیامک به ۰۹۱۲۰۳۱۰۰۲۰ آماده شد ✓','Installation info saved and ready to SMS to 09120310020 ✓'));
+  const target='09120310020';
+  if(S.comm==='sms'&&confirm(t('اطلاعات نصب (نام، تلفن، آدرس و توضیحات) به شماره '+target+' پیامک شود؟','Send installation info (name, phone, address and notes) by SMS to '+target+'?'))){
+    const entry={time:new Date().toLocaleTimeString('fa-IR'),body,label:t('🔧 اطلاعات نصب','🔧 Installation info'),via:'sms',status:'',target,slot:S.simSlot};
+    addLog(entry);sendSmsEntry(entry);
+  }else toast(t('اطلاعات نصب ذخیره شد؛ پیامکی ارسال نشد.','Installation info saved; no SMS sent.'));
+
 }
 function renderAccessories(){
   $('accList').innerHTML=S.accessories.length?S.accessories.map((a,i)=>'<div class="set-row"><span class="grow">'+escapeHtml(a.name)+'</span><span class="chip">16CH</span><button class="mini-btn" onclick="showAccChannels('+i+')">'+t('کانال‌ها','Channels')+'</button><button class="mini-btn red" onclick="delAcc('+i+')">✕</button></div>').join(''):'<p class="small">—</p>';
@@ -1370,6 +1593,78 @@ function changePin(){
 }
 function resetApp(){if(!confirm(t('همه اطلاعات برنامه پاک شود؟','Erase all app data?')))return;localStorage.removeItem('henaco_v1');try{localStorage.removeItem('vir'+'on_v1')}catch(e){};location.reload()}
 
+
+/* ---------- Device ID (installer specs dropdown) ---------- */
+function saveInstallerDeviceId(){
+  const v=($('instDeviceId')?$('instDeviceId').value.trim():'');
+  if(!v){toast(t('شناسه دستگاه را وارد کنید.','Enter the Device ID.'),true);return}
+  S.installer.deviceId=v;
+  const d=dev();if(d)d.id=v;
+  save();syncSettingsFields();renderDashboard();
+  toast(t('شناسه دستگاه در مشخصات دستگاه (نصاب) ذخیره شد ✓ دزدگیر جدیدی ساخته نشد.','Device ID saved in Installer specs ✓ No new alarm created.'));
+}
+
+/* ---------- Manual / About / generic upload (Lock screen) ---------- */
+function closeInfo(){$('infoModal').classList.add('hidden')}
+function openInfo(title,html){$('infoTitle').textContent=title;$('infoBody').innerHTML=html;$('infoModal').classList.remove('hidden')}
+function fileToStored(file,maxBytes){
+  return new Promise((res,rej)=>{
+    if(file.size>(maxBytes||2*1024*1024)){rej(new Error('big'));return}
+    const r=new FileReader();
+    r.onload=()=>res({name:file.name,type:file.type||'',size:file.size,dataUrl:String(r.result||'')});
+    r.onerror=rej; r.readAsDataURL(file);
+  });
+}
+function storedFileActions(kind){
+  const f=kind==='manual'?S.manualFile:(kind==='about'?S.aboutFile:S.uploadedFile);
+  if(!f)return '<p class="small">'+t('هنوز فایلی آپلود نشده است.','No file uploaded yet.')+'</p>';
+  let h='<p><b dir="ltr">'+escapeHtml(f.name)+'</b> <span class="small">('+Math.round((f.size||0)/1024)+' KB)</span></p>';
+  if(f.dataUrl){
+    if(/^image\//.test(f.type||''))h+='<img src="'+f.dataUrl+'" style="max-width:100%;border-radius:14px;margin:10px 0" alt="">';
+    h+='<a class="btn smallbtn mt" href="'+f.dataUrl+'" download="'+escapeHtml(f.name)+'" target="_blank" rel="noopener">⬇️ '+t('دانلود / مشاهده فایل','Download / View file')+'</a>';
+  }
+  return h;
+}
+function openManual(){
+  openInfo(t('📖 دفترچه دستگاه','📖 Device Manual'),
+    '<p class="small mb">'+t('دفترچه راهنمای کاربر (User Manual) دستگاه را اینجا آپلود کنید؛ بعد از آپلود، با بازکردن همین بخش می‌توانید آن را ببینید یا دانلود کنید. فایل روی همین گوشی ذخیره می‌شود (حداکثر ۲ مگابایت برای ذخیره داخلی؛ فایل بزرگ‌تر فقط همان لحظه باز می‌شود).','Upload the device User Manual here; afterwards open this section to view or download it. Stored on this phone (max 2 MB for internal storage; larger files open only this once).')+'</p>'
+    +'<div class="file-drop"><div style="font-size:30px">📕⬆️</div><b>'+t('آپلود دفترچه دستگاه','Upload Device Manual')+'</b><input type="file" id="manualInput" accept=".pdf,.doc,.docx,.txt,image/*" class="hidden" onchange="handleManualFile(this)"><button class="btn secondary smallbtn mt" onclick="document.getElementById(\'manualInput\').click()">'+t('انتخاب فایل دفترچه ⌄','Choose Manual File ⌄')+'</button></div>'
+    +'<div id="manualStored">'+storedFileActions('manual')+'</div>');
+}
+function handleManualFile(inp){
+  const f=inp.files&&inp.files[0];if(!f)return;
+  fileToStored(f).then(st=>{S.manualFile=st;save();$('manualStored').innerHTML=storedFileActions('manual');toast(t('دفترچه دستگاه ذخیره شد ✓','Device manual saved ✓'))})
+    .catch(()=>{const url=URL.createObjectURL(f);window.open(url,'_blank');toast(t('فایل بزرگ است و در گوشی ذخیره نشد؛ فقط باز شد. برای ذخیره داخلی فایل زیر ۲ مگابایت انتخاب کنید.','File too large to store on phone; opened only. Choose under 2 MB to store it.'),true)});
+  inp.value='';
+}
+function openAbout(){
+  const txt=escapeHtml(S.aboutText||'').replace(/\n/g,'<br>');
+  openInfo(t('ℹ️ درباره ما — هناکو','ℹ️ About HENACO'),
+    (txt?'<p style="white-space:normal;line-height:2">'+txt+'</p>':'<p class="small mb">'+t('HENACO — Smart Security Solution<br>به‌زودی متن معرفی کامل اینجا قرار می‌گیرد.','HENACO — Smart Security Solution<br>Full introduction will be added here soon.')+'</p>')
+    +'<div class="mt">'+storedFileActions('about')+'</div>'
+    +'<p class="mt center"><a class="web-link" href="https://www.henaco.ir" target="_blank" rel="noopener">www.henaco.ir</a></p>');
+}
+function saveAbout(){
+  S.aboutText=$('aboutText')?$('aboutText').value.trim():'';
+  save();toast(t('درباره ما ذخیره شد ✓','About saved ✓'));
+}
+function handleAboutFile(inp){
+  const f=inp.files&&inp.files[0];if(!f)return;
+  if(/^text\//.test(f.type)||/\.(txt|md)$/i.test(f.name)){
+    const r=new FileReader();r.onload=()=>{S.aboutText=String(r.result||'');const at=$('aboutText');if(at)at.value=S.aboutText;S.aboutFile={name:f.name,type:f.type,size:f.size,dataUrl:''};save();const af=$('aboutFileName');if(af)af.textContent=f.name;toast(t('متن فایل در درباره ما قرار گرفت ✓','File text placed in About ✓'));openAbout()};r.readAsText(f);
+  }else{
+    fileToStored(f).then(st=>{S.aboutFile=st;save();const af=$('aboutFileName');if(af)af.textContent=f.name;toast(t('فایل درباره ما ذخیره شد ✓','About file saved ✓'))})
+      .catch(()=>toast(t('فایل بزرگ است (حداکثر ۲ مگابایت).','File too large (max 2 MB).'),true));
+  }
+  inp.value='';
+}
+function handlePinUpload(inp){
+  const f=inp.files&&inp.files[0];if(!f)return;
+  fileToStored(f).then(st=>{S.uploadedFile=st;save();const el=$('pinUploadName');if(el)el.textContent=f.name;toast(t('فایل آپلود شد ✓','File uploaded ✓')+' '+f.name)})
+    .catch(()=>toast(t('فایل بزرگ است (حداکثر ۲ مگابایت برای ذخیره در گوشی).','File too large (max 2 MB to store on phone).'),true));
+  inp.value='';
+}
+
 /* ---------- bottom nav ---------- */
 function navGo(k){
   document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===k));
@@ -1394,15 +1689,22 @@ function setFontSize(f){S.fontSize=f;save();applyFontSize();toast(t('انداز�
 
 /* ---------- render all / init ---------- */
 function renderAll(){renderDashboard();renderLog();renderSimSeg();buildPad4();if($('scr-settings').classList.contains('active'))syncSettingsFields();$('roleDeviceInfo')&&dev()&&($('roleDeviceInfo').textContent=dev().name+' — '+dev().alarmSim)}
+function nativeBack(){const screen=document.querySelector('.screen.active');if(!screen||screen.id==='scr-lock'||screen.id==='scr-splash')return false;if(screen.id==='scr-settings'||BACK_MAP[screen.id]){goBack();return true}return false}
 load();
+S.log.forEach(e=>{if(e.pending){e.pending=false;e.status=t('وضعیت ارسال نامشخص است؛ قبل از ارسال مجدد بررسی کنید.','Send status unknown; check before retrying.')}});
+if(isAndroidNative){
+  document.querySelectorAll('a[target="_blank"]').forEach(a=>a.removeAttribute('target'));
+  // An old Capacitor service worker must not override bundled Android files.
+  if('serviceWorker'in navigator)navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{});
+}
 if(!S.relaysStates)S.relaysStates={};
 if(S.installer&&!S.installer.address&&S.installer.info)S.installer.address=S.installer.info;
 applyLang();
 if(S.devices.length&&S.active>=0){go('scr-lock');renderDashboard()}else{go('scr-splash')}
-if('Notification'in window&&S.perms.notif&&Notification.permission==='default')Notification.requestPermission().catch(()=>{});
+if(!isAndroidNative&&'Notification'in window&&S.perms.notif&&Notification.permission==='default')Notification.requestPermission().catch(()=>{});
 
 /* PWA service worker (works when served over https/localhost) */
-if('serviceWorker'in navigator&&/^https?:/.test(location.protocol)){
+if(!isAndroidNative&&'serviceWorker'in navigator&&/^https?:/.test(location.protocol)){
   window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
 }
 /* Install prompt */
@@ -1412,6 +1714,8 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPro
 document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
 document.addEventListener('gesturestart',e=>e.preventDefault());
 applyFontSize();
+document.querySelectorAll('input[inputmode="tel"]').forEach(el=>{el.setAttribute('maxlength','11');el.addEventListener('input',()=>fitPhone11(el))});
+(function(){const d=dev();if(d&&!S.installer.deviceId)S.installer.deviceId=d.id;const ii=$('instDeviceId');if(ii)ii.value=S.installer.deviceId||'';const at=$('aboutText');if(at)at.value=S.aboutText||'';const pu=$('pinUploadName');if(pu&&S.uploadedFile)pu.textContent=S.uploadedFile.name;})();
 </script>
 </body>
 </html>
