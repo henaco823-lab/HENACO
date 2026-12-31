@@ -1,6 +1,6 @@
-// HENACO 4.2.0 - henaco823@gmail.com
-const CACHE = 'henaco-v4.2.0';
-const ASSETS = ['./', './index.html', './manifest.webmanifest?v=420', './icon.svg?v=420', './icon-192.png?v=420', './icon-512.png?v=420', './apple-touch-icon.png?v=420', './remote.jpg'];
+// HENACO 5.13.0 - henaco823@gmail.com
+const CACHE = 'henaco-v5.13.0';
+const ASSETS = ['./', './index.html', './manifest.webmanifest?v=440', './icon.svg?v=440', './icon-192.png?v=440', './icon-512.png?v=440', './apple-touch-icon.png?v=440', './guard.css?v=480','./guard.js?v=480','./inbox.js?v=480','./tone.js?v=480','./garage.svg','./message.svg',...Array.from({length:10},(_,i)=>'./loss'+(i+1)+'.ogg')];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));

@@ -8,9 +8,9 @@
 <title>HENACO | هناکو</title>
 <meta name="author" content="henaco823@gmail.com">
 <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self' 'unsafe-inline'">
-<link rel="manifest" href="manifest.webmanifest?v=420">
-<link rel="icon" href="icon.svg?v=420" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=420">
+<link rel="manifest" href="manifest.webmanifest?v=440">
+<link rel="icon" href="icon.svg?v=440" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=440">
 <style>
 :root{
   --green:#2dd4bf; --green2:#22d3ee; --green-dark:#0c1e38; --green-deep:#050e1f;
@@ -312,22 +312,12 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
 .tile .tic{color:#55ebfc;transition:.18s}
 .tile:active .tic,.tile .tic.flash42{color:#ff435e;filter:drop-shadow(0 0 8px #f22249);transform:scale(.88)}
 .park42 .acc-body{background:var(--card)}
-.remote-photo-wrap{width:min(230px,68vw,100%);overflow:hidden;background:var(--card)}
-.remote-photo{clip-path:polygon(5% 13%,7% 7%,13% 3%,24% 1%,48% 0,72% 1%,81% 4%,86% 9%,87% 38%,90% 44%,88% 62%,78% 68%,69% 69%,65% 89%,30% 89%,21% 68%,10% 65%,3% 60%,3% 43%,5% 38%);box-shadow:none}
-.lamp{position:absolute;left:31.2%;top:9.55%;transform:translate(-50%,-50%);width:4.7%;aspect-ratio:1;border-radius:50%;background:#08090b;z-index:4}
-.lamp.on{background:#80ff94;box-shadow:0 0 5px 2px #1f5,0 0 15px 4px #0f5}
-.cover42{position:absolute;top:39%;left:3%;width:87%;height:28%;border-radius:28% 28% 20% 20%;background:repeating-linear-gradient(180deg,transparent 0 13%,#182333 14%,#566170 16%,transparent 18%) center/65% 76% no-repeat,linear-gradient(100deg,#111b29,#334154,#111e30);border:2px solid #465565;z-index:5;pointer-events:none}
-.park42[open] .cover42{animation:open42 .68s cubic-bezier(.22,.75,.22,1)}
-@keyframes open42{from{transform:translateY(-125%)}to{transform:none}}
-.hotkey{width:25%;height:13%;border:0;background:inherit}
-.hotA{left:17%;top:15%}.hotB{left:52%;top:15%}.hotC{left:37%;top:5%;width:21%;height:11%}.hotD{left:36%;top:27%;width:22%;height:12%}
-.hotkey{background:transparent}
 .hotkey.hit,.hotkey:active,.rkey:active,.rkey.hit{transform:translateY(3px) scale(.93);box-shadow:inset 0 5px 9px #000b;border-color:#76dfef;background:#05173144}
 .rkey{transition:.13s}
 @media(max-width:370px){.dash-head .icon-btn{width:31px;height:34px}#scr-user .dash-head>div:first-child{gap:4px!important}.owner42{font-size:11px}.owner42 .mini-btn{padding:7px 4px}}
 
 </style>
-</head>
+<link rel="stylesheet" href="guard.css?v=480"><script src="inbox.js?v=480"></script></head>
 <body>
 <div class="app" id="app">
 
@@ -336,7 +326,7 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
   <div class="logo mb">
     <div class="logo-badge shield-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l8 3v6c0 5-3.4 8.6-8 11C7.4 19.6 4 16 4 11V5l8-3z" fill="#ffffff"/><path d="M8.2 12.1l2.6 2.6 5-5.4" stroke="#0a1a33" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <div><div class="logo-name">HENACO</div><div class="logo-sub" data-fa="امنیت هوشمند سیم‌کارتی 🛡️" data-en="Smart SIM Alarm Control 🛡️">امنیت هوشمند سیم‌کارتی 🛡️</div></div>
-    <button class="mini-btn" style="margin-inline-start:auto" onclick="toggleLang()" id="langBtnSplash">EN | فارسی</button>
+    <button class="mini-btn" style="margin-inline-start:auto" onclick="toggleLang()" id="langBtnSplash">🌐 EN | فارسی</button>
   </div>
 
   <div class="splash-hero">
@@ -350,18 +340,14 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
   <div class="card" id="webPermissionCard" style="padding:6px 16px">
     <div class="perm"><span class="ic">📷</span><div><b data-fa="دوربین" data-en="Camera">دوربین</b><span data-fa="برای اسکن QR Code دستگاه" data-en="To scan the device QR code">برای اسکن QR Code دستگاه</span></div><button class="switch on" data-perm="camera" onclick="togglePerm(this)"></button></div>
     <div class="perm"><span class="ic">🔵</span><div><b>Bluetooth</b><span data-fa="برای اتصال نصاب به دزدگیر" data-en="For installer connection to the alarm">برای اتصال نصاب به دزدگیر</span></div><button class="switch on" data-perm="bluetooth" onclick="togglePerm(this)"></button></div>
-    <div class="perm"><span class="ic">✉️</span><div><b data-fa="ارسال پیامک" data-en="Send SMS">ارسال پیامک</b><span data-fa="برای ارسال فرمان‌ها به سیم‌کارت دزدگیر" data-en="To send commands to the alarm SIM">برای ارسال فرمان‌ها به سیم‌کارت دزدگیر</span></div><button class="switch on" data-perm="sms_send" onclick="togglePerm(this)"></button></div>
+    <div class="perm"><span class="ic"><i class="envelope46"></i></span><div><b data-fa="ارسال پیامک" data-en="Send SMS">ارسال پیامک</b><span data-fa="برای ارسال فرمان‌ها به سیم‌کارت دزدگیر" data-en="To send commands to the alarm SIM">برای ارسال فرمان‌ها به سیم‌کارت دزدگیر</span></div><button class="switch on" data-perm="sms_send" onclick="togglePerm(this)"></button></div>
     <div class="perm"><span class="ic">📩</span><div><b data-fa="دریافت پیامک" data-en="Receive SMS">دریافت پیامک</b><span data-fa="برای خواندن پاسخ دستگاه (در صورت پشتیبانی سیستم‌عامل)" data-en="To read device replies (if OS allows)">برای خواندن پاسخ دستگاه (در صورت پشتیبانی سیستم‌عامل)</span></div><button class="switch" data-perm="sms_recv" onclick="togglePerm(this)"></button></div>
     <div class="perm"><span class="ic">🔔</span><div><b data-fa="اعلان‌ها و صدا" data-en="Notifications & sound">اعلان‌ها و صدا</b><span data-fa="برای هشدارهای فوری" data-en="For instant alerts">برای هشدارهای فوری</span></div><button class="switch on" data-perm="notif" onclick="togglePerm(this)"></button></div>
     <div class="perm"><span class="ic">👥</span><div><b data-fa="مخاطبین" data-en="Contacts">مخاطبین</b><span data-fa="برای انتخاب سریع شماره تلفن‌ها" data-en="To pick phone numbers quickly">برای انتخاب سریع شماره تلفن‌ها</span></div><button class="switch" data-perm="contacts" onclick="togglePerm(this)"></button></div>
     <div class="perm"><span class="ic">🌐</span><div><b data-fa="اینترنت" data-en="Internet">اینترنت</b><span data-fa="برای حالت ارتباط اینترنتی و به‌روزرسانی فریمور" data-en="For Internet mode & firmware update">برای حالت ارتباط اینترنتی و به‌روزرسانی فریمور</span></div><button class="switch on" data-perm="internet" onclick="togglePerm(this)"></button></div>
   </div>
   <div id="androidPermissionCard" class="card hidden" style="padding:6px 14px">
-    <div class="perm"><span class="ic">✉️</span><div><b data-fa="ارسال مستقیم پیامک" data-en="Direct SMS">ارسال مستقیم پیامک</b><span data-fa="ارسال فرمان بدون باز شدن برنامهٔ پیامک" data-en="Send commands without opening Messages">ارسال فرمان بدون باز شدن برنامهٔ پیامک</span></div><button class="mini-btn" data-native-perm="sms_send" onclick="requestNativePermission('sms_send')"></button></div>
-    <div class="perm"><span class="ic">📱</span><div><b data-fa="انتخاب سیم‌کارت" data-en="SIM selection">انتخاب سیم‌کارت</b><span data-fa="انتخاب SIM 1 یا SIM 2 برای ارسال" data-en="Choose SIM 1 or SIM 2 for sending">انتخاب SIM 1 یا SIM 2 برای ارسال</span></div><button class="mini-btn" data-native-perm="sim" onclick="requestNativePermission('sim')"></button></div>
-    <div class="perm"><span class="ic">📷</span><div><b data-fa="دوربین" data-en="Camera">دوربین</b><span data-fa="اسکن زنده QR دستگاه" data-en="Live device QR scanning">اسکن زنده QR دستگاه</span></div><button class="mini-btn" data-native-perm="camera" onclick="requestNativePermission('camera')"></button></div>
-    <div class="perm"><span class="ic">🖼️</span><div><b data-fa="گالری و فایل‌ها" data-en="Gallery and files">گالری و فایل‌ها</b><span data-fa="فقط فایل انتخابی شما؛ بدون دسترسی کلی" data-en="Only files you select; no broad access">فقط فایل انتخابی شما؛ بدون دسترسی کلی</span></div><span class="chip" data-fa="آماده" data-en="Ready">آماده</span></div>
-    <div class="perm"><span class="ic">🌐</span><div><b data-fa="اینترنت" data-en="Internet">اینترنت</b></div><span class="chip" data-fa="فعال" data-en="On">فعال</span></div>
+<div class="perm51"><div><b>هشدار تمام‌صفحه</b><small>نمایش قطع ارتباط هنگام قفل گوشی</small></div><button class="mini-btn" data-native-perm="full" onclick="permission51(this)">تنظیم</button></div><div class="perm51"><div><b>ارسال پیامک</b><small>ارسال مستقیم فرمان با هزینهٔ اپراتور</small></div><button class="mini-btn" data-native-perm="sms_send" onclick="permission51(this)">بررسی</button></div><div class="perm51"><div><b>دریافت پیامک</b><small>بررسی محلی فرستنده و ثبت پیام دزدگیرهای شما</small></div><button class="mini-btn" data-native-perm="receive" onclick="permission51(this)">بررسی</button></div><div class="perm51"><div><b>تلفن و سیم‌کارت</b><small>انتخاب سیم‌کارت برای ارسال فرمان</small></div><button class="mini-btn" data-native-perm="sim" onclick="permission51(this)">بررسی</button></div><div class="perm51"><div><b>اعلان‌ها</b><small>نمایش وضعیت پایش و خطر هنگام قفل گوشی</small></div><button class="mini-btn" data-native-perm="alerts" onclick="permission51(this)">بررسی</button></div><div class="perm51"><div><b>دوربین</b><small>فقط برای اسکن زندهٔ QR</small></div><button class="mini-btn" data-native-perm="camera" onclick="permission51(this)">بررسی</button></div><div class="perm51"><div><b>مزاحم نشوید</b><small>اختیاری برای استثنای هشدار دزدگیر</small></div><button class="mini-btn" data-native-perm="policy" onclick="permission51(this)">بررسی</button></div><div class="perm51"><div><b>باتری بدون محدودیت</b><small>اختیاری برای کاهش تأخیر هنگام قفل صفحه</small></div><button class="mini-btn" data-native-perm="battery" onclick="permission51(this)">بررسی</button></div><p class="small">انتخاب عکس و صدا فقط به فایل انتخابی دسترسی می‌دهد. اینترنت، لرزش، سرویس پایش و بیدار نگه‌داشتن پردازنده مجوز جداگانهٔ کاربر ندارند.</p>
   </div>
   <div id="androidPermissionSettings" class="hidden mb"><button class="btn secondary" onclick="openNativeSettings()" data-fa="تنظیمات مجوزهای اندروید" data-en="Android permission settings">تنظیمات مجوزهای اندروید</button><button class="btn secondary mt" onclick="continueAfterPermissions()" data-fa="ادامه بدون مجوزهای ردشده" data-en="Continue without denied permissions">ادامه بدون مجوزهای ردشده</button></div>
   <p class="small mb" id="permHint" data-fa="با ادامه دادن، مجوزهای بالا را قبول می‌کنید. اگر مجوزی را رد کنید، بعداً از تنظیمات گوشی می‌توانید آن را فعال کنید." data-en="By continuing you accept the above permissions. If you deny one, you can enable it later in phone settings.">با ادامه دادن، مجوزهای بالا را قبول می‌کنید. اگر مجوزی را رد کنید، بعداً از تنظیمات گوشی می‌توانید آن را فعال کنید.</p>
@@ -391,26 +377,15 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
     <div class="field"><label data-fa="شناسه دستگاه (Device ID)" data-en="Device ID">شناسه دستگاه (Device ID)</label><textarea id="regDeviceId" class="device-id-input" dir="ltr" rows="3" placeholder="HENACO-STM32-001234" oninput="fitDeviceId(this)"></textarea></div>
     <div class="field"><label data-fa="شماره موبایل مدیر اصلی" data-en="Master Admin mobile">شماره موبایل مدیر اصلی</label><input id="regUserMobile" dir="ltr" inputmode="tel" maxlength="11" placeholder="09xxxxxxxxx" oninput="fitPhone11(this)"></div>
     <div class="field"><label data-fa="شماره سیم‌کارت نصب‌شده در دزدگیر" data-en="Alarm SIM card number">شماره سیم‌کارت نصب‌شده در دزدگیر</label><input id="regAlarmSim" dir="ltr" inputmode="tel" maxlength="11" placeholder="09xxxxxxxxx" oninput="fitPhone11(this)"></div>
-    <button class="btn" onclick="submitRegistration()" data-fa="تأیید و ارسال درخواست ثبت ✓" data-en="Confirm & Send Registration ✓">تأیید و ارسال درخواست ثبت ✓</button>
+<div class="field"><label for="pass49">رمز ۸ رقمی دزدگیر</label><div class="secret51"><input id="pass49" type="password" dir="ltr" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="••••••••"><button onclick="reveal51('pass49',this)">نمایش</button></div><small>رمز فعلی دستگاه برای ارسال فرمان پیامکی</small></div>
+<div class="field" id="first49"><label for="pin49">رمز ورود به برنامه</label><div class="secret51"><input id="pin49" type="password" dir="ltr" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="••••"><button onclick="reveal51('pin49',this)">نمایش</button></div><small>یک رمز ۴ رقمی برای باز کردن برنامه روی این گوشی انتخاب کنید.</small></div>
+<p class="small mb">ثبت روی گوشی دسترسی مدیر روی برد ایجاد نمی‌کند. پیامک فرمان حاوی رمز دستگاه است و هزینه دارد.</p>
+<div class="field"><label for="slot52">ارسال رمز از سیم‌کارت گوشی</label><select id="slot52"><option value="1">سیم‌کارت ۱</option><option value="2">سیم‌کارت ۲</option></select><small>ثبت اولیه با رمز کارخانه • رمز جدید با پیامک عادی ارسال می‌شود.</small></div>
+<button class="btn" id="reg52" onclick="submitRegistration()">ثبت و ادامه</button>
   </div>
 </section>
 
-<!-- ============ 3) MASTER ADMIN VERIFY ============ -->
-<section class="screen" id="scr-verify">
-  <div class="back-bar"><button class="back-btn" onclick="goBack()">← <span data-fa="بازگشت" data-en="Back">بازگشت</span></button></div>
 
-  <div class="center" style="font-size:54px">🔐</div>
-  <h2 class="center" data-fa="تأیید مدیر اصلی" data-en="Master Admin Verification">تأیید مدیر اصلی</h2>
-  <p class="small center mb" id="verifyText">کد تأیید هشت‌رقمی به شماره سیم‌کارت مدیر اصلی ارسال شد.</p>
-  <div class="sms-sim mb hidden" id="simSms"></div>
-  <div class="code-box" id="codeBox">
-    <input maxlength="1" inputmode="numeric" autocomplete="one-time-code" aria-label="digit 1"><input maxlength="1" inputmode="numeric" aria-label="digit 2"><input maxlength="1" inputmode="numeric" aria-label="digit 3"><input maxlength="1" inputmode="numeric" aria-label="digit 4"><input maxlength="1" inputmode="numeric" aria-label="digit 5"><input maxlength="1" inputmode="numeric" aria-label="digit 6"><input maxlength="1" inputmode="numeric" aria-label="digit 7"><input maxlength="1" inputmode="numeric" aria-label="digit 8">
-  </div>
-  <p class="small center mb" id="verifyErr" style="color:#f87171"></p>
-  <button class="btn" onclick="confirmCode()" data-fa="بررسی کد و ورود ✓" data-en="Verify Code & Enter ✓">بررسی کد و ورود ✓</button>
-  <button class="btn secondary mt" onclick="resendCode()" data-fa="ارسال مجدد کد" data-en="Resend Code">ارسال مجدد کد</button>
-  <p class="small center mt" data-fa="اولین شماره ثبت‌شده، مدیر اصلی دستگاه می‌شود و ثبت اولیه فقط یک‌بار انجام می‌شود." data-en="The first registered number becomes the Master Admin. Initial registration can only happen once.">اولین شماره ثبت‌شده، مدیر اصلی دستگاه می‌شود و ثبت اولیه فقط یک‌بار انجام می‌شود.</p>
-</section>
 
 <!-- ============ 4) COMM METHOD ============ -->
 <section class="screen" id="scr-comm">
@@ -419,7 +394,7 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
   <h2 data-fa="روش ارتباط با دزدگیر" data-en="Connection Method">روش ارتباط با دزدگیر</h2>
   <p class="small mb" data-fa="یکی از دو روش زیر را انتخاب کنید. تنظیمات شبکه دستگاه در خود دزدگیر انجام می‌شود." data-en="Choose one of these two methods. Network settings are done on the device itself.">یکی از دو روش زیر را انتخاب کنید. تنظیمات شبکه دستگاه در خود دزدگیر انجام می‌شود.</p>
   <div class="card" id="commSmsCard" style="cursor:pointer" onclick="selectComm('sms')">
-    <h3>✉️ <span data-fa="ارتباط از طریق SMS" data-en="Via SMS">ارتباط از طریق SMS</span></h3>
+    <h3><i class="envelope46"></i> <span data-fa="ارتباط از طریق SMS" data-en="Via SMS">ارتباط از طریق SMS</span></h3>
     <p class="small mt" data-fa="ارسال فرمان‌ها به شماره سیم‌کارت دزدگیر با پروتکل اختصاصی HENACO و رمز ارسال پیامک." data-en="Send commands to the alarm SIM number using the HENACO protocol and SMS password.">ارسال فرمان‌ها به شماره سیم‌کارت دزدگیر با پروتکل اختصاصی HENACO و رمز ارسال پیامک.</p>
   </div>
   <div class="card" id="commNetCard" style="cursor:pointer" onclick="selectComm('internet')">
@@ -435,16 +410,16 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
 
 <!-- ============ 5) PIN LOCK ============ -->
 <section class="screen pin-screen" id="scr-lock" style="position:relative">
-  <button class="pin-back" onclick="go('scr-splash')" aria-label="بازگشت">←</button>
+  <button class="back-btn back52" onclick="go('scr-splash')" aria-label="بازگشت">← بازگشت</button>
   <div class="center mt">
     <button onclick="lockShake()" aria-label="HENACO" style="background:none">
-      <div class="logo-badge shield-badge" style="width:84px;height:84px;border-radius:24px;margin:0 auto;animation:floaty 3s ease-in-out infinite" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l8 3v6c0 5-3.4 8.6-8 11C7.4 19.6 4 16 4 11V5l8-3z" fill="#ffffff"/><path d="M8.2 12.1l2.6 2.6 5-5.4" stroke="#0a1a33" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="logo-badge shield-badge" style="width:84px;height:84px;border-radius:24px;margin:0 auto;animation:floaty 3s ease-in-out infinite" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l8 3v6c0 5-3.4 8.6-8 11C7.4 19.6 4 16 4 11V5l8-3z" fill="#ffffff"/><path d="M8.2 12.1l2.6 2.6 5-5.4" stroke="#0a1a33" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="bot54"><div class="brows54"></div><div class="eyes54"><i></i><i></i></div><div class="mouth54"></div></div></div>
     </button>
     <div class="logo-name pin-title-silver mt" style="font-size:32px">HENACO</div>
     <div class="waves"><i></i><i></i><i></i><i></i><i></i></div>
     <p class="small" data-fa="برای ورود، رمز ۴ رقمی را وارد کنید (رمز اولیه: 0000)" data-en="Enter the 4-digit PIN to unlock (default: 0000)">برای ورود، رمز ۴ رقمی را وارد کنید (رمز اولیه: 0000)</p>
   </div>
-  <div class="pin-display"><div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div></div>
+  <div class="count52" hidden></div><div class="pin-display"><button id="eye52" onclick="this.classList.toggle('seen');renderPin()">نمایش</button><div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div></div>
   <p class="center small mb" id="pinErr" style="color:#f87171;min-height:22px"></p>
   <div class="keypad" id="pinPad">
     <button onclick="pinKey('1')">1</button><button onclick="pinKey('2')">2</button><button onclick="pinKey('3')">3</button>
@@ -478,16 +453,10 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
 </section>
 
 <!-- ============ 7) USER DASHBOARD ============ -->
-<section class="screen" id="scr-user">
-  <div class="back-bar"><button class="back-btn" onclick="goBack()">← <span data-fa="بازگشت" data-en="Back">بازگشت</span></button></div>
-
+<section class="screen" id="scr-user"><div class="count52" hidden></div>
+  <div class="back-bar"><button class="back-btn" onclick="goBack()">← <span data-fa="بازگشت" data-en="Back">بازگشت</span></button><img class="brand42" src="icon-192.png?v=440" alt="HENACO"></div>
   <div class="dash-head">
-    <div style="display:flex;align-items:center;gap:10px">
-      <img class="brand42" src="icon-192.png?v=420" alt="HENACO"><div style="flex:1;min-width:0"><div class="small" id="dashDeviceName" style="color:#9fc6e8">—</div></div>
-      <button class="icon-btn" onclick="toggleLang()" title="Language">🌐</button>
-      <button class="icon-btn" onclick="openSettings()" title="Settings">⚙️</button>
-    </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+    <div class="reports512">
       <span class="status-pill"><span class="dot"></span><span id="connStatus">SMS</span></span>
       <span class="status-pill" id="alarmStatePill">—</span>
       <span class="status-pill" id="targetSimPill">📱 —</span>
@@ -506,25 +475,24 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
   <div class="zone-alert" id="zoneAlert"></div>
 
   <h3 class="mb" data-fa="کنترل اصلی دستگاه" data-en="Main Device Control">کنترل اصلی دستگاه</h3>
-  <div class="card" id="smsDirectCard" style="padding:12px 14px">
+<div class="tiles">
+    <button class="tile" id="tileLock" onclick="mainCmd('LOCK')"><span class="tic">🔒</span><b>LOCK</b><span data-fa="قفل / فعال" data-en="Arm">قفل / فعال</span></button>
+    <button class="tile" id="tileUnlock" onclick="mainCmd('UNLOCK')"><span class="tic">🔓</span><b>UNLOCK</b><span data-fa="باز / غیرفعال" data-en="Disarm">باز / غیرفعال</span></button>
+    <button class="tile" id="tileSilent" onclick="mainCmd('SILENT')"><span class="tic">🔕</span><b>SILENT</b><span data-fa="سایلنت" data-en="Silent">سایلنت</span></button>
+    <button class="tile" id="tilePager" onclick="mainCmd('PAGER')"><span class="tic">📣</span><b>PAGER</b><span data-fa="پیجر" data-en="Pager">پیجر</span></button>
+  </div>
+  <details class="acc" id="smsDirectCard"><summary><i class="envelope46"></i> ارسال مستقیم پیامک <span class="chev">▾</span></summary><div class="acc-body">
     <div style="display:flex;align-items:center;gap:10px">
-      <span style="font-size:22px">✉️</span>
+      <span style="font-size:22px"><i class="envelope46"></i></span>
       <div style="flex:1">
         <b style="font-size:14px" id="directSmsTitle" data-fa="ارسال مستقیم با پیامک" data-en="Direct SMS">ارسال مستقیم با برنامه پیامک</b>
         <div class="small" id="directSmsDescription" data-fa="در حالت SMS، با زدن هر فرمان برنامه پیامک گوشی با شماره سیم‌کارت دزدگیر و متن فرمان باز می‌شود." data-en="In SMS mode, tapping any command opens your phone SMS app addressed to the alarm SIM with the command text ready.">در حالت SMS، با زدن هر فرمان برنامه پیامک گوشی با شماره سیم‌کارت دزدگیر و متن فرمان باز می‌شود.</div>
       </div>
       <button class="switch on" id="smsDirectSwitch" onclick="toggleSmsDirect()" aria-label="SMS direct"></button>
     </div>
-    <button class="btn smallbtn mt" id="smsDirectTestBtn" onclick="testSmsDirect()">✉️ <span data-fa="تست ارسال مستقیم پیامک" data-en="Test Direct SMS">تست ارسال مستقیم پیامک</span></button>
-  </div>
-  <div class="tiles">
-    <button class="tile" id="tileLock" onclick="mainCmd('LOCK')"><span class="tic">🔒</span><b>LOCK</b><span data-fa="قفل / فعال" data-en="Arm">قفل / فعال</span></button>
-    <button class="tile" id="tileUnlock" onclick="mainCmd('UNLOCK')"><span class="tic">🔓</span><b>UNLOCK</b><span data-fa="باز / غیرفعال" data-en="Disarm">باز / غیرفعال</span></button>
-    <button class="tile" id="tileSilent" onclick="mainCmd('SILENT')"><span class="tic">🔕</span><b>SILENT</b><span data-fa="سایلنت" data-en="Silent">سایلنت</span></button>
-    <button class="tile" id="tilePager" onclick="mainCmd('PAGER')"><span class="tic">📣</span><b>PAGER</b><span data-fa="پیجر" data-en="Pager">پیجر</span></button>
-  </div>
-
-  <div class="card">
+    <button class="btn smallbtn mt" id="smsDirectTestBtn" onclick="testSmsDirect()"><i class="envelope46"></i> <span data-fa="تست ارسال مستقیم پیامک" data-en="Test Direct SMS">تست ارسال مستقیم پیامک</span></button>
+  </div></details>
+  <div class="card" id="mode58">
     <h3 data-fa="مود دستگاه" data-en="Device Mode">مود دستگاه</h3>
     <div class="field mt">
       <label data-fa="انتخاب مود دستگاه" data-en="Select device mode">انتخاب مود دستگاه</label>
@@ -533,16 +501,15 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
         <option value="2">MODE2</option>
       </select>
     </div>
-    <button class="btn smallbtn" onclick="sendSelectedMode()" data-fa="ارسال مود انتخاب‌شده با پیامک ✉️" data-en="Send selected mode by SMS ✉️">ارسال مود انتخاب‌شده با پیامک ✉️</button>
+    <button class="mail46 btn smallbtn" onclick="sendSelectedMode()" data-fa="ارسال مود" data-en="Send mode">ارسال مود</button>
     <p class="small mt" id="modeHint"></p>
   </div>
 
   <details class="acc" id="park1Acc">
-    <summary>🚗 <span data-fa="ریموت پارکینگ شماره ۱" data-en="Parking Remote 1">ریموت پارکینگ شماره ۱</span> <span class="chev">▾</span></summary>
+    <summary><i class="gate46"></i> <span data-fa="ریموت پارکینگ شماره ۱" data-en="Parking Remote 1">ریموت پارکینگ شماره ۱</span> <span class="chev">▾</span></summary>
     <div class="acc-body">
       <div class="remote-photo-wrap" id="remote1">
-        <img class="remote-photo" src="remote.jpg" alt="ریموت پارکینگ هناکو 1" loading="lazy">
-        <i class="lamp"></i><div class="cover42"></div><button class="hotkey hotC" onclick="parkPress(1,'C',this)" aria-label="C"></button>
+        <i class="lamp"></i><button type="button" class="cover42" aria-label="باز کردن قاب ریموت"></button><button class="hotkey hotC" onclick="parkPress(1,'C',this)" aria-label="C"></button>
         <button class="hotkey hotA" onclick="parkPress(1,'A',this)" aria-label="A"></button>
         <button class="hotkey hotB" onclick="parkPress(1,'B',this)" aria-label="B"></button>
         <button class="hotkey hotD" onclick="parkPress(1,'D',this)" aria-label="D"></button>
@@ -561,11 +528,10 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
   </details>
 
   <details class="acc" id="park2Acc">
-    <summary>🚙 <span data-fa="ریموت پارکینگ شماره ۲" data-en="Parking Remote 2">ریموت پارکینگ شماره ۲</span> <span class="chev">▾</span></summary>
+    <summary><i class="gate46"></i> <span data-fa="ریموت پارکینگ شماره ۲" data-en="Parking Remote 2">ریموت پارکینگ شماره ۲</span> <span class="chev">▾</span></summary>
     <div class="acc-body">
       <div class="remote-photo-wrap" id="remote2">
-        <img class="remote-photo" src="remote.jpg" alt="ریموت پارکینگ هناکو 2" loading="lazy">
-        <i class="lamp"></i><div class="cover42"></div><button class="hotkey hotC" onclick="parkPress(2,'C',this)" aria-label="C"></button>
+        <i class="lamp"></i><button type="button" class="cover42" aria-label="باز کردن قاب ریموت"></button><button class="hotkey hotC" onclick="parkPress(2,'C',this)" aria-label="C"></button>
         <button class="hotkey hotA" onclick="parkPress(2,'A',this)" aria-label="A"></button>
         <button class="hotkey hotB" onclick="parkPress(2,'B',this)" aria-label="B"></button>
         <button class="hotkey hotD" onclick="parkPress(2,'D',this)" aria-label="D"></button>
@@ -583,9 +549,9 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
     </div>
   </details>
 
-  <details class="acc" id="relayAcc" open>
+  <details class="acc" id="relayAcc">
     <summary>⚡ <span data-fa="کنترل سه رله دستگاه" data-en="Relay Control (x3)">کنترل سه رله دستگاه</span> <span class="chev">▾</span></summary>
-    <div class="acc-body"><div id="relayList"></div><button class="btn smallbtn mt" onclick="sendAllTimers()" data-fa="ارسال همه تایمرها در یک پیامک ✉️" data-en="Send all timers in one SMS ✉️">ارسال همه تایمرها در یک پیامک ✉️</button><p class="small mt" data-fa="اگر تایمر چند رله برنامه‌ریزی شده، با این کلید همه در یک پیامک ارسال می‌شوند." data-en="If several relays have timers, this sends them all in a single SMS.">اگر تایمر چند رله برنامه‌ریزی شده، با این کلید همه در یک پیامک ارسال می‌شوند.</p></div>
+<div class="acc-body"><div id="relayList"></div></div>
   </details>
 
   <details class="acc" id="logAcc">
@@ -593,6 +559,8 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
     <div class="acc-body"><div id="cmdLog"><p class="small">—</p></div>
     <button class="btn secondary smallbtn mt" onclick="clearLog()" data-fa="پاک کردن سوابق" data-en="Clear Log">پاک کردن سوابق</button></div>
   </details>
+<div class="lab43"><button onclick="jump43('zones46')">نام زون‌ها</button> <button onclick="jump43('calls43')">سگ نگهبان</button> <button onclick="jump43('rem43')">تنظیمات ریموت</button></div>
+
 </section>
 
 <!-- ============ 8) INSTALLER ============ -->
@@ -608,7 +576,7 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
     </div>
   </div>
 
-  <details class="acc" open><summary>🛡️ <span data-fa="مشخصات دستگاه (Device ID)" data-en="Device Specifications (Device ID)">مشخصات دستگاه (Device ID)</span><span class="chev">▾</span></summary>
+  <details class="acc"><summary>🛡️ <span data-fa="مشخصات دستگاه (Device ID)" data-en="Device Specifications (Device ID)">مشخصات دستگاه (Device ID)</span><span class="chev">▾</span></summary>
     <div class="acc-body">
       <p class="small mb" data-fa="شناسه دستگاه (Device ID) اینجا، در کشوی مخصوص مشخصات دستگاهِ نصاب ذخیره می‌شود و به‌عنوان دزدگیر جدید در بخش ۱ ثبت نمی‌شود. در بخش ۱ فقط نام دزدگیر و شماره سیم‌کارت آن دیده می‌شود." data-en="The Device ID is stored here in the installer's own device-specs dropdown and is NOT registered as a new alarm in section 1. Section 1 only shows the alarm name and its SIM number.">شناسه دستگاه (Device ID) اینجا، در کشوی مخصوص مشخصات دستگاهِ نصاب ذخیره می‌شود و به‌عنوان دزدگیر جدید در بخش ۱ ثبت نمی‌شود. در بخش ۱ فقط نام دزدگیر و شماره سیم‌کارت آن دیده می‌شود.</p>
       <div class="field"><label data-fa="شناسه دستگاه (Device ID)" data-en="Device ID">شناسه دستگاه (Device ID)</label><textarea id="instDeviceId" class="device-id-input" dir="ltr" rows="2" placeholder="HENACO-STM32-001234"></textarea></div>
@@ -660,10 +628,10 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
 
   <div style="display:flex;align-items:center;gap:10px" class="mb">
     <h2 data-fa="تنظیمات" data-en="Settings">تنظیمات</h2>
-    <button class="mini-btn" style="margin-inline-start:auto" onclick="toggleLang()">EN | فارسی</button>
+    <button class="mini-btn" style="margin-inline-start:auto" onclick="toggleLang()">🌐 EN | فارسی</button>
   </div>
 
-  <details class="acc" open><summary>📱 <span data-fa="بخش ۱: شماره تلفن‌ها و مدیران" data-en="1. Phones & Admins">بخش ۱: شماره تلفن‌ها و مدیران</span><span class="chev">▾</span></summary>
+  <details class="acc"><summary>📱 <span data-fa="بخش ۱: شماره تلفن‌ها و مدیران" data-en="1. Phones & Admins">بخش ۱: شماره تلفن‌ها و مدیران</span><span class="chev">▾</span></summary>
     <div class="acc-body">
       <div class="field"><label data-fa="دزدگیر فعال" data-en="Active alarm">دزدگیر فعال</label><select id="setDeviceSelect" onchange="switchDevice(this.value)"></select></div>
       <div class="field"><label for="ownerEmail">ایمیل کاربر</label><input id="ownerEmail" type="email" dir="ltr" autocomplete="email" placeholder="name@example.com"><p class="small">برای ارسال نسخهٔ پشتیبان تنظیمات این دزدگیر به ایمیل شما.</p></div><div id="deviceList" class="mb"></div>
@@ -671,7 +639,7 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
       <div class="field hidden"><label data-fa="نام دزدگیر" data-en="Alarm name">نام دزدگیر</label><input id="setDeviceName"></div>
       <div class="field hidden"><label data-fa="شماره سیم‌کارت دزدگیر" data-en="Alarm SIM number">شماره سیم‌کارت دزدگیر</label>
         <div style="display:flex;gap:8px"><input id="setAlarmSim" dir="ltr" inputmode="tel" maxlength="11" placeholder="09xxxxxxxxx" oninput="fitPhone11(this)" style="flex:1"><button class="mini-btn" onclick="pickContact('setAlarmSim')" data-fa="از مخاطبین" data-en="From contacts">از مخاطبین</button></div></div>
-      <div class="field hidden"><label data-fa="رمز ارسال پیامک" data-en="SMS password">رمز ارسال پیامک</label><input id="setSmsPass" dir="ltr"></div>
+      <div class="field"><label data-fa="رمز ارسال پیامک" data-en="SMS password">رمز ارسال پیامک</label><input id="setSmsPass" type="password" maxlength="8" dir="ltr"></div>
       <div class="field hidden"><label data-fa="اپراتور سیم‌کارت دزدگیر" data-en="Alarm SIM operator">اپراتور سیم‌کارت دزدگیر</label>
         <select id="setOperator"><option>ایرانسل</option><option>همراه اول</option><option>رایتل</option></select></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
@@ -683,8 +651,8 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
         <h3 class="mb" data-fa="افزودن دزدگیر جدید" data-en="Add New Alarm">افزودن دزدگیر جدید</h3>
         <div class="field"><label data-fa="عنوان دزدگیر" data-en="Alarm title">عنوان دزدگیر</label><input id="ndName" placeholder="دزدگیر ویلا"></div>
         <div class="field"><label data-fa="شماره تلفن دزدگیر" data-en="Alarm phone number">شماره تلفن دزدگیر</label><input id="ndPhone" dir="ltr" inputmode="tel" maxlength="11" placeholder="09xxxxxxxxx" oninput="fitPhone11(this)"><p class="small mt">📱 <span data-fa="فقط موبایل ۱۱ رقمی (مثل 0912…) — بیشتر از ۱۱ رقم وارد نمی‌شود." data-en="Mobile numbers only, max 11 digits.">فقط موبایل ۱۱ رقمی (مثل 0912…) — بیشتر از ۱۱ رقم وارد نمی‌شود.</span></p></div>
+        <div class="field"><label data-fa="رمز ارسال پیامک" data-en="SMS password">رمز ارسال پیامک</label><input id="ndPass" dir="ltr" type="password" inputmode="numeric" maxlength="8" placeholder="۸ رقم"></div>
         <div class="field"><label data-fa="نوع سیم‌کارت دزدگیر" data-en="Alarm SIM type/operator">نوع سیم‌کارت دزدگیر</label><select id="ndOperator"><option>ایرانسل</option><option>همراه اول</option><option>رایتل</option></select></div>
-        <div class="field"><label data-fa="رمز ارسال پیامک" data-en="SMS password">رمز ارسال پیامک</label><input id="ndPass" dir="ltr" value="00000000"></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn smallbtn" onclick="saveInlineDevice()" data-fa="ذخیره دزدگیر ✓" data-en="Save Alarm ✓">ذخیره دزدگیر ✓</button>
           <button class="btn secondary smallbtn" onclick="openRegisterFromSettings()" data-fa="ثبت با اسکن QR" data-en="Register by QR scan">ثبت با اسکن QR</button>
@@ -693,25 +661,62 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
       </div>
     </div></details>
 
-  <details class="acc"><summary>🏷️ <span data-fa="بخش ۲: نام‌گذاری زون‌ها (۱ تا ۱۲)" data-en="2. Zone Names (1-12)">بخش ۲: نام‌گذاری زون‌ها (۱ تا ۱۲)</span><span class="chev">▾</span></summary>
+  <details id="zones46" class="acc"><summary>🏷️ <span data-fa="بخش ۲: نام‌گذاری زون‌ها (۱ تا ۱۲)" data-en="2. Zone Names (1-12)">بخش ۲: نام‌گذاری زون‌ها (۱ تا ۱۲)</span><span class="chev">▾</span></summary>
     <div class="acc-body"><div id="zoneNameFields"></div>
       <button class="btn smallbtn mt" onclick="saveZoneNames()" data-fa="ذخیره نام زون‌ها ✓" data-en="Save Zone Names ✓">ذخیره نام زون‌ها ✓</button>
-      <h3 class="mt mb" data-fa="نمایش زون تحریک‌شده با نام شما" data-en="Show triggered zone with your name">نمایش زون تحریک‌شده با نام شما</h3>
-      <p class="small mb" data-fa="متن پیامک رویداد دستگاه را اینجا بچسبانید؛ شماره زون با نامی که بالا گذاشته‌اید (مثل «چشمی داخل هال») جایگزین می‌شود." data-en="Paste the device event SMS here; the zone number is replaced with the name you set above (e.g. 'Hall PIR').">متن پیامک رویداد دستگاه را اینجا بچسبانید؛ شماره زون با نامی که بالا گذاشته‌اید (مثل «چشمی داخل هال») جایگزین می‌شود.</p>
-      <div class="field"><label data-fa="متن پیامک دریافتی دستگاه" data-en="Received device SMS text">متن پیامک دریافتی دستگاه</label><input id="smsParseInput" dir="ltr" placeholder="ZONE 1 TRIGGERED"></div>
-      <button class="btn secondary smallbtn" onclick="parseEventSms()" data-fa="تبدیل و نمایش پیام ➜" data-en="Convert & Show ➜">تبدیل و نمایش پیام ➜</button>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center">
-        <select id="simZoneNum" style="padding:10px;border:1.5px solid var(--line);border-radius:10px"></select>
-        <button class="mini-btn red" onclick="simulateZoneTrigger(+document.getElementById('simZoneNum').value)">🚨 <span data-fa="شبیه‌سازی تحریک زون" data-en="Simulate zone trigger">شبیه‌سازی تحریک زون</span></button>
-      </div>
       </div></details>
 
-  <details class="acc"><summary>📞 <span data-fa="بخش ۳: تنظیمات تماس و پیامک" data-en="3. Call & SMS Settings">بخش ۳: تنظیمات تماس و پیامک</span><span class="chev">▾</span></summary>
+<details id="calls43" class="acc"><summary>📞 <span data-fa="بخش ۳: تنظیمات تماس، پیامک و هشدارها" data-en="3. Call & SMS & Alerts">بخش ۳: تنظیمات تماس، پیامک و هشدارها</span><span class="chev">▾</span></summary>
     <div class="acc-body">
       <div class="set-row"><span class="grow" id="directSmsSettingDescription" data-fa="ارسال مستقیم فرمان‌ها با پیامک — در PWA با برنامه پیامک گوشی باز می‌شود؛ ارسال مستقیم بدون بازکردن برنامه فقط در APK اندروید ممکن است" data-en="Direct SMS commands — in PWA this opens the phone SMS app; silent direct sending is only possible in the Android APK">ارسال مستقیم فرمان‌ها با پیامک — در PWA با برنامه پیامک گوشی باز می‌شود؛ ارسال مستقیم بدون بازکردن برنامه فقط در APK اندروید ممکن است</span><button class="switch on" id="setSmsDirectSwitch" onclick="toggleSmsDirect()"></button></div>
       <div class="set-row"><span class="grow" data-fa="اطلاع‌رسانی با پیامک هنگام رویداد" data-en="SMS notification on event">اطلاع‌رسانی با پیامک هنگام رویداد</span><button class="switch on" onclick="this.classList.toggle('on')"></button></div>
       <div class="set-row"><span class="grow" data-fa="تماس صوتی هنگام رویداد" data-en="Voice call on event">تماس صوتی هنگام رویداد</span><button class="switch" onclick="this.classList.toggle('on')"></button></div>
       <div class="set-row"><span class="grow" data-fa="تکرار هشدار تا تأیید کاربر" data-en="Repeat alert until acknowledged">تکرار هشدار تا تأیید کاربر</span><button class="switch on" onclick="this.classList.toggle('on')"></button></div>
+<details class="acc"><summary>حذف پیامک فرمان پس از تحویل <span class="chev">▾</span></summary>
+<div class="acc-body">پیامک فرمان حاوی رمز دستگاه است. در اندروید، حذف خودکار آن از پیام‌های ارسالی معمولاً نیاز دارد که برنامه، پیام‌رسان پیش‌فرض گوشی باشد. این نقش مدیریت پیام‌های شخصی شما را هم به برنامه می‌سپارد. این نسخه پیام‌رسان پیش‌فرض نیست و پیامکی را حذف نمی‌کند. اگر قبلاً فرمان واقعی فرستاده‌اید، برای حذف آن از برنامهٔ پیامک گوشی استفاده کنید.</div></details>
+<div id="guard">
+<div class="set-row"><span class="grow">رد شدن از سایلنت برای این دزدگیر</span><button role="switch" aria-label="رد شدن از سایلنت" class="switch" id="quiet" onclick="toggleQuiet50()"></button></div>
+<p class="small">فقط پیام‌های شمارهٔ این دزدگیر با صدای انتخابی اعلام می‌شوند. پاسخ عادی ACK بی‌صداست. این گزینه تنظیمات تماس یا پیامک‌های برنامه‌های دیگر را تغییر نمی‌دهد.</p>
+<div class="lab43"><label for="volume58">بلندی صدای پیام و هشدار پایش • <output id="vol58">۱۰۰٪</output></label>
+<input id="volume58" dir="ltr" type="range" min="1" max="100" value="100" style="accent-color:#ff8834;width:100%">
+<p class="small">در خطر پایش و پیام ورودی با عبور از سایلنت، بلندی Alarm گوشی موقتاً طبق این درصد تنظیم و پس از پایان هشدار برگردانده می‌شود. در این مدت زنگ‌های هم‌زمان هم تغییر می‌کنند. محدودیت‌های اندروید ممکن است مانع شوند.</p></div>
+<div id="exceptions50" class="lab43" hidden>
+<b id="number50" dir="ltr"></b><p id="policy50" role="status"></p>
+<div id="sound55"><b>صدای پیام ورودی دزدگیرها</b><p id="title55" role="status"></p>
+<button onclick="tone55('msgPick')">انتخاب از زنگ هشدار اندروید</button>
+<input hidden id="file55" type="file" accept="audio/*">
+<button onclick="$('file55').click()">فایل صوتی یا صدای ضبط‌شده</button>
+<div><button onclick="alerts50('test')">▶ تست صدا</button><button onclick="tone55('msgStop')">■ توقف</button></div>
+<button onclick="tone55('msgDefault')">گفتار فارسی گوشی</button>
+<button onclick="tone55('msgWoman')">گویندهٔ زن فارسی • آفلاین</button>
+<p class="small">صدای مشترک همهٔ دزدگیرها، مستقل از سگ نگهبان. شماره بر اساس ترتیب فهرست دستگاه‌هاست. اگر گفتار فارسی پخش نشود، زنگ هشدار جایگزین می‌شود.</p></div>
+<button onclick="alerts50('settings')">تنظیمات اعلان این شماره</button>
+<p class="small">برای «مزاحم نشوید»، در تنظیمات اعلان این شماره اجازهٔ عبور را روشن کنید. اگر این گزینه را ندارید، می‌توانید دسترسی اختیاری «مزاحم نشوید» را به HENACO بدهید و سپس روی «اعمال استثنا» بزنید. برنامه حالت سکوت کل گوشی را تغییر نمی‌دهد.</p>
+<button onclick="alerts50('policy')">دسترسی مزاحم نشوید</button>
+<button onclick="alerts50('apply')">اعمال استثنا برای همین شماره</button>
+</div>
+<button class="mini-btn" onclick="requestNativePermission('messages')">مجوزهای پیامک و اعلان</button>
+<div class="set-row"><span class="grow">سگ نگهبان (WATCHDOG)</span><button role="switch" aria-label="سگ نگهبان" class="switch" id="dog" onclick="start43()"></button></div>
+<div class="timer43" dir="ltr"><input type="text" inputmode="numeric" maxlength="2" aria-label="ساعت" max="99"> : <input type="text" inputmode="numeric" maxlength="2" aria-label="دقیقه" max="59"> : <input type="text" inputmode="numeric" maxlength="2" aria-label="ثانیه" max="59"></div>
+<center class="small">ساعت · دقیقه · ثانیه</center>
+<section id="toneCard" class="lab43">
+<b>صدای آلارم سگ نگهبان</b>
+<p id="toneLabel" role="status" dir="auto">هشدار پیش‌فرض هناکو</p>
+<button onclick="set48({kind:'woman58',name:'هشدار بررسی دستگاه • گویندهٔ زن فارسی'})">گویندهٔ زن فارسی • اعلام شمارهٔ دزدگیر</button>
+<button id="system48" hidden onclick="android48()">انتخاب از زنگ‌های هشدار اندروید</button>
+<input hidden id="toneFile" type="file" accept="audio/*">
+<button onclick="$('toneFile').click()">انتخاب فایل صوتی یا صدای ضبط‌شده</button>
+<div><button onclick="play48(true)">▶ تست صدا</button> <button onclick="stop48()">■ توقف</button> <button onclick="set48({kind:'builtin'})">صدای پیش‌فرض</button></div>
+<p class="small">انتخاب شما روی همین گوشی ذخیره می‌شود. تست صدا تا ۷ ثانیه پخش می‌شود. برای تست، صدای گوشی را کم کنید. هشدار زون صدای جداگانه دارد.</p>
+</section>
+<div class="lab43"><b>پایش پیامکی در پس‌زمینه</b>
+<p class="small">برای هر دزدگیر جداگانه پایش را فعال کنید. برای توقف همان دزدگیر، کلید پایش آن را خاموش کنید. هزینهٔ پیامک و مصرف بیشتر باتری را در نظر بگیرید. حداقل فاصله یک دقیقه است.</p>
+<button id="full52" class="btn secondary" onclick="permission51(this)" data-native-perm="full">هشدار تمام‌صفحه</button><p id="power50" class="small">در صورت تأخیر، مصرف باتری HENACO را در تنظیمات گوشی روی «بدون محدودیت» بگذارید.</p>
+<button onclick="nativeCall('powerSettings').catch(()=>openNativeSettings())">تنظیمات باتری گوشی</button>
+<button id="exact59" onclick="nativeCall('exact59').catch(openNativeSettings)">اجازهٔ هشدار و زمان‌بندی دقیق</button>
+<b>پایش‌های فعال</b><div style="white-space:pre-line;line-height:2;color:#86f5db" id="monitors59"></div>
+<p id="clock43">خاموش</p>
+<p id="stats43"></p><div id="history43"></div></div></div>
       <button class="btn smallbtn mt" onclick="toast(t('تنظیمات تماس و پیامک ذخیره شد ✓','Call/SMS settings saved ✓'))" data-fa="ذخیره ✓" data-en="Save ✓">ذخیره ✓</button>
     </div></details>
 
@@ -738,11 +743,11 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
       <button class="btn smallbtn" onclick="saveInstallerInfo()" data-fa="ذخیره اطلاعات نصب ✓" data-en="Save Installation Info ✓">ذخیره اطلاعات نصب ✓</button>
     </div></details>
 
-  <details class="acc"><summary>🎛️ <span data-fa="بخش ۶: تنظیمات ریموت‌ها" data-en="6. Remotes Settings">بخش ۶: تنظیمات ریموت‌ها</span><span class="chev">▾</span></summary>
+  <details id="rem43" class="acc"><summary>🎛️ <span data-fa="بخش ۶: تنظیمات ریموت‌ها" data-en="6. Remotes Settings">بخش ۶: تنظیمات ریموت‌ها</span><span class="chev">▾</span></summary>
     <div class="acc-body">
-      <details class="acc"><summary>ریموت‌های کنترلی دستگاه <span class="chev">▾</span></summary><div class="acc-body"><p class="small">نام صاحب ریموت در برنامه ذخیره می‌شود. برای یادگیری فیزیکی از دستگاه استفاده کنید.</p><div id="owners"></div></div></details>
-      <div class="set-row"><span class="grow">🚗 <span data-fa="ریموت پارکینگ ۱ (PRK1)" data-en="Parking Remote 1 (PRK1)">ریموت پارکینگ ۱ (PRK1)</span><br><span class="cmd-chip">@@@00000000 PRK1_DEL####</span></span><button class="mini-btn" onclick="closeSettingsOpen('park1Acc')" data-fa="باز کردن" data-en="Open">باز کردن</button><button class="mini-btn red trash-btn" onclick="deleteParkingRemote(1)" aria-label="حذف ریموت پارکینگ ۱ از حافظه دزدگیر" title="حذف ریموت پارکینگ ۱">🗑️</button></div>
-      <div class="set-row"><span class="grow">🚙 <span data-fa="ریموت پارکینگ ۲ (PRK2)" data-en="Parking Remote 2 (PRK2)">ریموت پارکینگ ۲ (PRK2)</span><br><span class="cmd-chip">@@@00000000 PRK2_DEL####</span></span><button class="mini-btn" onclick="closeSettingsOpen('park2Acc')" data-fa="باز کردن" data-en="Open">باز کردن</button><button class="mini-btn red trash-btn" onclick="deleteParkingRemote(2)" aria-label="حذف ریموت پارکینگ ۲ از حافظه دزدگیر" title="حذف ریموت پارکینگ ۲">🗑️</button></div>
+      <details id="controls43" class="acc"><summary>ریموت‌های کنترلی دستگاه <span class="chev">▾</span></summary><div class="acc-body"><p class="small">نام صاحب ریموت در برنامه ذخیره می‌شود. برای یادگیری فیزیکی از دستگاه استفاده کنید.</p><div id="owners"></div></div></details>
+      <div class="set-row"><span class="grow"><i class="gate46"></i> <span data-fa="ریموت پارکینگ ۱ (PRK1)" data-en="Parking Remote 1 (PRK1)">ریموت پارکینگ ۱ (PRK1)</span><br><span class="cmd-chip">@@@00000000 PRK1_DEL###</span></span><button class="mini-btn" onclick="closeSettingsOpen('park1Acc')" data-fa="باز کردن" data-en="Open">باز کردن</button><button class="mini-btn red trash-btn" onclick="deleteParkingRemote(1)" aria-label="حذف ریموت پارکینگ ۱ از حافظه دزدگیر" title="حذف ریموت پارکینگ ۱">🗑️</button></div>
+      <div class="set-row"><span class="grow"><i class="gate46"></i> <span data-fa="ریموت پارکینگ ۲ (PRK2)" data-en="Parking Remote 2 (PRK2)">ریموت پارکینگ ۲ (PRK2)</span><br><span class="cmd-chip">@@@00000000 PRK2_DEL###</span></span><button class="mini-btn" onclick="closeSettingsOpen('park2Acc')" data-fa="باز کردن" data-en="Open">باز کردن</button><button class="mini-btn red trash-btn" onclick="deleteParkingRemote(2)" aria-label="حذف ریموت پارکینگ ۲ از حافظه دزدگیر" title="حذف ریموت پارکینگ ۲">🗑️</button></div>
       <p class="small mt" data-fa="کلیدهای A تا E هر ریموت به‌صورت مستقل به دستگاه اختصاص دارند. دکمه 🗑️ کنار هر ریموت، فرمان حذف همان ریموت از حافظه دزدگیر را می‌فرستد (PRK1_DEL / PRK2_DEL با رمز پیامک دستگاه شما)." data-en="Keys A–E are assigned independently. The 🗑️ button sends the delete-remote command for that parking remote (PRK1_DEL / PRK2_DEL with your device SMS password).">کلیدهای A تا E هر ریموت به‌صورت مستقل به دستگاه اختصاص دارند. دکمه 🗑️ کنار هر ریموت، فرمان حذف همان ریموت از حافظه دزدگیر را می‌فرستد (PRK1_DEL / PRK2_DEL با رمز پیامک دستگاه شما).</p>
     </div></details>
 
@@ -779,6 +784,10 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
       </div>
     </div></details>
 
+  <details id="speaker52" class="acc"><summary>🔊 <span data-fa="بخش ۱۱: اسپیکر دزدگیر" data-en="11. Alarm speaker">بخش ۱۱: اسپیکر دزدگیر</span><span class="chev">▾</span></summary>
+<div class="acc-body"><p class="small mb">با انتخاب «باصدا» دستگاه با صدا و با انتخاب «بی‌صدا» بدون صدا عمل می‌کند. این فرمان به دزدگیر ارسال می‌شود و صدای هشدار گوشی را تغییر نمی‌دهد.</p><div class="sound53">
+<button onclick="speaker52(true)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M2 9h4l8-7v20l-8-7H2z"/><path d="M17 9q3 3 0 6M19 5q7 7 0 14"/></svg></i><span data-fa="باصدا" data-en="Sound on">باصدا</span></button>
+<button onclick="speaker52(false)"><i id="mute52"></i><span data-fa="بی‌صدا" data-en="Mute">بی‌صدا</span></button></div><p class="small" role="status" id="speakerResult"></p></div></details>
   <details class="acc" ontoggle="if(this.open)renderHistory()"><summary>گزارش تغییرات تنظیمات <span class="chev">▾</span></summary><div class="acc-body" id="history42"></div></details>
   <details class="acc"><summary>پشتیبان و بازیابی تنظیمات <span class="chev">▾</span></summary><div class="acc-body">
   <p class="small">تنظیمات همهٔ دستگاه‌ها در فایل رمزگذاری‌شدهٔ .henaco ذخیره می‌شود. پیوست‌ها و سوابق پیامک داخل فایل نیستند. رمز را نگه دارید.</p>
@@ -797,13 +806,21 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
         <input type="file" id="aboutFileInput" class="hidden" onchange="handleAboutFile(this)">
         <button class="btn secondary smallbtn mt" onclick="document.getElementById('aboutFileInput').click()" data-fa="انتخاب فایل ⌄" data-en="Choose File ⌄">انتخاب فایل ⌄</button>
       </div>
+      <details class="acc guide56" ontoggle="if(this.open)guide56(this)">
+<summary>ارسال تمامی فرامین برای کاربر به صورت پیامک <span class="chev">▾</span></summary>
+<div class="acc-body"><p class="small">فایل کامل شامل ۸۳ ردیف است. نسخهٔ پیامکی، فرمان‌های تکراری را با الگوی شماره‌گذاری نشان می‌دهد. رمز واقعی دستگاه در راهنما نیست.</p>
+<button class="btn secondary mt" onclick="saveGuide56()">ذخیرهٔ جدول TXT روی گوشی</button>
+<details><summary>مشاهدهٔ جدول کامل</summary><pre dir="ltr"></pre></details>
+<p class="who56"></p><div class="sms56"></div>
+<button class="btn send56" disabled onclick="sendGuide56(this)">بررسی و ارسال به مدیر اصلی</button>
+<p role="status" class="result56"></p></div></details>
       <button class="btn smallbtn" onclick="saveAbout()" data-fa="ذخیره درباره ما ✓" data-en="Save About ✓">ذخیره درباره ما ✓</button>
       <p class="small mt" data-fa="وب‌سایت ما: " data-en="Our website: ">وب‌سایت ما: </p>
       <a class="web-link" href="https://www.henaco.ir" target="_blank" rel="noopener">www.henaco.ir</a>
     </div></details>
 
   <div class="card center">
-    <p class="small">HENACO PWA 4.2.0 • STM32F103RCT6 • SIM800C</p>
+    <p class="small">HENACO Android 5.1.0 • STM32F103RCT6 • SIM800C</p>
     <p class="mt"><a class="web-link" href="https://www.henaco.ir" target="_blank" rel="noopener">www.henaco.ir</a></p>
     <button class="btn danger smallbtn mt" onclick="resetApp()" data-fa="بازنشانی کامل برنامه" data-en="Reset App Completely">بازنشانی کامل برنامه</button>
   </div>
@@ -824,7 +841,7 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
     <div id="infoBody" class="mt"></div>
   </div>
 </div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* jsQR 1.4.0 (MIT) — inlined QR decoder for browsers without BarcodeDetector (e.g. iPhone Safari) */
@@ -839,17 +856,26 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
 </script>
 <script>
 /* ================= HENACO PWA — Command Engine =================
-   SMS format (from device spec):  @@@<smsPassword> <ACTION>####
-   e.g. @@@00000000 LOCK####   @@@00000000 ON_REL1_TIME_00:00:10####
+   SMS format (from device spec):  @@@<smsPassword> <ACTION>###
+   e.g. @@@00000000 LOCK###   @@@00000000 ON_REL1_TIME_00:00:10###
    Internet mode sends the same body to the configured Host.
 ================================================================== */
 const $=id=>document.getElementById(id);
 const isAndroidNative=!!(window.HenacoAndroid&&typeof window.HenacoAndroid.request==='function');
+
+let unlocked49=false
+function sync49(){
+ if(!isAndroidNative||!S)return
+ const list={}
+ for(const d of S.devices){const num=phone46(d.alarmSim);if(num)list[num]={name:d.name||d.id,index:S.devices.indexOf(d)+1,owner:phone46(d.master||d.userMobile),quiet:d.quietOverride!==false,zones:d.zoneNames||[]}}
+ nativeCall('sync49',{list,unlocked:unlocked49,number:dev()?.alarmSim,pass:dev()?.smsPass,slot:S.simSlot,direct:S.comm==='sms'&&S.smsDirect!==false}).catch(()=>{})
+}
+window.receive49=payload=>{for(const [phone,text,when,routine] of JSON.parse(payload))receive43(phone,text,when,routine)}
 const nativeRequests=new Map();let nativeSerial=0;
 window.HenacoNativeResult=(id,res)=>{const ticket=nativeRequests.get(id);if(!ticket)return;nativeRequests.delete(id);res&&res.ok?ticket.resolve(res.data):ticket.reject(res||{code:'NATIVE_ERROR'})};
 function nativeCall(method,args={}){return new Promise((resolve,reject)=>{
   if(!isAndroidNative){reject({code:'UNAVAILABLE'});return}
-  const id=String(++nativeSerial);nativeRequests.set(id,{resolve,reject});
+  window.tripStart510?.(method,args);const id=String(++nativeSerial);nativeRequests.set(id,{resolve,reject});
   try{window.HenacoAndroid.request(id,method,JSON.stringify(args))}catch(e){nativeRequests.delete(id);reject({code:'NATIVE_ERROR'})}
 })}
 function nativeError(e){const code=e&&e.code;switch(code){
@@ -872,7 +898,7 @@ const DEF=()=>({lang:'fa',pin:'0000',perms:{},comm:'sms',host:'',simSlot:1,
   authorized:[{number:'',type:'both'}],users:[],timers:[],accessories:[],
   zoneNames:Array.from({length:12},(_,i)=>''),relayStates:{},log:[],smsDirect:true,
   installer:{model:'',name:'',phone:'',info:'',address:'',note:'',deviceId:''},manualFile:null,aboutText:'',aboutFile:null,uploadedFile:null,zoneMode:1,role:'user',alarmArmed:false,lastAction:'',lastTarget:'',fontSize:'m',bt:{smsSent:false,connected:false,tries:0}});
-function save(){try{track42();localStorage.setItem('henaco_v1',JSON.stringify(S));return true}catch(e){console.warn('Storage unavailable');setTimeout(()=>toast('ذخیره نشد، فضای مرورگر را بررسی کنید',true),50);return false}}
+function save(){try{track42();sync49();localStorage.setItem('henaco_v1',JSON.stringify({...S,log:S.log.map(e=>({...e,body:hide46(e.body)}))}));return true}catch(e){console.warn('Storage unavailable');setTimeout(()=>toast('ذخیره نشد، فضای مرورگر را بررسی کنید',true),50);return false}}
 function load(){try{const r=localStorage.getItem('henaco_v1')||localStorage.getItem('vir'+'on_v1');S=r?Object.assign(DEF(),JSON.parse(r)):DEF()}catch(e){S=DEF()}}
 const dev=()=>S.devices[S.active]||null;
 const smsPass=()=>(dev()&&dev().smsPass)||'00000000';
@@ -887,10 +913,12 @@ function applyLang(){
 function toggleLang(){S.lang=S.lang==='fa'?'en':'fa';save();applyLang();toast(t('زبان برنامه تغییر کرد','Language changed'))}
 
 /* ---------- navigation ---------- */
-function go(id){if(id!=='scr-register'&&scanStream)stopScan();document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);
-  $('bottomNav').classList.toggle('show',id==='scr-user'||id==='scr-installer');}
+function go(id){if(window.close58)close58();if(window.flush55)flush55();if(typeof registering52!=='undefined'&&registering52)return;if(id==='scr-register')$('slot52').value=String(S.simSlot);if(id==='scr-register')$('first49').hidden=!!S.devices.length;if(id!=='scr-register'&&scanStream)stopScan();document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');if(id==="scr-lock"||id==="scr-splash")unlocked49=false;sync49();window.scrollTo(0,0);
+  if(id==="scr-user"){document.querySelectorAll('#scr-user details').forEach(x=>x.open=false);status46();requestAnimationFrame(pulse52);window.controls510?.()}
+ if(typeof mask52==='function')mask52();
+ if(id!=='scr-lock'){$('scr-lock').classList.remove('alert54');$('pinErr').textContent='';clearTimeout(auto54);pinBuf='';renderPin()}  $('bottomNav').classList.toggle('show',id==='scr-user'||id==='scr-installer');}
 function lockShake(){toast(t('برای ورود رمز ۴ رقمی را وارد کنید','Enter the 4-digit PIN'))}
-const BACK_MAP={'scr-register':'scr-splash','scr-verify':'scr-register','scr-comm':'scr-verify','scr-role':'scr-lock','scr-user':'scr-role','scr-installer':'scr-role','scr-settings':null};
+const BACK_MAP={'scr-register':'scr-splash','scr-comm':'scr-register','scr-role':'scr-lock','scr-user':'scr-role','scr-installer':'scr-role','scr-settings':null};
 let registerFrom='splash';
 function openRegisterFromSettings(){registerFrom='settings';go('scr-register')}
 function goBack(){
@@ -909,34 +937,41 @@ function continueAfterPermissions(){save();if(S.devices.length)go('scr-lock');el
 function updateNativeCopy(){
   if(!isAndroidNative)return;
   $('webPermissionCard').classList.add('hidden');$('androidPermissionCard').classList.remove('hidden');
-  $('androidPermissionSettings').classList.remove('hidden');$('nativeSettingsButton').classList.remove('hidden');$('denyPermsBtn').classList.add('hidden');
-  $('permHint').textContent=t('برای ارسال مستقیم و اسکن، مجوزهای زیر را در پنجرهٔ واقعی اندروید تأیید کنید. گالری فقط به فایل انتخابی دسترسی دارد.','Allow the following Android permissions for direct SMS and scanning. The picker only accesses your selected file.');
-  $('acceptPermsBtn').textContent=t('اعطای همه مجوزهای لازم و ادامه','Allow all required permissions & continue');
-  $('directSmsTitle').textContent=t('ارسال مستقیم پیامک','Direct SMS');
-  $('directSmsDescription').textContent=t('با زدن هر فرمان، پیامک از سیم‌کارت انتخاب‌شده ارسال می‌شود؛ بدون باز شدن برنامه پیامک.','Each command sends an SMS using the selected SIM, without opening Messages.');
-  $('directSmsSettingDescription').textContent=t('ارسال مستقیم فرمان‌ها از سیم‌کارت انتخاب‌شده (بدون باز شدن برنامه پیامک)','Send commands from the selected SIM without opening Messages');
+  $('androidPermissionSettings').classList.remove('hidden');$('nativeSettingsButton').classList.remove('hidden');
+  $('denyPermsBtn').classList.remove('hidden');$('denyPermsBtn').textContent='ادامه با مجوزهای فعلی';
+  $('permHint').textContent='روی «اعطا» بزنید و در پنجرهٔ اندروید اجازه یا رد را انتخاب کنید. لغو مجوز قبلی و دسترسی‌های ویژه به تأیید سیستم نیاز دارند.';
+  $('acceptPermsBtn').textContent='درخواست مجوزهای اصلی و ادامه';
+  $('directSmsDescription').textContent='هر لمس فرمان، یک درخواست پیامکی با رمز دستگاه می‌فرستد. هزینهٔ اپراتور اعمال می‌شود.';
 }
 function showPermissionState(state){
   if(!state)return;
   Object.assign(S.perms,state);save();
   document.querySelectorAll('[data-native-perm]').forEach(button=>{
     const yes=!!state[button.dataset.nativePerm];
-    button.textContent=yes?t('مجاز ✓','Allowed ✓'):t('اعطا','Allow');
-    button.classList.toggle('on',yes);button.setAttribute('aria-label',yes?t('مجاز','Allowed'):t('درخواست مجوز','Request permission'));
+    if(button.id==='full52'){button.hidden=yes;button.style.display=yes?'none':'block';button.textContent='اجازه هشدار تمام‌صفحه';return}
+    button.textContent=yes?'مجاز ✓':(['policy','battery','full'].includes(button.dataset.nativePerm)?'تنظیم':'اعطا');
+    button.classList.toggle('on',yes);button.setAttribute('aria-label',button.parentElement.querySelector('b').textContent+' '+button.textContent);
   });
 }
 async function refreshNativePermissions(){if(!isAndroidNative||!S)return;try{showPermissionState(await nativeCall('permissions'))}catch(e){}}
-async function requestNativePermission(key){try{const p=await nativeCall('requestPermissions',{key});showPermissionState(p);if(!p[key])toast(nativeError({code:'PERMISSION_DENIED'}),true)}catch(e){toast(nativeError(e),true)}}
+async function requestNativePermission(key){try{const p=await nativeCall('requestPermissions',{key});showPermissionState(p);if(!(key==='messages'?p.sms_send&&p.receive&&p.sim&&p.alerts:p[key]))toast('مجوز داده نشد. اگر پنجره باز نمی‌شود از تنظیمات مجوزهای اندروید استفاده کنید.',true)}catch(e){toast(nativeError(e),true)}}
+function permission51(b){
+ const key=b.dataset.nativePerm
+ if(key==='full')return nativeCall('fullSettings').catch(openNativeSettings)
+ if(key==='policy'||key==='battery')return nativeCall(key==='policy'?'policySettings':'powerSettings').catch(openNativeSettings)
+ if(b.classList.contains('on'))return openNativeSettings()
+ return requestNativePermission(key)
+}
 async function openNativeSettings(){try{await nativeCall('settings')}catch(e){toast(nativeError(e),true)}}
 async function acceptPerms(){
   if(!isAndroidNative){save();continueAfterPermissions();return}
   const b=$('acceptPermsBtn');if(b.disabled)return;b.disabled=true;
   try{const p=await nativeCall('requestPermissions',{key:'all'});showPermissionState(p);
-    if(p.sms_send&&p.sim&&p.camera){toast(t('مجوزهای اندروید تأیید شدند ✓','Android permissions granted ✓'));continueAfterPermissions()}
-    else toast(t('بعضی مجوزها رد شدند؛ از تنظیمات دوباره فعال کنید یا بدون آن‌ها ادامه دهید.','Some permissions were denied; use Settings or continue without them.'),true)
+    if(!p.receive||!p.sms_send||!p.sim||!p.alerts)toast('بعضی مجوزها غیرفعال‌اند. برای پایش، مجوزهای پیامک، تلفن و اعلان لازم‌اند.',true)
+    continueAfterPermissions()
   }catch(e){toast(nativeError(e),true)}finally{b.disabled=false}
 }
-function denyPerms(){toast(t('بدون مجوزهای ضروری می‌توانید شناسه را دستی وارد کنید.','You can enter the ID manually without camera permission.'),true);continueAfterPermissions()}
+function denyPerms(){continueAfterPermissions()}
 async function pickContact(targetId){
   if(isAndroidNative){try{const res=await nativeCall('pickContact');let n=String(res.number||'').replace(/\D/g,'');if(n.startsWith('98')&&n.length===12)n='0'+n.slice(2);$(targetId).value=cleanPhone11(n)}catch(e){if(e.code!=='CANCELLED')toast(nativeError(e),true)}return}
   try{
@@ -1038,75 +1073,38 @@ async function scanQrPhoto(input){
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&scanStream)stopScan()});
 
 /* ---------- registration + master admin ---------- */
-function submitRegistration(){
+let registering52=false
+async function submitRegistration(){
+ if(registering52)return
   const id=$('regDeviceId').value.trim(),um=$('regUserMobile').value.trim(),as=$('regAlarmSim').value.trim();
   if(!id||!um||!as){toast(t('هر سه فیلدdevice ID، موبایل مدیر و سیم‌کارت دزدگیر الزامی است.','Device ID, admin mobile and alarm SIM are all required.'),true);return}
   if(!validPhone11(um,true)||!validPhone11(as,true)){toast(t('شماره موبایل باید دقیقاً ۱۱ رقم باشد (بیشتر از ۱۱ رقم قبول نمی‌شود).','Mobile numbers must be exactly 11 digits (more than 11 is not accepted).'),true);return}
   if(S.devices.length>=10){toast(t('حداکثر ۱۰ دستگاه مجاز است.','Maximum 10 devices reached.'),true);return}
   const existing=S.devices.find(d=>d.id===id);
   if(existing&&existing.master){toast(t('این دستگاه قبلاً مدیر اصلی دارد؛ ثبت اولیه مجدد ممکن نیست.','This device already has a Master Admin; re-registration is blocked.'),true);return}
-  S.pendingReg={id,userMobile:um,alarmSim:as};save();sendVerifyCode();
-}
-function sendVerifyCode(){
-  S.verifyCode=String(Math.floor(10000000+Math.random()*90000000));save();
-  $('simSms').classList.remove('hidden');
-  $('simSms').innerHTML='✉️ <b>SMS</b> ('+t('شبیه‌سازی پیامک دریافتی','Simulated incoming SMS')+')<br><b>To:</b> '+S.pendingReg.userMobile+'<br>HENACO Code: <b dir="ltr">'+S.verifyCode+'</b>';
-  $('verifyText').textContent=t('کد تأیید آزمایشی برای مدیر اصلی ('+S.pendingReg.userMobile+')؛ این پیامک واقعی نیست.','Demo 8-digit code for the Master Admin ('+S.pendingReg.userMobile+'); no real SMS is sent.');
-  document.querySelectorAll('#codeBox input').forEach(i=>i.value='');go('scr-verify');
-  // simulated SMS arrives inside the app -> auto-fill the 8 boxes
-  const codeStr=S.verifyCode;
-  setTimeout(()=>{fillCodeBoxes(codeStr,0);toast(t('کد پیامک به‌صورت خودکار وارد شد ✓','SMS code auto-filled ✓'))},450);
-  startWebOtp();
-  const f=document.querySelector('#codeBox input');if(f)try{f.focus({preventScroll:true})}catch(e){}
-}
-function resendCode(){if(S.pendingReg)sendVerifyCode()}
-function confirmCode(){
-  const code=[...document.querySelectorAll('#codeBox input')].map(i=>i.value).join('');
-  if(code!==S.verifyCode){$('verifyErr').textContent=t('کد نادرست است. دوباره تلاش کنید.','Wrong code. Try again.');return}
-  $('verifyErr').textContent='';
-  const p=S.pendingReg;
-  S.installer.deviceId=p.id;
-  S.devices.push({id:p.id,name:t('دزدگیر هناکو','HENACO Alarm'),userMobile:p.userMobile,alarmSim:p.alarmSim,smsPass:'00000000',operator:'ایرانسل',master:p.userMobile,zoneNames:Array.from({length:12},()=>'')});
-  S.active=S.devices.length-1;S.pendingReg=null;save();
-  toast(t('دزدگیر ذخیره شد ✓ شناسه دستگاه در بخش نصاب ← مشخصات دستگاه قرار گرفت.','Alarm saved ✓ Device ID moved to Installer → Device Specs.'));renderDeviceSelect();if(typeof renderDeviceList==='function')renderDeviceList();go('scr-comm');
-}
-function codeBoxInputs(){return [...document.querySelectorAll('#codeBox input')]}
-function fillCodeBoxes(str,startIdx){
-  const digits=String(str||'').replace(/\D/g,'');if(!digits)return;
-  const boxes=codeBoxInputs();const s=(typeof startIdx==='number'?startIdx:0);
-  digits.split('').forEach((d,i)=>{const b=boxes[s+i];if(b)b.value=d});
-  const filled=boxes.map(b=>b.value).join('');
-  if(filled.length===8){setTimeout(confirmCode,350)}
-  else{const nx=boxes[Math.min(7,s+digits.length)];if(nx)try{nx.focus({preventScroll:true})}catch(e){}}
-}
-function startWebOtp(){
-  // Android Chrome: if a matching OTP SMS arrives, WebOTP can deliver it automatically.
-  if(!('OTPCredential'in window)||!navigator.credentials||!navigator.credentials.get)return;
+  const pending52={id,userMobile:um,alarmSim:as};
+ const password=digits46($('pass49').value),pin=digits46($('pin49').value)
+ if(!phone46(as)||S.devices.some(x=>phone46(x.alarmSim)===phone46(as)))return toast('شماره دزدگیر نامعتبر یا تکراری است',true)
+ if(!/^[0-9]{8}$/.test(password))return $('pass49').focus(),toast('رمز پیامک باید ۸ رقم باشد',true)
+ if(!S.devices.length){if(!/^[0-9]{4}$/.test(pin))return $('pin49').focus(),toast('رمز برنامه باید ۴ رقم باشد',true);}
+ if(isAndroidNative){
+  const slot52=Number($('slot52').value)
+  registering52=true;$('reg52').disabled=true;$('scr-register').inert=true
   try{
-    const ac=new AbortController();setTimeout(()=>{try{ac.abort()}catch(e){}},90000);
-    navigator.credentials.get({otp:{transport:['sms']},signal:ac.signal}).then(c=>{
-      if(c&&c.code){fillCodeBoxes(c.code,0);toast(t('کد پیامک به‌صورت خودکار وارد شد ✓','SMS code auto-filled ✓'))}
-    }).catch(()=>{});
-  }catch(e){}
+   await nativeCall('register52',{number:phone46(as),body:'@@@00000000 PASS_SMS:'+password+'###',slot:slot52});S.simSlot=slot52
+  }catch(e){toast(e.code==='CANCELLED'?'ثبت لغو شد':nativeError(e),true);return}
+  finally{$('scr-register').inert=false;registering52=false;$('reg52').disabled=false}
+ }
+ if(!S.devices.length)S.pin=pin
+ $('pin49').value='';$('pass49').value='' 
+ for(const id of ['pass49','pin49']){$(id).type='password';$(id).nextElementSibling.textContent='نمایش'}
+  const p=pending52;
+  S.installer.deviceId=p.id;
+  S.devices.push({id:p.id,name:t('دزدگیر هناکو','HENACO Alarm'),userMobile:p.userMobile,alarmSim:p.alarmSim,smsPass:password,operator:'ایرانسل',master:p.userMobile,zoneNames:Array.from({length:12},()=>'')});
+  S.active=S.devices.length-1;S.pendingReg=null;save();
+  toast(t('ثبت شد ✓ تغییر رمز را روی دستگاه بررسی کنید','Alarm saved ✓ Device ID moved to Installer → Device Specs.'));renderDeviceSelect();if(typeof renderDeviceList==='function')renderDeviceList();go('scr-comm');
 }
-document.addEventListener('paste',e=>{
-  if(e.target.matches('#codeBox input')){
-    e.preventDefault();
-    const text=(e.clipboardData||window.clipboardData).getData('text')||'';
-    const boxes=codeBoxInputs();fillCodeBoxes(text,boxes.indexOf(e.target));
-  }
-});
-document.addEventListener('input',e=>{
-  if(e.target.matches('#codeBox input')){
-    const clean=e.target.value.replace(/\D/g,'');
-    const boxes=codeBoxInputs();const idx=boxes.indexOf(e.target);
-    if(clean.length>1){e.target.value=clean[0];fillCodeBoxes(clean.slice(1),idx+1);return}
-    e.target.value=clean.slice(-1);
-    const nx=e.target.nextElementSibling;if(nx&&e.target.value)nx.focus();
-    const code=boxes.map(i=>i.value).join('');
-    if(code.length===8)confirmCode();
-  }
-});
+
 
 /* ---------- comm method ---------- */
 let commChoice='sms';
@@ -1114,37 +1112,42 @@ function selectComm(c){commChoice=c;$('hostField').classList.toggle('hidden',c!=
   $('commSmsCard').style.borderColor=c==='sms'?'var(--green)':'var(--line)';$('commSmsCard').style.borderWidth=c==='sms'?'2px':'1px';
   $('commNetCard').style.borderColor=c==='internet'?'var(--green)':'var(--line)';$('commNetCard').style.borderWidth=c==='internet'?'2px':'1px'}
 function confirmComm(){
-  S.comm=commChoice;if(commChoice==='internet'){S.host=$('hostInput').value.trim();if(!S.host){toast(t('آدرس Host/IP سرور را وارد کنید.','Enter the server Host/IP.'),true);return}}
+  S.comm=commChoice;if(commChoice==='internet'){S.host=$('hostInput').value.trim();if(!S.host.startsWith("https://")){toast(t('آدرس Host/IP سرور را وارد کنید.','Enter the server Host/IP.'),true);return}}
   save();refreshConnStatus();
   if(registerFrom==='settings'){registerFrom='splash';syncSettingsFields();go('scr-settings');toast(t('دزدگیر جدید ذخیره شد و می‌توانید آن را انتخاب کنید ✓','New alarm saved — you can select it now ✓'))}
   else go('scr-lock');
 }
-function refreshConnStatus(){$('connStatus').textContent=S.comm==='sms'?('✉️ SMS → '+(dev()?dev().alarmSim:'—')):('🌐 '+S.host);renderSmsDirectUI()}
+function refreshConnStatus(){$('connStatus').textContent=S.comm==='sms'?('SMS → '+(dev()?dev().alarmSim:'—')):('🌐 '+S.host);renderSmsDirectUI()}
 
 /* ---------- PIN ---------- */
 let pinBuf='';
-function pinKey(k){
+let auto54;function pinKey(k){clearTimeout(auto54);
   if(k==='clear')pinBuf=pinBuf.slice(0,-1);
   else if(k==='ok'){pinBuf.length===4?checkPin():pinErr(t('رمز باید ۴ رقم باشد','PIN must be 4 digits'));return}
   else if(pinBuf.length<4)pinBuf+=k;
-  renderPin();if(pinBuf.length===4)setTimeout(checkPin,120);
+  renderPin();if(pinBuf.length===4)auto54=setTimeout(checkPin,120);
 }
-function renderPin(){[...$('pinDots').children].forEach((d,i)=>d.classList.toggle('fill',i<pinBuf.length))}
+function renderPin(){const show=$('eye52').classList.contains('seen');$('eye52').textContent=show?'پنهان':'نمایش';[...$('pinDots').children].forEach((d,i)=>{d.textContent=show?pinBuf[i]||'':'';d.classList.toggle('fill',i<pinBuf.length&&!show);d.classList.toggle('digit52',show&&i<pinBuf.length)})}
 function pinErr(m){$('pinErr').textContent=m;pinBuf='';renderPin()}
-function checkPin(){if(pinBuf===S.pin){pinBuf='';renderPin();$('pinErr').textContent='';go('scr-role')}else pinErr(t('رمز نادرست است','Wrong PIN'))}
+function checkPin(){if(pinBuf===S.pin){unlocked49=true;pinBuf='';renderPin();$('pinErr').textContent='';go('scr-role')}else{
+ $('scr-lock').classList.add('alert54')
+ pinErr(t('متأسفم، رمز اشتباه زدی','Sorry, incorrect PIN'))
+ if(isAndroidNative)nativeCall('wrongPin').catch(()=>{})
+}}
 
 /* ---------- role ---------- */
 function enterRole(r){S.role=r;save();if(r==='installer'){go('scr-installer');lcd('INSTALLER MODE','HENACO READY')}else{go('scr-user');renderDashboard()}}
 
 /* ---------- command engine ---------- */
-function buildBody(action){return '@@@'+smsPass()+' '+action+(/^(R(?:10|[1-9])-DEL|AD2_[0-9]{11}|ACS[0-9]+_TIME_[0-9]{2}:[0-9]{2}:[0-9]{2})$/.test(action)?'###':'####')}
+function buildBody(action){return '@@@'+smsPass()+' '+String(action).replace(/#+$/,'')+(action==='CHECKING'?' ':'')+'###'}
 function smsUriFor(num,body){const sep=/iPhone|iPad|iPod/.test(navigator.userAgent)?'&':'?';return 'sms:'+(num||'')+sep+'body='+encodeURIComponent(body)}
 function openSmsComposer(entry){
+
   const uri=smsUriFor(entry.target,entry.body);
   try{const a=document.createElement('a');a.href=uri;a.style.display='none';document.body.appendChild(a);a.click();a.remove();return true}catch(e){return false}
 }
-function updateSmsLog(entry,status){entry.status=status;save();renderLog()}
-function addLog(entry){S.log.unshift(entry);S.log=S.log.slice(0,40);save();renderLog();}
+function updateSmsLog(entry,status){entry.status=status;save();renderLog();status46()}
+function addLog(entry){entry.time=entry.time&&entry.via==="rx46"?entry.time:new Date().toLocaleString("fa-IR");S.log.unshift(entry);S.log=S.log.slice(0,40);save();renderLog();status46();}
 async function sendSmsEntry(entry){
   if(entry.pending)return false;
   entry.pending=true;entry.slot=entry.slot||S.simSlot;
@@ -1152,7 +1155,7 @@ async function sendSmsEntry(entry){
   try{
     if(isAndroidNative){
       await nativeCall('sendSms',{number:entry.target,body:entry.body,slot:entry.slot});
-      updateSmsLog(entry,t('پیامک ارسال شد ✓ — اجرای فرمان در دستگاه هنوز تأیید نشده','SMS sent ✓ — alarm execution not confirmed'));
+      updateSmsLog(entry,t('ارسال از گوشی موفق بود','SMS sent ✓ — alarm execution not confirmed'));
       if(entry.action==='LOCK'||entry.action==='UNLOCK'){S.alarmArmed=entry.action==='LOCK';save();renderAlarmState()}
       toast(t('پیامک ارسال شد ✓','SMS sent ✓'));return true;
     }
@@ -1174,7 +1177,7 @@ function renderSmsDirectUI(){
 function testSmsDirect(){
   if(!dev()){toast(t('ابتدا دستگاه را ثبت کنید.','Register a device first.'),true);return}
   if(S.comm!=='sms'){toast(t('تست پیامک فقط در حالت SMS فعال است.','Select SMS connection first.'),true);return}
-  const entry={time:new Date().toLocaleTimeString('fa-IR'),body:'HENACO SMS TEST',label:t('✉️ تست ارسال مستقیم پیامک','✉️ Direct SMS test'),via:'sms',status:'',target:dev().alarmSim,slot:S.simSlot};
+  const entry={time:new Date().toLocaleTimeString('fa-IR'),body:'HENACO SMS TEST',label:t('تست ارسال مستقیم پیامک','Direct SMS test'),via:'sms',status:'',target:dev().alarmSim,slot:S.simSlot};
   addLog(entry);sendSmsEntry(entry);
 }
 const relayTimers={};
@@ -1185,7 +1188,7 @@ function sendCmd(action,label,opts){
   const entry={time:new Date().toLocaleTimeString('fa-IR'),body,label:label||action,action,via:S.comm,status:localStatusFor(wantDirect),target:dev().alarmSim,slot:S.simSlot};
   audit42('درخواست فرمان '+(action.startsWith('AD2_')?'افزودن ادمین • '+action.slice(-4):action.slice(0,100)));S.lastAction=label||action;S.lastTarget=dev().alarmSim;addLog(entry);
   let done;
-  if(S.comm==='internet'&&S.host){
+  if(S.comm==='internet'&&S.host&&S.host.startsWith("https://")){
     const ctrl=new AbortController();const timeout=setTimeout(()=>ctrl.abort(),6000);
     done=fetch(S.host.replace(/\/$/,'')+'/command',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({body,device:dev().id,simSlot:S.simSlot}),signal:ctrl.signal})
       .then(r=>{updateSmsLog(entry,r.ok?t('سرور فرمان را پذیرفت ✓ — اجرای دستگاه تأیید نشده','Server accepted ✓ — device execution unconfirmed'):t('خطای سرور: ','Server error: ')+r.status);return r.ok})
@@ -1202,18 +1205,16 @@ function localStatusFor(wantDirect){
 function retrySmsFromLog(i){
   const entry=S.log[i];if(!entry||entry.via!=='sms'||entry.pending)return;
   if(!confirm(t('پیامک به '+entry.target+' دوباره ارسال شود؟','Send SMS again to '+entry.target+'?')))return;
-  sendSmsEntry(entry)
+  if(phone46(entry.target)!==phone46(dev()?.alarmSim))return toast('ابتدا همین دستگاه را انتخاب کنید');if(entry.action)entry.body=buildBody(entry.action);else if(entry.body.includes('••••'))return toast('فرمان را دوباره از صفحه اصلی انتخاب کنید');sendSmsEntry(entry)
 }
 function renderLog(){
   const el=$('cmdLog');if(!el)return;
   if(!S.log.length){el.innerHTML='<p class="small">—</p>';return}
-  el.innerHTML=S.log.map((e,i)=>'<div class="log-item"><b>'+escapeHtml(e.label)+'</b> <span class="small">'+escapeHtml(e.time)+' • '+escapeHtml(e.via)+'</span><br><code>'+escapeHtml(e.body)+'</code><br><span class="small">'+escapeHtml(e.status)+'</span>'+(e.via==='sms'?'<br><button class="mini-btn mt" '+(e.pending?'disabled':'')+' onclick="retrySmsFromLog('+i+')">✉️ '+t('ارسال از سوابق','Send from log')+'</button>':'')+'</div>').join('');
+  el.innerHTML=S.log.map((e,i)=>'<div class="log-item"><b>'+escapeHtml(e.label)+'</b> <span class="small">'+escapeHtml(e.time)+' • '+escapeHtml(e.via)+'</span><br><code>'+escapeHtml(hide46(e.body))+'</code><br><span class="small">'+escapeHtml(e.status)+'</span>'+(e.via==='sms'?'<br><button class="mini-btn mt" '+(e.pending?'disabled':'')+' onclick="retrySmsFromLog('+i+')"><i class="envelope46"></i> '+t('ارسال از سوابق','Send from log')+'</button>':'')+'</div>').join('');
 }
-function clearLog(){S.log=[];save();renderLog()}
+function clearLog(){S.log=[];save();renderLog();status46()}
 function renderAlarmState(){
-  const p=$('alarmStatePill');if(!p)return;
-  p.innerHTML=S.alarmArmed?t('🔒 آخرین درخواست: LOCK','🔒 Last request: LOCK'):t('🔓 آخرین وضعیت محلی: UNLOCK','🔓 Local state: UNLOCK');
-  const tl=$('tileLock'),tu=$('tileUnlock');if(tl)tl.classList.toggle('armed',S.alarmArmed);if(tu)tu.classList.toggle('armed',!S.alarmArmed);
+ status46()
 }
 function escapeHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
@@ -1226,7 +1227,7 @@ function modeExplain(action){
     if(action==='LOCK')return t('مود۲: زون‌های ۱ و ۲ روشن/خاموش (Toggle)','Mode2: zones 1-2 toggle');
     if(action==='SILENT')return t('مود۲: زون‌های ۳ و ۴ روشن/خاموش (Toggle)','Mode2: zones 3-4 toggle');
     if(action==='PAGER')return t('مود۲: زون‌های ۵ و ۶ روشن/خاموش (Toggle)','Mode2: zones 5-6 toggle');
-    if(action==='UNLOCK')return t('همه زون‌ها خاموش','All zones OFF');
+    if(action==='UNLOCK')return 'روشن/خاموش';
   }else{
     if(action==='LOCK')return t('مود۱: زون‌های ۱ تا ۶ روشن/خاموش','Mode1: zones 1-6 on/off');
     if(action==='SILENT')return t('مود۱ نیم‌پارت: فقط زون‌های ۱،۲،۳','Mode1 half-partition: zones 1,2,3 only');
@@ -1240,14 +1241,14 @@ function mainCmd(action){
   sendCmd(action,labels[action]||action);
   // The actual SMS result is shown by the command engine.
 }
-function renderModeHint(){const h=$('modeHint');if(!h)return;h.textContent=S.zoneMode===2?t('MODE2 — قفل: زون ۱-۲ • سایلنت: زون ۳-۴ • پیجر: زون ۵-۶ • آنلاک: همه خاموش','MODE2 — Lock: zones 1-2 • Silent: 3-4 • Pager: 5-6 • Unlock: all off'):t('MODE1 — قفل: زون ۱ تا ۶ • سایلنت (نیم‌پارت): ۱-۲-۳ • پیجر: ۴-۵-۶ • آنلاک: همه خاموش','MODE1 — Lock: zones 1-6 • Silent (half): 1-2-3 • Pager: 4-5-6 • Unlock: all off')}
+function renderModeHint(){$("scr-user").classList.toggle("modeGold",Number(S.zoneMode)===2);const h=$('modeHint');if(!h)return;h.textContent=S.zoneMode===2?t('MODE2 — قفل: زون ۱-۲ • سایلنت: زون ۳-۴ • پیجر: زون ۵-۶ • آنلاک: روشن/خاموش','MODE2 — Lock: zones 1-2 • Silent: 3-4 • Pager: 5-6 • Unlock: toggle'):t('MODE1 — قفل: زون ۱ تا ۶ • سایلنت (نیم‌پارت): ۱-۲-۳ • پیجر: ۴-۵-۶ • آنلاک: روشن/خاموش','MODE1 — Lock: zones 1-6 • Silent (half): 1-2-3 • Pager: 4-5-6 • Unlock: all off')}
 function sendSelectedMode(){
   const v=($('deviceModeSelect')&&$('deviceModeSelect').value)||String(S.zoneMode||1);
   S.zoneMode=+v;save();renderModeHint();
   sendCmd('MODE'+v,'🎛️ MODE'+v);
 }
 const zoneState={};
-function zNames(){const d=dev();return (d&&Array.isArray(d.zoneNames)&&d.zoneNames.length===12)?d.zoneNames:S.zoneNames}
+function zNames(){return dev()?.zoneNames||Array(12).fill('')}
 function zoneLabel(n){return zNames()[n-1]||(t('زون ','Zone ')+n)}
 function renderZones(){
   const el=$('zoneList');if(!el)return;
@@ -1269,7 +1270,7 @@ function renderDashboard(){
   const tp=$('targetSimPill');if(tp)tp.textContent='📱 '+(S.comm==='sms'?t('ارسال پیامک به: ','SMS to: '):'')+(dev().alarmSim||'—')+' • '+t('سیم‌کارت ','SIM ')+S.simSlot;
   const lp=$('lastActionPill');if(lp)lp.textContent=S.lastAction?t('آخرین فرمان: ','Last command: ')+S.lastAction:t('هنوز فرمانی ارسال نشده','No command sent yet');
   const ms=$('deviceModeSelect');if(ms)ms.value=String(S.zoneMode||1);renderModeHint();
-  $('dashDeviceName').textContent=dev().name||dev().id;
+
   $('roleDeviceInfo').textContent=dev().name+' — '+dev().alarmSim+' — '+(S.comm==='sms'?'SMS':'🌐 '+S.host);
   refreshConnStatus();renderSimSeg();renderZones();renderRelays();renderLog();renderAlarmState();renderSmsDirectUI();
 }
@@ -1282,7 +1283,7 @@ function parkPress(n,key,btn){
   if(led&&btn.classList.contains('rkey'))led.classList.add('lit');
   if(btn){btn.classList.add('hit');setTimeout(()=>btn.classList.remove("hit"),180);btn.style.transform=''}
   if('navigator' in window&&navigator.vibrate)navigator.vibrate(40);
-  sendCmd('PRK'+n+key,'🚗 PRK'+n+key);
+  sendCmd('PRK'+n+key,'PRK'+n+key);
   setTimeout(()=>{if(lcd){lcd.classList.remove('lit');lcd.textContent='HENACO • PRK'+n+' READY'}if(led)led.classList.remove('lit');if(btn)btn.classList.remove('hit')},1000);
 }
 
@@ -1369,7 +1370,7 @@ function renderRelays(){
       +'<button class="'+(st.mode==='latch'?'on':'')+'" onclick="relayMode('+i+',\'latch\')">LATCH</button>'
       +'<button class="'+(st.mode==='timer'?'on':'')+'" onclick="relayMode('+i+',\'timer\')">TIMER</button></div>'
       +(st.mode==='timer'?timerFieldsHtml(i,st):'')
-      +'<div class="relay-send-box"><button class="mini-btn relay-send-btn" onclick="relaySend('+i+')"><span class="relay-send-icon">✉️</span> '+t('ارسال این رله','Send this relay')+'</button>'
+      +'<div class="relay-send-box"><button class="mini-btn relay-send-btn" onclick="relaySend('+i+')"><i class="envelope46"></i> '+t('ارسال این رله','Send this relay')+'</button>'
       +(st.mode==='timer'?'<button class="mini-btn relay-send-btn" onclick="relaySendTimer('+i+')"><span class="relay-send-icon">⏱️</span>'+t('ارسال تایمر','Send Timer')+'</button><button class="mini-btn red" onclick="relayMode('+i+',\'off\')">'+t('صفر کردن تایمر','Clear Timer')+'</button>':'')
       +'</div>'+(st.expired?'<p class="small mt" style="color:#fbbf24">'+t('⏱️ تایمر قبلی تمام شد — مقادیر حفظ شده؛ TIMER را بزنید و دوباره ارسال کنید.','⏱️ Previous timer ended — values kept; tap TIMER and send again.')+'</p>':'')
       +'</div>';
@@ -1387,12 +1388,6 @@ function relaySend(i){
 }
 function storedTimer(i){const tt=timerVals(i);const st=relayState(i);st.timer={h:tt.h,m:tt.m,s:tt.s};save();return{h:tt.h,m:tt.m,s:tt.s,total:tt.total}}
 function relayTimerCmd(i,tt){const p2=v=>String(Math.max(0,parseInt(v,10)||0)).padStart(2,'0');return 'ON_REL'+i+'_TIME_'+p2(tt.h)+':'+p2(tt.m)+':'+p2(tt.s)}
-function sendAllTimers(){
-  const parts=[];
-  for(let i=1;i<=3;i++){const st=relayState(i);if(st.mode==='timer'){const tt=storedTimer(i);if(tt.total>0)parts.push(relayTimerCmd(i,tt))}}
-  if(!parts.length){toast(t('هیچ تایمری برنامه‌ریزی نشده است. اول برای رله‌ها TIMER انتخاب کنید.','No timer programmed. Select TIMER for relays first.'),true);return}
-  sendCmd(parts.join(' '),'⏱️ ALL TIMERS ('+parts.length+')');
-}
 function relayCmd(i,kind){
   const st=relayState(i);st.expired=false;clearInterval(relayTimers[i]);
   if(kind==='on'){st.mode='on';st.remain=0;sendCmd('ON_REL'+i+'_LATCH','⚡ REL'+i+' ON (LATCH)')}
@@ -1452,7 +1447,7 @@ function btTry(){
 }
 function stopBtProg(){$('btProg').style.width='10%'}
 let lcdBuf='',lcdMenuIdx=0;
-const LCD_MENUS=['SHOW ZONES','RELAY CONTROL','SETTINGS','BT ENABLE','USER MGMT','FW UPDATE'];
+const LCD_MENUS=['SHOW ZONES','RELAY CONTROL','SETTINGS','BT ENABLE','USER MGMT','UPDATE'];
 function lcd(l1,l2){$('lcdLine1').textContent=l1;$('lcdLine2').textContent=l2||''}
 function buildPad4(){
   const keys=['1','2','3','4','5','6','7','8','9','*','0','#','MENU','ENTER','CLEAR','EXIT'];
@@ -1503,8 +1498,11 @@ function deleteDeviceByIndex(i){
   toast(t('دزدگیر حذف شد','Alarm deleted'));
 }
 function syncSettingsFields(){
+ document.querySelectorAll('#scr-settings .guide56').forEach(x=>x.open=false);
+  if(window.flush55)flush55();
+  if(window.watchUiReady)sync43();
  $('ownerEmail').value=dev()?.email||'';renderOwners();pending42();renderHistory();$('accChannels').replaceChildren();
-  const d=dev();renderDeviceSelect();renderDeviceList();renderAuth();renderZoneNameFields();groupZones();renderUsers();renderAccessories();fillSimZoneSelect();applyFontSize();
+  const d=dev();renderDeviceSelect();renderDeviceList();renderAuth();renderZoneNameFields();groupZones();renderUsers();renderAccessories();applyFontSize();
   if(!d)return;
   $('setDeviceName').value=d.name||'';$('setAlarmSim').value=d.alarmSim||'';$('setSmsPass').value=d.smsPass||'00000000';
   $('setOperator').value=d.operator||'ایرانسل';$('setDeviceSelect').value=String(S.active);
@@ -1514,7 +1512,9 @@ function syncSettingsFields(){
   const at=$('aboutText');if(at&&!at.value)at.value=S.aboutText||'';
   const af=$('aboutFileName');if(af)af.textContent=(S.aboutFile&&S.aboutFile.name)||t('فایلی آپلود نشده است.','No file uploaded yet.');
   const pu=$('pinUploadName');if(pu&&S.uploadedFile)pu.textContent=S.uploadedFile.name;
-  $('setModel').value=S.installer.model==='STM32F103RCT6'&&!S.installer.edited?'':S.installer.model||'';$('setInstallerName').value=S.installer.name||'';$('setInstallerPhone').value=S.installer.phone||'';$('setInstallAddress').value=S.installer.address||S.installer.info||'';$('setInstallNote').value=S.installer.note||'';
+  $('setModel').value=S.installer.model==='STM32F103RCT6'&&!S.installer.edited?'':S.installer.model||'';$('setInstallerName').value=S.installer.name||'';$('setInstallerPhone').value=S.installer.phone||'';$('setInstallAddress').value=S.installer.address??S.installer.info??'';$('setInstallNote').value=S.installer.note||'';
+  for(const key of ['newUserName','newUserPhone','ndName','ndPhone'])$(key).value=d.drafts55?.[key]||''
+  $('ndOperator').value=d.drafts55?.ndOperator||'ایرانسل'
   $('newUserName').placeholder=t('نام کاربر','User name');
 }
 function renderDeviceSelect(){
@@ -1522,8 +1522,10 @@ function renderDeviceSelect(){
   sel.innerHTML=S.devices.map((d,i)=>'<option value="'+i+'">'+escapeHtml(d.name||t('دزدگیر هناکو','HENACO Alarm'))+' — '+escapeHtml(d.alarmSim||'')+'</option>').join('')||'<option value="-1">—</option>';
   sel.value=String(S.active);
 }
-function switchDevice(v){S.active=+v;save();syncSettingsFields();renderDashboard();toast(t('دزدگیر فعال تغییر کرد','Active alarm changed'))}
+function switchDevice(v){flush55();S.active=+v;save();syncSettingsFields();renderDashboard();toast(t('دزدگیر فعال تغییر کرد','Active alarm changed'))}
 function savePhoneSettings(){
+ if(S.devices.some(x=>x!==dev()&&phone46(x.alarmSim)===phone46($("setAlarmSim").value)))return toast("شماره تکراری است",true);
+ if(!/^09[0-9]{9}$/.test(cleanPhone11($('setAlarmSim').value))||!/^[0-9]{8}$/.test($('setSmsPass').value))return toast('شماره یا رمز پیامک معتبر نیست',true);
  if(!$('ownerEmail').reportValidity()||!dev())return;
  dev().email=$('ownerEmail').value.trim();
   const d=dev();if(!d)return;
@@ -1533,20 +1535,22 @@ function savePhoneSettings(){
 function addNewDevice(){
   if(S.devices.length>=10){toast(t('حداکثر ۱۰ دستگاه مجاز است.','Maximum 10 devices.'),true);return}
   savePhoneSettingsSilent();
-  $('addDeviceBox').classList.remove('hidden');$('ndName').value='';$('ndPhone').value='';$('ndName').focus();
+  $('addDeviceBox').classList.remove('hidden');$('ndName').focus();
   $('addDeviceBox').scrollIntoView({behavior:'smooth'});
 }
-function cancelInlineDevice(){$('addDeviceBox').classList.add('hidden');$('ndName').value='';$('ndPhone').value=''}
+function cancelInlineDevice(){if(dev()?.drafts55){for(const k of ['ndName','ndPhone','ndOperator'])delete dev().drafts55[k];save()}$('ndPass').value='';$('addDeviceBox').classList.add('hidden');$('ndName').value='';$('ndPhone').value=''}
 function saveInlineDevice(){
   const name=$('ndName').value.trim(),phone=$('ndPhone').value.trim();
+  if(!/^[0-9]{8}$/.test(digits46($('ndPass').value)))return toast('رمز ۸ رقمی دستگاه را وارد کنید',true);
+  if(S.devices.some(x=>phone46(x.alarmSim)===phone46(phone)))return toast('شماره تکراری است',true);
   if(!name||!phone){toast(t('عنوان و شماره تلفن دزدگیر الزامی است.','Alarm title and phone number are required.'),true);return}
   if(!validPhone11(phone,true)){toast(t('شماره تلفن دزدگیر باید دقیقاً ۱۱ رقم موبایل باشد.','Alarm phone must be exactly 11 mobile digits.'),true);return}
   if(S.devices.length>=10){toast(t('حداکثر ۱۰ دستگاه مجاز است.','Maximum 10 devices.'),true);return}
-  S.devices.push({id:'HENACO-'+Date.now().toString(36).toUpperCase(),name:name,userMobile:S.devices[S.active]?S.devices[S.active].userMobile:phone,alarmSim:phone,smsPass:$('ndPass').value.trim()||'00000000',operator:$('ndOperator').value,master:S.devices[S.active]?S.devices[S.active].userMobile||phone:phone,zoneNames:Array.from({length:12},()=>'')});
-  S.active=S.devices.length-1;save();cancelInlineDevice();syncSettingsFields();renderDashboard();
+  S.devices.push({id:'HENACO-'+Date.now().toString(36).toUpperCase(),name:name,userMobile:S.devices[S.active]?S.devices[S.active].userMobile:phone,alarmSim:phone,smsPass:digits46($('ndPass').value),operator:$('ndOperator').value,master:S.devices[S.active]?S.devices[S.active].userMobile||phone:phone,zoneNames:Array.from({length:12},()=>'')});
+  cancelInlineDevice();S.active=S.devices.length-1;save();syncSettingsFields();renderDashboard();
   toast(t('دزدگیر «'+name+'» اضافه و فعال شد ✓','Alarm "'+name+'" added & activated ✓'));
 }
-function savePhoneSettingsSilent(){const d=dev();if(d){d.name=$('setDeviceName').value.trim()||d.name;d.alarmSim=$('setAlarmSim').value.trim();d.smsPass=$('setSmsPass').value.trim()||'00000000';d.operator=$('setOperator').value;save();renderDeviceSelect()}}
+function savePhoneSettingsSilent(){flush55()}
 function deleteDevice(){
   if(S.active<0||!confirm(t('این دزدگیر حذف شود؟','Delete this alarm?')))return;
   S.devices.splice(S.active,1);S.active=S.devices.length?0:-1;save();
@@ -1566,30 +1570,9 @@ function addAuthorized(){
 }
 function delAuth(i){S.authorized=S.authorized.filter(a=>a.number);S.authorized.splice(i,1);save();renderAuth()}
 function renderZoneNameFields(){
-  $('zoneNameFields').innerHTML=zNames().map((z,i)=>'<div class="field" style="margin-bottom:8px"><label>'+t('زون ','Zone ')+(i+1)+'</label><input id="zn'+i+'" value="'+escapeHtml(z)+'" placeholder="'+t('مثلاً: چشمی داخل هال','e.g. Hall PIR')+'"></div>').join('');
+  $('zoneNameFields').innerHTML=zNames().map((z,i)=>'<div class="field" style="margin-bottom:8px"><label>'+t('زون ','Zone ')+(i+1)+'</label><input id="zn'+i+'" value="'+escapeHtml(z)+'" placeholder="'+t('مثلاً: سنسور اتاق خواب','e.g. Bedroom sensor')+'"></div>').join('');
 }
-function saveZoneNames(){const vals=zNames().map((_,i)=>($('zn'+i)?$('zn'+i).value.trim():''));const d=dev();if(d)d.zoneNames=vals.slice();S.zoneNames=vals;save();renderZones();fillSimZoneSelect();toast(t('نام زون‌ها ذخیره شد ✓','Zone names saved ✓'))}
-function fillSimZoneSelect(){const sel=$('simZoneNum');if(!sel)return;sel.innerHTML=zNames().map((z,i)=>'<option value="'+(i+1)+'">📍 '+escapeHtml(z||(t('زون ','Zone ')+(i+1)))+'</option>').join('')}
-function friendlyZone(n){return zNames()[n-1]||(t('زون ','Zone ')+n)}
-function showZoneAlert(n){
-  const name=friendlyZone(n);const box=$('zoneAlert');if(!box)return;
-  box.innerHTML='<b>📍 '+escapeHtml(name)+'</b> '+t('تحریک شد!','was triggered!')+'<br><span class="small">'+t('هشدار تحریک زون سایلنت را دور می‌زند و همیشه نمایش داده می‌شود. (زون ','Zone triggered alerts bypass Silent. (Zone ')+n+')</span>';
-  box.classList.add('show');box.scrollIntoView({behavior:'smooth',block:'center'});
-}
-function simulateZoneTrigger(n){
-  if(!n||n<1||n>12)return;
-  showZoneAlert(n);
-  S.log.unshift({time:new Date().toLocaleTimeString('fa-IR'),body:'ZONE '+n+' TRIGGERED',label:'📍 '+friendlyZone(n)+' — '+t('تحریک شد','Triggered'),via:'sms-event',status:t('هشدار نمایش داده شد (دور زدن سایلنت)','Alert shown (bypasses Silent)'),target:dev()?dev().alarmSim:''});
-  S.log=S.log.slice(0,40);save();renderLog();
-  toast('📍 '+friendlyZone(n)+' — '+t('تحریک شد','Triggered'));
-}
-function parseEventSms(){
-  const txt=($('smsParseInput')&&$('smsParseInput').value||'').trim();if(!txt){toast(t('متن پیامک را وارد کنید.','Enter the SMS text.'),true);return}
-  let found=null;
-  const out=txt.replace(/ZONE\s*(\d{1,2})/i,(m,n)=>{found=+n;return '📍 '+friendlyZone(+n)});
-  if(found){showZoneAlert(found);$('smsParseInput').value=out;toast('📍 '+friendlyZone(found))}
-  else toast(t('شماره زونی در متن پیدا نشد.','No zone number found in the text.'),true);
-}
+function saveZoneNames(){const vals=zNames().map((_,i)=>($('zn'+i)?$('zn'+i).value.trim():''));const d=dev();if(d)d.zoneNames=vals.slice();save();renderZones();toast(t('نام زون‌ها ذخیره شد ✓','Zone names saved ✓'))}
 function renderTimers(){
   if(!$('timerList'))return;
   $('timerList').innerHTML=S.timers.length?S.timers.map((tm,i)=>'<div class="set-row"><span class="grow">'+escapeHtml(tm.name)+'</span><b dir="ltr">'+escapeHtml(tm.value)+'</b><button class="mini-btn red" onclick="delTimer('+i+')">✕</button></div>').join(''):'<p class="small">—</p>';
@@ -1600,7 +1583,7 @@ function renderUsers(){
   const master=dev()?'<div class="set-row"><span class="grow">👑 '+escapeHtml(dev().userMobile)+' (Master Admin)</span><span class="chip">ADMIN</span></div>':'';
   $('userList').innerHTML=master+(S.users.length?S.users.map((u,i)=>'<div class="set-row"><span class="grow">'+escapeHtml(u.name)+' — <span dir="ltr">'+escapeHtml(u.phone)+'</span></span><span class="chip">'+escapeHtml(u.level.toUpperCase())+'</span><button class="mini-btn red" onclick="delUser('+i+')">✕</button></div>').join(''):'<p class="small mt">—</p>');
 }
-function addUser(){const n=$('newUserName').value.trim(),p=cleanPhone11($('newUserPhone').value);if(!n||!p){toast(t('نام و شماره ادمین را وارد کنید','Enter admin name & phone'),true);return}if(!validPhone11(p,true)){toast(t('شماره موبایل باید دقیقاً ۱۱ رقم باشد.','Mobile must be exactly 11 digits.'),true);return}if(S.users.length>=10){toast(t('حداکثر ۱۰ ادمین مجاز است.','Maximum 10 admins.'),true);return}if(!dev()||p===dev().userMobile||S.users.some(u=>u.phone===p))return toast('شماره تکراری یا دستگاه نامعتبر است',true);S.users.push({name:n,phone:p,level:'admin'});$('newUserName').value='';$('newUserPhone').value='';save();renderUsers();sendCmd('AD2_'+p,'درخواست افزودن ادمین '+n)}
+function addUser(){const n=$('newUserName').value.trim(),p=cleanPhone11($('newUserPhone').value);if(!n||!p){toast(t('نام و شماره ادمین را وارد کنید','Enter admin name & phone'),true);return}if(!validPhone11(p,true)){toast(t('شماره موبایل باید دقیقاً ۱۱ رقم باشد.','Mobile must be exactly 11 digits.'),true);return}if(S.users.length>=10){toast(t('حداکثر ۱۰ ادمین مجاز است.','Maximum 10 admins.'),true);return}if(!dev()||p===dev().userMobile||S.users.some(u=>u.phone===p))return toast('شماره تکراری یا دستگاه نامعتبر است',true);if(dev().drafts55){delete dev().drafts55.newUserName;delete dev().drafts55.newUserPhone}S.users.push({name:n,phone:p,level:'admin'});$('newUserName').value='';$('newUserPhone').value='';save();renderUsers();sendCmd('AD2_'+p,'درخواست افزودن ادمین '+n)}
 function delUser(i){S.users.splice(i,1);save();renderUsers()}
 function saveInstallerInfo(){
   S.installer={edited:true,model:$('setModel').value.trim(),name:$('setInstallerName').value.trim(),phone:cleanPhone11($('setInstallerPhone').value),address:$('setInstallAddress').value.trim(),note:$('setInstallNote').value.trim(),deviceId:(S.installer&&S.installer.deviceId)||'',info:($('setInstallAddress').value.trim()+' '+$('setInstallNote').value.trim()).trim()};
@@ -1622,7 +1605,7 @@ function changePin(){
   if(nw!==rp){toast(t('تکرار رمز جدید مطابق نیست.','Repeat does not match.'),true);return}
   S.pin=nw;save();$('pinCurrent').value=$('pinNew').value=$('pinRepeat').value='';toast(t('رمز برنامه تغییر کرد ✓','App PIN changed ✓'));
 }
-function resetApp(){if(!confirm(t('همه اطلاعات برنامه پاک شود؟','Erase all app data?')))return;indexedDB.deleteDatabase('henacoFiles42');localStorage.removeItem('henaco_v1');try{localStorage.removeItem('vir'+'on_v1')}catch(e){};location.reload()}
+async function resetApp(){if(!confirm(t('همه اطلاعات برنامه پاک شود؟','Erase all app data?')))return;await nativeCall('watchStop',{all:true});indexedDB.deleteDatabase('henacoFiles42');localStorage.removeItem('henaco_v1');try{localStorage.removeItem('vir'+'on_v1')}catch(e){};location.reload()}
 
 
 /* ---------- Device ID (installer specs dropdown) ---------- */
@@ -1657,11 +1640,12 @@ function openManual(){
     +'<div id="manualStored">'+storedFileActions('manual')+'</div>');
 }
 function handleManualFile(i){upload42(i,'manualFile')}
+const guideTemplate56=document.querySelector("#scr-settings .guide56").outerHTML;
 function openAbout(){
   const txt=escapeHtml(S.aboutText||'').replace(/\n/g,'<br>');
   openInfo(t('ℹ️ درباره ما — هناکو','ℹ️ About HENACO'),
     (txt?'<p style="white-space:normal;line-height:2">'+txt+'</p>':'<p class="small mb">'+t('HENACO — Smart Security Solution<br>به‌زودی متن معرفی کامل اینجا قرار می‌گیرد.','HENACO — Smart Security Solution<br>Full introduction will be added here soon.')+'</p>')
-    +'<div class="mt">'+storedFileActions('about')+'</div>'
+    +guideTemplate56+'<div class="mt">'+storedFileActions('about')+'</div>'
     +'<p class="mt center"><a class="web-link" href="https://www.henaco.ir" target="_blank" rel="noopener">www.henaco.ir</a></p>');
 }
 function saveAbout(){
@@ -1673,7 +1657,7 @@ function handlePinUpload(i){upload42(i,'uploadedFile')}
 /* ---------- bottom nav ---------- */
 function navGo(k){
   document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===k));
-  if(k==='home'){window.scrollTo({top:0,behavior:'smooth'})}
+  if(k==='home'){close58();controls510()}
   if(k==='settings'){openSettings();return}
   if(k==='relay'){const a=$('relayAcc');if(a){a.open=true;a.scrollIntoView({behavior:'smooth'})}}
   if(k==='park'){const a=$('park1Acc');if(a){a.open=true;a.scrollIntoView({behavior:'smooth'})}}
@@ -1681,7 +1665,7 @@ function navGo(k){
 
 /* ---------- toast ---------- */
 let toastT=null;
-function toast(msg,err){const el=$('toast');el.textContent=msg;el.classList.toggle('err',!!err);el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),4200)}
+function toast(msg,err){const el=$('toast');viewport51();el.classList.remove('show');void el.offsetWidth;el.textContent=msg;el.classList.toggle('err',!!err);el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),3000)}
 
 /* ---------- font size ---------- */
 function applyFontSize(){
@@ -1774,6 +1758,18 @@ async function export42(mail){
  const bytes=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc42.encode(JSON.stringify(data)))
  const file=new File(['HENACO42',salt,iv,bytes],'HENACO-'+Date.now()+'.henaco',{type:'application/octet-stream'})
  $('backupKey').value='';audit42('ایجاد پشتیبان رمزدار');save()
+ if(mail&&isAndroidNative){
+  note.textContent='آماده‌سازی پیوست برای '+email
+  try{
+   for(let i=0;i<file.size;i+=49152){
+    const bytes=new Uint8Array(await file.slice(i,i+49152).arrayBuffer())
+    let data='';for(let j=0;j<bytes.length;j+=4096)data+=String.fromCharCode(...bytes.subarray(j,j+4096))
+    await nativeCall('mail54',{email,chunk:btoa(data),first:i===0,last:i+49152>=file.size})
+   }
+   note.textContent='در برنامهٔ ایمیل، پیوست و گیرندهٔ '+email+' را بررسی کنید و ارسال را بزنید.'
+  }catch(e){note.textContent=e.code==='NO_MAIL'?'برنامهٔ ایمیل سازگار پیدا نشد. یک حساب ایمیل روی گوشی راه‌اندازی کنید.':'پیوست آماده نشد. رمز پشتیبان را دوباره وارد کنید و مجدداً تلاش کنید.';toast(note.textContent,true)}
+  return
+ }
  if(mail&&navigator.canShare?.({files:[file]})){note.textContent='برنامه ایمیل را انتخاب کرده و به '+email+' ارسال کنید.';try{await navigator.share({files:[file],title:'HENACO',text:'HENACO configuration'});return}catch(e){if(e.name==='AbortError')return}}
  download42(file,file.name);note.textContent='فایل را در دانلودها بررسی کنید.'
  if(mail){const a=document.createElement('a');a.textContent=' باز کردن ایمیل و پیوست دستی فایل دانلودشده';a.style.color='#67e8f9';a.href='mailto:'+encodeURIComponent(email)+'?subject=HENACO%20backup';note.append(a)}
@@ -1795,13 +1791,16 @@ async function restoreConfig(input){
 function init42(){
  track42()
  const paths=['M6 10V7a6 6 0 0 1 12 0v3 M4 10h16v12H4z M12 15v3','M6 10V7a6 6 0 0 1 12 0 M4 10h16v12H4z M12 15v3','M3 3l18 18 M6 6Q5 8 5 13l-2 4h13 M9 3Q19 0 19 13 M10 21h4','M3 10h5L17 4v16l-9-6H3z M6 15l2 6h3l-2-6 M20 8q4 4 0 8']
- document.querySelectorAll('.tile .tic').forEach((el,i)=>{if(!paths[i])return;el.innerHTML='<svg width="48" height="48" viewBox="-1 -1 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg>';el.parentElement.addEventListener('click',()=>{el.classList.add('flash42');setTimeout(()=>el.classList.remove('flash42'),650)})})
+ document.querySelectorAll('#scr-user .tiles .tile .tic').forEach((el,i)=>{if(!paths[i])return;el.innerHTML='<svg width="48" height="48" viewBox="-1 -1 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg>';el.parentElement.addEventListener('click',()=>{el.classList.add('flash42');setTimeout(()=>el.classList.remove('flash42'),650)})})
  document.querySelectorAll('.remote-photo-wrap').forEach(r=>r.closest('details').classList.add('park42'))
 }
 
 function nativeBack(){const screen=document.querySelector('.screen.active');if(!screen||screen.id==='scr-lock'||screen.id==='scr-splash')return false;if(screen.id==='scr-settings'||BACK_MAP[screen.id]){goBack();return true}return false}
 load();
-init42();
+if(!S.messageSetup55){for(const d of S.devices)d.quietOverride=true;S.messageSetup55=true}
+if(dev()&&!dev().zoneNames&&S.zoneNames?.some(Boolean)&&!S.devices.some(x=>x.zoneNames))dev().zoneNames=S.zoneNames.slice()
+S.log.forEach(e=>e.body=hide46(e.body))
+init42();save();
 S.log.forEach(e=>{if(e.pending){e.pending=false;e.status=t('وضعیت ارسال نامشخص است؛ قبل از ارسال مجدد بررسی کنید.','Send status unknown; check before retrying.')}});
 if(isAndroidNative){
   document.querySelectorAll('a[target="_blank"]').forEach(a=>a.removeAttribute('target'));
@@ -1828,5 +1827,9 @@ applyFontSize();
 document.querySelectorAll('input[inputmode="tel"]').forEach(el=>{el.setAttribute('maxlength','11');el.addEventListener('input',()=>fitPhone11(el))});
 (function(){const d=dev();if(d&&!S.installer.deviceId)S.installer.deviceId=d.id;const ii=$('instDeviceId');if(ii)ii.value=S.installer.deviceId||'';const at=$('aboutText');if(at)at.value=S.aboutText||'';const pu=$('pinUploadName');if(pu&&S.uploadedFile)pu.textContent=S.uploadedFile.name;})();
 </script>
-</body>
+
+<dialog id="notice46" class="sms46" dir="rtl" role="alertdialog" aria-labelledby="title46" oncancel="event.preventDefault();dismiss46()">
+<div class="emblem46"></div><h2 id="title46"></h2><p id="source46"></p><h3 id="names46"></h3><div id="body46" dir="auto"></div><small id="when46"></small><button class="btn" onclick="dismiss46()">متوجه شدم</button>
+</dialog>
+<dialog id="danger" role="alertdialog"><strong aria-hidden="true"><svg viewBox="0 0 100 90" width="100" height="90"><path d="M43 10Q50 -2 57 10L96 76Q100 86 89 86H11Q0 86 4 76Z" fill="#ff1737" stroke="#fff4dd" stroke-width="4"/><path d="M50 30V54" stroke="white" stroke-width="10" stroke-linecap="round"/><circle cx="50" cy="69" r="5" fill="white"/></svg></strong><h2><span id="title512">هشدار قطع ارتباط</span></h2><p><span id="reason50">پاسخی دریافت نشد.</span></p><button onclick="continue57()">توقف صدا و ادامهٔ پایش</button> <button onclick="stop43()">توقف کامل پایش این دزدگیر</button> </dialog><script src="guard.js?v=480"></script><script src="tone.js?v=480"></script></body>
 </html>
